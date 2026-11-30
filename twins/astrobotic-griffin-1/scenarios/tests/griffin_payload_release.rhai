@@ -1,8 +1,8 @@
 // Observe the production descent, ramp gates, solver release and egress.
 // No detach, drive, pose or port commands are issued by this observer.
-import "twin://astrobotic-griffin-1/scenarios/griffin_1_surface_ops.rhai" as mission;
-import "twin://astrobotic-griffin-1/tools/griffin_surface_ops.rhai" as surface;
-import "twin://astrobotic-griffin-1/tools/griffin_spec.rhai" as spec;
+import "../griffin_1_surface_ops.rhai" as mission;
+import "../../tools/griffin_surface_ops.rhai" as surface;
+import "../../tools/griffin_spec.rhai" as spec;
 import "lunco://scripting/tools/sysml_requirements" as requirements;
 const ROOT="/Griffin1SurfaceOps";
 fn simulation_dependencies(me,ctx){let deps=mission::simulation_dependencies(me,ctx);deps.entity_writes=[];deps}

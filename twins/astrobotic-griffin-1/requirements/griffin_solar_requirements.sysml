@@ -350,7 +350,6 @@ package GriffinSolarRequirements {
         in landingHandoff : Boolean;
         in sampleCount : Real;
         in sunSensorAcquired : Boolean;
-        in initialHeadingErrorRad : Real;
         in maximumTrackingErrorRad : Real;
         in trackingTimeS : Real;
         in azimuthToleranceRad : Real;

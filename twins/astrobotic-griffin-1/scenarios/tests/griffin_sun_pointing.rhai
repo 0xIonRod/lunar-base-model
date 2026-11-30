@@ -45,7 +45,6 @@ fn finish(state, contact) {
         ["acquisitionCompleted",state.acquired],["landingHandoff",contact],
         ["acquisitionTimeS",state.acquired_at_s],
         ["sampleCount",state.samples.to_float()],["sunSensorAcquired",state.sensor_acquired],
-        ["initialHeadingErrorRad",state.first_error],
         ["maximumTrackingErrorRad",state.max_tracking_error],["trackingTimeS",state.max_heading_hold_s]] {
         let observation=#{provider:"telemetry",state:if pair[1]==() {"unavailable"} else {"value"},
             value:pair[1],source_revision:model.source_revision,provider_generation:sim_tick(),

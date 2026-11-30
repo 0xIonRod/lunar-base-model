@@ -1,4 +1,4 @@
-import "twin://astrobotic-griffin-1/tools/usd_geometry_inspection.rhai" as usd_geometry_inspection;
+import "../../tools/usd_geometry_inspection.rhai" as usd_geometry_inspection;
 import "lunco://scripting/tools/sysml_requirement_checks" as sysml_requirement_checks;
 // Standalone Griffin lander component verification.
 // SysML owns names/counts/dimensions and references; this Rhai observer only

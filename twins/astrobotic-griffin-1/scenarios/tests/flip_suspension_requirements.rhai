@@ -1,5 +1,5 @@
 import "lunco://scripting/tools/sysml_requirement_checks" as sysml_requirement_checks;
-import "twin://astrobotic-griffin-1/tools/usd_geometry_inspection.rhai" as usd_geometry_inspection;
+import "../../tools/usd_geometry_inspection.rhai" as usd_geometry_inspection;
 // Read-only detached suspension verification. The fixture owns composition;
 // generic authoring and reference-load behavior belongs to the simulator gates.
 

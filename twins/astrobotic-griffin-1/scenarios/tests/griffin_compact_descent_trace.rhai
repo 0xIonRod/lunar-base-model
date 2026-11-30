@@ -1,4 +1,4 @@
-import "twin://astrobotic-griffin-1/scenarios/griffin_1_surface_ops.rhai" as mission;
+import "../griffin_1_surface_ops.rhai" as mission;
 const ROOT="/Griffin1SurfaceOps";
 fn simulation_dependencies(me,ctx) {mission::simulation_dependencies(me,ctx)}
 fn on_start(me,ctx) {this.requested=false;this.detached=();this.drive=();this.done=false;}

@@ -1,7 +1,7 @@
 // Twin-level entry point for the shared positive bus geometry gate.
 // The gate is shared with the Editor tool so tests and live review inspect the
 // same composed mesh evidence and typed SysML source.
-import "twin://astrobotic-griffin-1/tools/usd_geometry_inspection.rhai" as usd_geometry_inspection;
+import "../../tools/usd_geometry_inspection.rhai" as usd_geometry_inspection;
 
 fn simulation_dependencies(me, ctx) {
     usd_geometry_inspection::dependencies()

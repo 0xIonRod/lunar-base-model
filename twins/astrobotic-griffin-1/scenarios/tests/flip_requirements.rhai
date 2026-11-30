@@ -1,6 +1,6 @@
-import "twin://astrobotic-griffin-1/tools/flip_wheel_checks" as flip_wheel_checks;
+import "../../tools/flip_wheel_checks" as flip_wheel_checks;
 import "lunco://scripting/tools/sysml_requirement_checks" as sysml_requirement_checks;
-import "twin://astrobotic-griffin-1/tools/usd_geometry_inspection.rhai" as usd_geometry_inspection;
+import "../../tools/usd_geometry_inspection.rhai" as usd_geometry_inspection;
 // Standalone FLIP rover component verification.
 // The integration scene still has a combined visual gate; this component gate
 // is independent and can be opened in Editor Perspective without the lander.

@@ -1,4 +1,4 @@
-import "twin://astrobotic-griffin-1/tools/usd_geometry_inspection.rhai" as geometry;
+import "../../tools/usd_geometry_inspection.rhai" as geometry;
 
 fn simulation_dependencies(me, ctx) {
     let plan = geometry::dependencies();

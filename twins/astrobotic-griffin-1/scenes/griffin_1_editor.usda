@@ -12,4 +12,13 @@ def Xform "World"
     )
     {
     }
+    def DistantLight "Sun" (
+        doc = "Scene Sun for this review scene: Griffin's solar arrays and sun sensor read their probe Sun outputs from it. Fixed review lighting, not an ephemeris position; inputs:angle is the Sun's 0.53 degree apparent diameter."
+    )
+    {
+        float inputs:intensity = 128000.0
+        float inputs:angle = 0.5299999713897705
+        custom double3 xformOp:rotateXYZ = (-35.0, -35.0, 0.0)
+        uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+    }
 }

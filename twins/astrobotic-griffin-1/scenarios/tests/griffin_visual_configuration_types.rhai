@@ -4,7 +4,7 @@ import "lunco://scripting/tools/sysml_requirement_checks" as sysml_requirement_c
 
 import "lunco://scripting/tools/mechanical_relations" as mechanical_relations;
 
-import "twin://astrobotic-griffin-1/tools/usd_geometry_inspection.rhai" as usd_geometry_inspection;
+import "../../tools/usd_geometry_inspection.rhai" as usd_geometry_inspection;
 
 fn simulation_dependencies(me, ctx) {
     usd_geometry_inspection::dependencies()

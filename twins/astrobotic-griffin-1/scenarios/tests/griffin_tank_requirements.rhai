@@ -1,5 +1,5 @@
-import "twin://astrobotic-griffin-1/tools/griffin_geometry.rhai" as griffin_geometry;
-import "twin://astrobotic-griffin-1/tools/usd_geometry_inspection.rhai" as usd_geometry_inspection;
+import "../../tools/griffin_geometry.rhai" as griffin_geometry;
+import "../../tools/usd_geometry_inspection.rhai" as usd_geometry_inspection;
 import "lunco://scripting/tools/sysml_requirement_checks" as sysml_requirement_checks;
 // Positive, source-backed verification of the reusable Griffin tank assembly.
 // SysML owns requirements and acceptance constraints; Rhai extracts typed

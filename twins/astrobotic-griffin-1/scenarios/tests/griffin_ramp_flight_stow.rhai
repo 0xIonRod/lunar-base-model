@@ -1,4 +1,4 @@
-import "twin://astrobotic-griffin-1/tools/griffin_ramp_installed_checks.rhai" as installed;
+import "../../tools/griffin_ramp_installed_checks.rhai" as installed;
 fn simulation_dependencies(me,ctx){installed::dependencies()}
 fn on_start(me,ctx){this.state=installed::begin("stow");this.done=false;}
 fn on_tick(me,ctx){

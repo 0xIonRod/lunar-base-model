@@ -6,7 +6,7 @@
 // against an open Editor document through griffin_requirements::lint_live().
 
 import "lunco://scripting/tools/sysml_requirements" as sysml_requirements;
-import "twin://astrobotic-griffin-1/tools/usd_geometry_inspection.rhai" as usd_geometry_inspection;
+import "../../tools/usd_geometry_inspection.rhai" as usd_geometry_inspection;
 
 const ROOT = "/GriffinRequirementsTest/Griffin1";
 const VERIFICATION = "Verify_GriffinRequirements";

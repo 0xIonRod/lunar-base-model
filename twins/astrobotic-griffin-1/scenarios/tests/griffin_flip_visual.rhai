@@ -1,6 +1,6 @@
-import "twin://astrobotic-griffin-1/tools/flip_wheel_checks" as flip_wheel_checks;
+import "../../tools/flip_wheel_checks" as flip_wheel_checks;
 import "lunco://scripting/tools/sysml_requirement_checks" as sysml_requirement_checks;
-import "twin://astrobotic-griffin-1/tools/usd_geometry_inspection.rhai" as usd_geometry_inspection;
+import "../../tools/usd_geometry_inspection.rhai" as usd_geometry_inspection;
 
 // Twin-owned visual contract.  It checks the authored presentation topology
 // and key SI dimensions; it never hard-codes engine internals or mutates USD.

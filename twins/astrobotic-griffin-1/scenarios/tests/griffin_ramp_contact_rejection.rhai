@@ -1,7 +1,7 @@
 // Fault geometry is authored in the fixture. This observer never commands
 // motion; the production mission must refuse readiness and payload release.
-import "twin://astrobotic-griffin-1/scenarios/griffin_1_surface_ops.rhai" as mission;
-import "twin://astrobotic-griffin-1/tools/griffin_surface_ramp_ops.rhai" as ramps;
+import "../griffin_1_surface_ops.rhai" as mission;
+import "../../tools/griffin_surface_ramp_ops.rhai" as ramps;
 import "lunco://scripting/tools/sysml_requirements" as requirements;
 fn simulation_dependencies(me,ctx){let deps=mission::simulation_dependencies(me,ctx);deps.entity_writes=[];deps}
 fn on_start(me,ctx){

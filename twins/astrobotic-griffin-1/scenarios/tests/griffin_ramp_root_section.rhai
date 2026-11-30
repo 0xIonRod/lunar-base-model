@@ -1,4 +1,4 @@
-import "twin://astrobotic-griffin-1/tools/griffin_ramp_root_section_checks.rhai" as root_section;
+import "../../tools/griffin_ramp_root_section_checks.rhai" as root_section;
 import "lunco://scripting/tools/sysml_requirement_checks" as checks;
 
 fn simulation_dependencies(me,ctx){root_section::dependencies()}

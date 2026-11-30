@@ -1,8 +1,8 @@
 // Observe the production mission; commands and motion stay in its normal task.
-import "twin://astrobotic-griffin-1/scenarios/griffin_1_surface_ops.rhai" as mission;
-import "twin://astrobotic-griffin-1/tools/griffin_surface_ops.rhai" as surface;
-import "twin://astrobotic-griffin-1/tools/griffin_surface_ramp_ops.rhai" as ramps;
-import "twin://astrobotic-griffin-1/tools/griffin_spec.rhai" as spec;
+import "../griffin_1_surface_ops.rhai" as mission;
+import "../../tools/griffin_surface_ops.rhai" as surface;
+import "../../tools/griffin_surface_ramp_ops.rhai" as ramps;
+import "../../tools/griffin_spec.rhai" as spec;
 import "lunco://scripting/tools/sysml_requirements" as requirements;
 
 fn simulation_dependencies(me,ctx){let deps=mission::simulation_dependencies(me,ctx);deps.entity_writes=[];deps}

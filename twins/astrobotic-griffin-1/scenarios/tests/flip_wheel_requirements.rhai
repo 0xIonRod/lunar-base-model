@@ -1,5 +1,5 @@
-import "twin://astrobotic-griffin-1/tools/usd_geometry_inspection" as usd_geometry_inspection;
-import "twin://astrobotic-griffin-1/tools/flip_wheel_checks" as flip_wheel_checks;
+import "../../tools/usd_geometry_inspection" as usd_geometry_inspection;
+import "../../tools/flip_wheel_checks" as flip_wheel_checks;
 import "lunco://scripting/tools/sysml_requirement_checks" as sysml_requirement_checks;
 // FLIP simulation wheel verification. Typed station identities and metric
 // datums are owned by FlipRover and checked against the composed vehicle.
