@@ -77,7 +77,7 @@ fn on_start(me,ctx) {
             && wired(query("QueryUsdPrim",#{path:pv+"Heat",attrs:[],connections:true}),
                 "inputs:heat_w",pv+".outputs:heat_w");
         for pair in [["irradiance","sun_irradiance_w_m2"],["sun_visibility","sun_visibility"],
-            ["target_mount_x","sun_mount_x"],["target_mount_y","sun_mount_y"],["target_mount_z","sun_mount_z"]] {
+            ["target_mount_x","sun_direction_x"],["target_mount_y","sun_direction_y"],["target_mount_z","sun_direction_z"]] {
             this.sun=this.sun && wired(record,"inputs:"+pair[0],net+".inputs:"+name+"_"+pair[0]);
         }
         this.sun=this.sun && wired(boundary,"inputs:"+name+"_irradiance",ROOT+"/"+name+"/PowerEnvironment.outputs:sun_irradiance_w_m2")

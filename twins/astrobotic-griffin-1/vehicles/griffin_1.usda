@@ -2401,9 +2401,14 @@ def Xform "Griffin1" (
         custom double inputs:heading_enable = 0.0 (
             doc = "Autonomous solar-heading authority is connected by the mission. Default zero allows standalone vehicle and manual yaw operation."
         )
-        custom double inputs:heading_target_body_x = 0.0
+        custom double inputs:heading_target_body_x = 0.0 (
+            doc = "Body-frame Sun target measured by the sun sensor (search direction until acquired)."
+        )
+        double inputs:heading_target_body_x.connect = </Griffin1/SunAcquisition.outputs:target_x>
         custom double inputs:heading_target_body_y = 0.0
+        double inputs:heading_target_body_y.connect = </Griffin1/SunAcquisition.outputs:target_y>
         custom double inputs:heading_target_body_z = 0.0
+        double inputs:heading_target_body_z.connect = </Griffin1/SunAcquisition.outputs:target_z>
         custom double outputs:heading_error_rad = 0.0
         custom double outputs:heading_valid = 0.0
         custom float inputs:heading_rate_body_y
@@ -4546,9 +4551,6 @@ def Xform "Griffin1" (
             token visibility = "invisible"
             double outputs:sun_irradiance_w_m2 = 0.0
             double outputs:sun_visibility = 0.0
-            custom double outputs:sun_mount_x = 0.0
-            custom double outputs:sun_mount_y = 0.0
-            custom double outputs:sun_mount_z = 0.0
         }
     }
     def Xform "SolarPanelFrontStarboard" (
@@ -4617,9 +4619,6 @@ def Xform "Griffin1" (
             token visibility = "invisible"
             double outputs:sun_irradiance_w_m2 = 0.0
             double outputs:sun_visibility = 0.0
-            custom double outputs:sun_mount_x = 0.0
-            custom double outputs:sun_mount_y = 0.0
-            custom double outputs:sun_mount_z = 0.0
         }
         over "ArrayBackplane"
         {
@@ -7000,9 +6999,6 @@ def Xform "Griffin1" (
             token visibility = "invisible"
             double outputs:sun_irradiance_w_m2 = 0.0
             double outputs:sun_visibility = 0.0
-            custom double outputs:sun_mount_x = 0.0
-            custom double outputs:sun_mount_y = 0.0
-            custom double outputs:sun_mount_z = 0.0
         }
     }
     def PhysicsFixedJoint "RampFlightLatchPortRoot" (
@@ -10299,5 +10295,37 @@ def Xform "Griffin1" (
                 custom float outputs:render_nozzle_length_m = 0.0
             }
         }
+    }
+    def Xform "SunSensor" (
+        prepend references = @lunco://components/gnc/sun_sensor.usda@</SunSensor>
+        doc = "Coarse sun sensor head on the forward solar bank, boresight body +Z (the bank normal). Mount frame equals the body frame, so its measurement is the body-frame Sun direction used by every Sun-pointing subsystem. Position is a study placement, not a flight drawing."
+    )
+    {
+        custom double3 xformOp:translate = (0.0, 1.4205, 2.95)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def Scope "SunAcquisition" (
+        prepend apiSchemas = ["LunCoProgramAPI"]
+        doc = "Body-frame Sun pointing target from the sun sensor. Until the head has a valid fix it requests body +X, so the heading loop turns the vehicle until the Sun enters the field of view; then it passes the measured direction through."
+    )
+    {
+        uniform token info:implementationSource = "sourceAsset"
+        uniform asset info:sourceAsset = @lunco://models/LunCo/Pointing/SunAcquisition.mo@
+        uniform bool lunco:program:realtimeSafe = true
+        custom double parameters:search_x = 1.0
+        custom double parameters:search_y = 0.0
+        custom double parameters:search_z = 0.0
+        custom double outputs:target_x = 0.0
+        custom double outputs:target_y = 0.0
+        custom double outputs:target_z = 0.0
+        custom double outputs:acquired = 0.0
+        custom double inputs:measured_x
+        double inputs:measured_x.connect = </Griffin1/SunSensor/Sensor.outputs:measured_x>
+        custom double inputs:measured_y
+        double inputs:measured_y.connect = </Griffin1/SunSensor/Sensor.outputs:measured_y>
+        custom double inputs:measured_z
+        double inputs:measured_z.connect = </Griffin1/SunSensor/Sensor.outputs:measured_z>
+        custom double inputs:sun_valid
+        double inputs:sun_valid.connect = </Griffin1/SunSensor/Sensor.outputs:sun_valid>
     }
 }

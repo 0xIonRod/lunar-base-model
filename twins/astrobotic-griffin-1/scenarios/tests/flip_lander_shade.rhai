@@ -34,7 +34,7 @@ fn on_tick(me, ctx) {
     if this.elapsed < 1.0 { return; }
     if visible == () || available == () { return; }
     if this.phase == "clear" && visible == 1.0 && available > 1.0 {
-        let local_sun = vec3(get(this.probe, "sun_mount_x"), get(this.probe, "sun_mount_y"), get(this.probe, "sun_mount_z"));
+        let local_sun = vec3(get(this.probe, "sun_direction_x"), get(this.probe, "sun_direction_y"), get(this.probe, "sun_direction_z"));
         let rotation = world_rotation_quat(this.probe);
         let sun = vnorm(qrot(rotation, local_sun));
         let center = world_pos3(this.probe) + qrot(rotation, vec3(-0.7175, 0.022, -0.001));

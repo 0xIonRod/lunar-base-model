@@ -200,7 +200,7 @@ fn network_part_plan(doc, edit, root, part) {
             }
             ops.push(support::attribute(edit,probe,"points","point3f[]",points+"]"));
             ops.push(support::attribute(edit,probe,"visibility","token","\"invisible\""));
-            ops+=support::outputs(edit,probe,["sun_irradiance_w_m2","sun_visibility","sun_mount_x","sun_mount_y","sun_mount_z"]);
+            ops+=support::outputs(edit,probe,["sun_irradiance_w_m2","sun_visibility"]);
             let pv=net+"/"+name;ops+=_program(edit,net,name,"Electrical/SolarPanel");
             ops.push(support::attribute(edit,pv,"connectors:p","token","\"\""));
             for p in [#{name:"area",value:g.area},#{name:"efficiency",value:c.efficiency},
@@ -214,7 +214,7 @@ fn network_part_plan(doc, edit, root, part) {
                 // a flight string/MPPT electrical design is not inferred.
                 #{name:"v_mp",value:c.bus_voltage}] {ops.push(support::scalar(edit,pv,"parameters:"+p.name,p.value));}
             for pair in [["irradiance","sun_irradiance_w_m2"],["sun_visibility","sun_visibility"],
-                ["target_mount_x","sun_mount_x"],["target_mount_y","sun_mount_y"],["target_mount_z","sun_mount_z"]] {
+                ["target_mount_x","sun_direction_x"],["target_mount_y","sun_direction_y"],["target_mount_z","sun_direction_z"]] {
                 ops.push(support::connection(edit,net,"inputs:"+name+"_"+pair[0],"double",[probe+".outputs:"+pair[1]]));
                 ops.push(support::connection(edit,pv,"inputs:"+pair[0],"double",[net+".inputs:"+name+"_"+pair[0]]));
             }

@@ -134,7 +134,8 @@ package GriffinSolarRequirements {
         doc /* Operator-requested simulation acceptance for solar heading during descent. These are study limits, not supplier flight-GNC tolerances. Thrust-vector tilt, manual authority and native contact handoff retain priority. */
         attribute azimuthToleranceRad : Real = 0.08726646259971647;
         attribute acquisitionTimeS : Real = 2.0;
-        // Final-approach yaw derived from the authored epoch/site Sun azimuth.
+        // Authored final-approach start yaw. It is deliberately not Sun-aligned at the
+        // site epoch: the descent must acquire the Sun with its sun sensor.
         attribute initialYawDeg : Real = 172.483;
         attribute yawRateToleranceRadS : Real = 0.02;
         attribute minimumTrackingTimeS : Real = 3.0;
@@ -348,6 +349,7 @@ package GriffinSolarRequirements {
         in maximumAcquisitionTimeS : Real;
         in landingHandoff : Boolean;
         in sampleCount : Real;
+        in sunSensorAcquired : Boolean;
         in initialHeadingErrorRad : Real;
         in maximumTrackingErrorRad : Real;
         in trackingTimeS : Real;
@@ -355,8 +357,7 @@ package GriffinSolarRequirements {
         in minimumTrackingTimeS : Real;
         telemetryFinite and automaticAuthority and acquisitionCompleted
             and acquisitionTimeS >= 0.0 and acquisitionTimeS <= maximumAcquisitionTimeS
-            and landingHandoff and sampleCount > 0.0
-            and RealFunctions::abs(initialHeadingErrorRad) <= azimuthToleranceRad
+            and landingHandoff and sampleCount > 0.0 and sunSensorAcquired
             and maximumTrackingErrorRad <= azimuthToleranceRad
             and trackingTimeS >= minimumTrackingTimeS;
     }
@@ -366,7 +367,7 @@ package GriffinSolarRequirements {
             in minimumTrackingTimeS = GriffinDescentSunPointingStudy::minimumTrackingTimeS;
             in maximumAcquisitionTimeS = GriffinDescentSunPointingStudy::acquisitionTimeS;
         }
-        doc /* GSA-011 [operator study] the final approach shall start Sun-aligned and descending without a heading-acquisition hover; during autonomous powered descent, Griffin shall yaw the forward solar-array outward normal toward the measured Sun azimuth within GriffinDescentSunPointingStudy limits. Required thrust tilt retains priority. First accepted pilot flight input releases solar heading control; settled native contact hands control to the landing gear. The verification shall observe live heading error, automatic authority and successful landing. */
+        doc /* GSA-011 [operator study] the final approach starts descending at an arbitrary heading, without a heading-acquisition hover. During autonomous powered descent, Griffin's sun sensor shall acquire the Sun and Griffin shall yaw the forward solar-array outward normal to the Sun azimuth that sensor measures, within GriffinDescentSunPointingStudy limits. The initial heading error is recorded as evidence, not constrained. Required thrust tilt retains priority. First accepted pilot flight input releases solar heading control; settled native contact hands control to the landing gear. The verification shall observe live heading error, automatic authority and successful landing. */
     }
 
     constraint def GSAC012_ArrayFacetClosure {
