@@ -19,7 +19,8 @@ fn route_command_rate_hz() { 10.0 }
 // spending its full mission timeout in a solver/contact deadlock.
 fn route_stall_timeout_s() { griffin_spec::surface_route_stall_timeout_s() }
 
-/// Put the mission view on the lander while its authored GNC performs descent.
+/// Start the mission on the lander follow camera. This is the only automatic
+/// view change; later phases leave the camera wherever the operator put it.
 fn follow_lander() {
     follow(find_path("/Griffin1SurfaceOps/Lander"));
 }
@@ -36,13 +37,6 @@ fn arm_descent_guidance() {
         return #{ok: false, error: "descent guidance rejected mission authority"};
     }
     #{ok: true, guidance: gnc}
-}
-
-/// Hand the mission view to the rover immediately after the adapter release.
-/// The follow camera makes the physical ramp exit and rover drop visible
-/// without taking control away from the rover's autopilot.
-fn follow_rover() {
-    follow(find_path("/Griffin1SurfaceOps/FLIP"));
 }
 
 fn _surface_batch_port(ports, name, direction) {
@@ -763,9 +757,10 @@ fn surface_route() {
 fn engage_route_subject() {
     let rover = find_path("/Griffin1SurfaceOps/FLIP");
     if rover < 0 { return #{ ok: false, error: "FLIP entity is unavailable" }; }
-    // Deployment hands the operator's local input and camera to FLIP as well
-    // as claiming its control surface, so keyboard and HUD target one vessel.
-    let result = cmd("AcquireControl", #{ target: rover, bind_camera: true });
+    // Deployment hands the operator's local input to FLIP as well as claiming
+    // its control surface, so keyboard and HUD target one vessel. The view is
+    // the operator's choice and is never moved by the mission.
+    let result = griffin_controls::acquire_control(rover);
     if result == () || result.ok != true {
         return #{ ok: false, error: "FLIP rejected mission control" };
     }

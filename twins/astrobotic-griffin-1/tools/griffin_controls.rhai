@@ -7,6 +7,18 @@
 
 fn lander_path() { "/Griffin1SurfaceOps/Lander" }
 fn rover_path() { "/Griffin1SurfaceOps/FLIP" }
+fn avatar_path() { "/Griffin1SurfaceOps/Avatar" }
+
+/// Claim `target`'s control authority without moving the view. Apart from the
+/// start-of-mission follow camera, the operator owns the camera: mission
+/// phases and HUD actions such as DISCONNECT TETHERS never switch it.
+/// Clicking a vehicle in the viewport possesses it natively (input and view).
+/// Scripts cannot name the local avatar (`AcquireControl.source` is
+/// local-only and arrives as a placeholder), so this claim links no keyboard
+/// input; the operator clicks the vehicle to drive it.
+fn acquire_control(target) {
+    cmd("AcquireControl", #{ target: target, bind_camera: false })
+}
 
 fn controls_visible() {
     if get_twin_setting("ui.vehicle_controls")==false {
@@ -319,7 +331,8 @@ fn show_rover_controls() {
     // The vessel HUD carries telemetry and the route program run/stop button;
     // this brief only names the manual skid-steer controls.
     hint("griffin-controls", "FLIP CONTROL: " + forward + "/" + backward + " drive | " + left + "/" + right
-        + " skid turn | Space brake | " + action + " run/stop route | " + cancel + " release");
+        + " skid turn | Space brake | " + action + " run/stop route | " + cancel + " release"
+        + " | click FLIP to take keyboard control");
 }
 
 // SimulateIntent is the controller-owned persistent hold used by the keyboard;
@@ -384,6 +397,9 @@ fn configure_route_steering() {
 fn control_lander() {
     let target = resolve(lander_path(), "Griffin lander");
     if target == () { return; }
+    // Deliberate exception: disconnecting GNC hands flight to the operator,
+    // and only a camera-bound claim links keyboard input from a script. A
+    // falling lander with no pilot link is worse than a view change.
     let result = cmd("AcquireControl", #{ target: target, bind_camera: true });
     if result.ok {
         let egress_hint=" | F detach rover";
@@ -424,9 +440,8 @@ fn toggle_gnc() {
 fn control_rover() {
     let target = resolve(rover_path(), "FLIP rover");
     if target == () { return; }
-    let result = cmd("AcquireControl", #{ target: target, bind_camera: true });
+    let result = acquire_control(target);
     if result.ok {
-        follow(target);
         show_rover_controls();
         if rover_attached() {
             notify_kind("FLIP selected; detach the payload adapter before driving.", "warning");
@@ -438,13 +453,13 @@ fn control_rover() {
 }
 
 fn release_lander() {
-    let source = resolve("/Griffin1SurfaceOps/Avatar", "local control avatar");
+    let source = resolve(avatar_path(), "local control avatar");
     if source == () { return #{ ok: false, error: "local control avatar is unavailable" }; }
     cmd("ReleaseControlSource", #{ source: source });
 }
 
 fn release_rover() {
-    let source = resolve("/Griffin1SurfaceOps/Avatar", "local control avatar");
+    let source = resolve(avatar_path(), "local control avatar");
     if source == () { return #{ ok: false, error: "local control avatar is unavailable" }; }
     cmd("ReleaseControlSource", #{ source: source });
 }

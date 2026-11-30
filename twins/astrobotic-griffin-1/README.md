@@ -849,7 +849,10 @@ settles the yaw. Space brakes the wheels. See the [steering and wheel-force
 model](contracts/flip-motion-runtime.md#manual-steering-and-lateral-wheel-force).
 Manual driving takes over from route guidance;
 the mission route remains a visible phase after adapter release.
-Deployment binds the local operator and camera to FLIP. Starting or stopping
+The mission starts on the lander follow camera. After that no mission phase or
+HUD action moves the camera (DISCONNECT TETHERS included); click Griffin or
+FLIP to possess and view it. The one exception is the GNC disconnect, which
+binds the operator, and therefore the view, to Griffin for manual flight. Starting or stopping
 its operator route also retires automatic mission driving, so the mission
 cannot re-enable guidance after the HUD stop.
 

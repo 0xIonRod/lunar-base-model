@@ -519,7 +519,6 @@ fn landing_setup_preflight() {
 }
 
 fn begin_descent(state) {
-    let lander = find_path(LANDER);
     let status = griffin_surface_ops::landed_status();
     if status.ok != true {
         notify_kind("Landing state is unavailable; powered descent is inhibited.", "error");
@@ -550,7 +549,8 @@ fn begin_descent(state) {
         emit("griffin_surface_ops_guidance_arm_failed");
         return false;
     }
-    if owner_of(lander) == () { griffin_surface_ops::follow_lander(); }
+    // Start on the follow camera unless the operator already possesses Griffin.
+    if owner_of(find_path(LANDER)) == () { griffin_surface_ops::follow_lander(); }
     griffin_controls::show_briefing();
     emit("griffin_powered_descent_started");
     mission_notice("Griffin-1 powered descent started.", "info");
@@ -654,7 +654,6 @@ fn adapter_detach_complete() {
 }
 
 fn complete_rover_release(me) {
-    griffin_surface_ops::follow_rover();
     griffin_controls::show_rover_controls();
     emit("griffin_flip_released");
     let message=if griffin_compact_egress::enabled() {
