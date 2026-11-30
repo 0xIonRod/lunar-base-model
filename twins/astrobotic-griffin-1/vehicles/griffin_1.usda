@@ -7188,31 +7188,31 @@ def Xform "Griffin1" (
         custom double inputs:SolarPanelForward_sun_visibility
         double inputs:SolarPanelForward_sun_visibility.connect = </Griffin1/SolarPanelForward/PowerEnvironment.outputs:sun_visibility>
         custom double inputs:SolarPanelForward_target_mount_x
-        double inputs:SolarPanelForward_target_mount_x.connect = </Griffin1/SolarPanelForward/PowerEnvironment.outputs:sun_mount_x>
+        double inputs:SolarPanelForward_target_mount_x.connect = </Griffin1/SolarPanelForward/PowerEnvironment.outputs:sun_direction_x>
         custom double inputs:SolarPanelForward_target_mount_y
-        double inputs:SolarPanelForward_target_mount_y.connect = </Griffin1/SolarPanelForward/PowerEnvironment.outputs:sun_mount_y>
+        double inputs:SolarPanelForward_target_mount_y.connect = </Griffin1/SolarPanelForward/PowerEnvironment.outputs:sun_direction_y>
         custom double inputs:SolarPanelForward_target_mount_z
-        double inputs:SolarPanelForward_target_mount_z.connect = </Griffin1/SolarPanelForward/PowerEnvironment.outputs:sun_mount_z>
+        double inputs:SolarPanelForward_target_mount_z.connect = </Griffin1/SolarPanelForward/PowerEnvironment.outputs:sun_direction_z>
         custom double inputs:SolarPanelFrontStarboard_irradiance
         double inputs:SolarPanelFrontStarboard_irradiance.connect = </Griffin1/SolarPanelFrontStarboard/PowerEnvironment.outputs:sun_irradiance_w_m2>
         custom double inputs:SolarPanelFrontStarboard_sun_visibility
         double inputs:SolarPanelFrontStarboard_sun_visibility.connect = </Griffin1/SolarPanelFrontStarboard/PowerEnvironment.outputs:sun_visibility>
         custom double inputs:SolarPanelFrontStarboard_target_mount_x
-        double inputs:SolarPanelFrontStarboard_target_mount_x.connect = </Griffin1/SolarPanelFrontStarboard/PowerEnvironment.outputs:sun_mount_x>
+        double inputs:SolarPanelFrontStarboard_target_mount_x.connect = </Griffin1/SolarPanelFrontStarboard/PowerEnvironment.outputs:sun_direction_x>
         custom double inputs:SolarPanelFrontStarboard_target_mount_y
-        double inputs:SolarPanelFrontStarboard_target_mount_y.connect = </Griffin1/SolarPanelFrontStarboard/PowerEnvironment.outputs:sun_mount_y>
+        double inputs:SolarPanelFrontStarboard_target_mount_y.connect = </Griffin1/SolarPanelFrontStarboard/PowerEnvironment.outputs:sun_direction_y>
         custom double inputs:SolarPanelFrontStarboard_target_mount_z
-        double inputs:SolarPanelFrontStarboard_target_mount_z.connect = </Griffin1/SolarPanelFrontStarboard/PowerEnvironment.outputs:sun_mount_z>
+        double inputs:SolarPanelFrontStarboard_target_mount_z.connect = </Griffin1/SolarPanelFrontStarboard/PowerEnvironment.outputs:sun_direction_z>
         custom double inputs:SolarPanelFrontPort_irradiance
         double inputs:SolarPanelFrontPort_irradiance.connect = </Griffin1/SolarPanelFrontPort/PowerEnvironment.outputs:sun_irradiance_w_m2>
         custom double inputs:SolarPanelFrontPort_sun_visibility
         double inputs:SolarPanelFrontPort_sun_visibility.connect = </Griffin1/SolarPanelFrontPort/PowerEnvironment.outputs:sun_visibility>
         custom double inputs:SolarPanelFrontPort_target_mount_x
-        double inputs:SolarPanelFrontPort_target_mount_x.connect = </Griffin1/SolarPanelFrontPort/PowerEnvironment.outputs:sun_mount_x>
+        double inputs:SolarPanelFrontPort_target_mount_x.connect = </Griffin1/SolarPanelFrontPort/PowerEnvironment.outputs:sun_direction_x>
         custom double inputs:SolarPanelFrontPort_target_mount_y
-        double inputs:SolarPanelFrontPort_target_mount_y.connect = </Griffin1/SolarPanelFrontPort/PowerEnvironment.outputs:sun_mount_y>
+        double inputs:SolarPanelFrontPort_target_mount_y.connect = </Griffin1/SolarPanelFrontPort/PowerEnvironment.outputs:sun_direction_y>
         custom double inputs:SolarPanelFrontPort_target_mount_z
-        double inputs:SolarPanelFrontPort_target_mount_z.connect = </Griffin1/SolarPanelFrontPort/PowerEnvironment.outputs:sun_mount_z>
+        double inputs:SolarPanelFrontPort_target_mount_z.connect = </Griffin1/SolarPanelFrontPort/PowerEnvironment.outputs:sun_direction_z>
         custom double outputs:SolarPanelForward_SkyRadiation_heat_rejection_w
         double outputs:SolarPanelForward_SkyRadiation_heat_rejection_w.connect = </Griffin1/ElectricalPower/SolarPanelForwardSkyRadiation.outputs:heat_rejection_w>
         custom double outputs:SolarPanelForward_SkyRadiation_temperature_k

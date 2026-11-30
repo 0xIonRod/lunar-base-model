@@ -43,11 +43,11 @@ def Xform "FLIP" (
     custom double inputs:sun_visibility
     double inputs:sun_visibility.connect = </FLIP/SolarMechanism/Photovoltaics/Environment.outputs:sun_visibility>
     custom double inputs:target_mount_x
-    double inputs:target_mount_x.connect = </FLIP/SolarMechanism/Photovoltaics/Environment.outputs:sun_mount_x>
+    double inputs:target_mount_x.connect = </FLIP/SolarMechanism/Photovoltaics/Environment.outputs:sun_direction_x>
     custom double inputs:target_mount_y
-    double inputs:target_mount_y.connect = </FLIP/SolarMechanism/Photovoltaics/Environment.outputs:sun_mount_y>
+    double inputs:target_mount_y.connect = </FLIP/SolarMechanism/Photovoltaics/Environment.outputs:sun_direction_y>
     custom double inputs:target_mount_z
-    double inputs:target_mount_z.connect = </FLIP/SolarMechanism/Photovoltaics/Environment.outputs:sun_mount_z>
+    double inputs:target_mount_z.connect = </FLIP/SolarMechanism/Photovoltaics/Environment.outputs:sun_direction_z>
     custom double outputs:equipment_power
     double outputs:equipment_power.connect = </FLIP/Equipment.outputs:power_draw_w>
     custom double outputs:charger_heat_w

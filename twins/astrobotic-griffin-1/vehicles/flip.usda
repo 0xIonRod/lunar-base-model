@@ -6,7 +6,7 @@
 )
 
 def Xform "FLIP" (
-    documentation = "Astrolab FLIP four-wheel lunar rover study proxy with finite EPS and Modelica drivetrain."
+    doc = "Astrolab FLIP four-wheel lunar rover study proxy with finite EPS and Modelica drivetrain."
     kind = "assembly"
     prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysxRigidBodyAPI", "PhysicsMassAPI", "PhysxVehicleContextAPI", "PhysxVehicleTankDifferentialAPI", "LunCoCatalogAPI", "CollectionAPI:components"]
     prepend references = [@lunco://components/avionics/obc.usda@</OBC>, @lunco://components/mobility/drive_laws/modelica_skid.usda@</DriveLaw>]
@@ -56,11 +56,11 @@ def Xform "FLIP" (
     float outputs:battery_drained
     float outputs:battery_drained.connect = </FLIP/Battery.outputs:drained>
     custom double inputs:target_mount_x
-    double inputs:target_mount_x.connect = </FLIP/SolarArray/Environment.outputs:sun_mount_x>
+    double inputs:target_mount_x.connect = </FLIP/SolarArray/Environment.outputs:sun_direction_x>
     custom double inputs:target_mount_y
-    double inputs:target_mount_y.connect = </FLIP/SolarArray/Environment.outputs:sun_mount_y>
+    double inputs:target_mount_y.connect = </FLIP/SolarArray/Environment.outputs:sun_direction_y>
     custom double inputs:target_mount_z
-    double inputs:target_mount_z.connect = </FLIP/SolarArray/Environment.outputs:sun_mount_z>
+    double inputs:target_mount_z.connect = </FLIP/SolarArray/Environment.outputs:sun_direction_z>
     string lunco:ui:surfaceId = "vessel-hud"
     string lunco:ui:visibilityMode = "possessed"
     bool physxRigidBody:enableCCD = true
@@ -69,7 +69,7 @@ def Xform "FLIP" (
     custom double inputs:sun_visibility
     double inputs:sun_visibility.connect = </FLIP/SolarArray/Environment.outputs:sun_visibility>
     custom double inputs:solar_cell_temperature_k = 298.15 (
-        documentation = "Prescribed cell temperature in K at the reference condition until a panel thermal network drives this boundary. This is not motor/chassis temperature or a flight-calibrated lunar cell temperature."
+        doc = "Prescribed cell temperature in K at the reference condition until a panel thermal network drives this boundary. This is not motor/chassis temperature or a flight-calibrated lunar cell temperature."
     )
     custom double outputs:solar_temperature_k
     double outputs:solar_temperature_k.connect = </FLIP/SolarArray.outputs:temperature_k>
@@ -578,7 +578,7 @@ def Xform "FLIP" (
     }
     def Scope "Thermal" (
         prepend apiSchemas = ["CollectionAPI:components"]
-        documentation = "Lumped drivetrain/hub/brake and wheel thermal banks; contact heat enters a passive wheel/ground conduction network. Capacities and conductances are explicit study assumptions, not calibrated FLIP data."
+        doc = "Lumped drivetrain/hub/brake and wheel thermal banks; contact heat enters a passive wheel/ground conduction network. Capacities and conductances are explicit study assumptions, not calibrated FLIP data."
         active = true
     )
     {

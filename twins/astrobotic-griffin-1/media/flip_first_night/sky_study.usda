@@ -1,0 +1,69 @@
+#usda 1.0
+(
+    defaultPrim = "Griffin1SurfaceOps"
+    upAxis = "Y"
+    metersPerUnit = 1.0
+)
+
+def Xform "World"
+{
+}
+
+def Xform "Griffin1SurfaceOps" (
+    prepend references = @twin://astrobotic-griffin-1/scenes/flip_cad_drive.usda@</Griffin1SurfaceOps>
+)
+{
+    over "FLIP"
+    {
+        over "SolarMechanism"
+        {
+            over "Controller"
+            {
+                double inputs:command_deg = 0.0
+            }
+        }
+    }
+    def Xform "SkyProbe" (
+        prepend references = @lunco://components/environment/probe.usda@</EnvironmentProbe>
+    )
+    {
+        custom double3 xformOp:translate = (0.0, 1.5, 0.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        def LunCoSightLine "EarthSight"
+        {
+            rel lunco:sight:target = </Griffin1SurfaceOps/SolarSystem/Earth>
+        }
+    }
+    def Xform "EarthPointing" (
+        prepend apiSchemas = ["LunCoProgramAPI"]
+    )
+    {
+        uniform token info:implementationSource = "sourceAsset"
+        uniform asset info:sourceAsset = @lunco://models/LunCo/Pointing/AntennaTracker.mo@
+        custom double parameters:tau = 0.05
+        custom double outputs:az = 0.0
+        custom double outputs:el = 0.0
+        custom double inputs:target_mount_x = 0.0
+        double inputs:target_mount_x.connect = </Griffin1SurfaceOps/SkyProbe/EarthSight.outputs:direction_x>
+        custom double inputs:target_mount_y = 0.0
+        double inputs:target_mount_y.connect = </Griffin1SurfaceOps/SkyProbe/EarthSight.outputs:direction_y>
+        custom double inputs:target_mount_z = 0.0
+        double inputs:target_mount_z.connect = </Griffin1SurfaceOps/SkyProbe/EarthSight.outputs:direction_z>
+    }
+    def Xform "SunPointing" (
+        prepend apiSchemas = ["LunCoProgramAPI"]
+    )
+    {
+        uniform token info:implementationSource = "sourceAsset"
+        uniform asset info:sourceAsset = @lunco://models/LunCo/Pointing/AntennaTracker.mo@
+        custom double parameters:tau = 0.05
+        custom double outputs:az = 0.0
+        custom double outputs:el = 0.0
+        custom double inputs:target_mount_x = 0.0
+        double inputs:target_mount_x.connect = </Griffin1SurfaceOps/SkyProbe.outputs:sun_direction_x>
+        custom double inputs:target_mount_y = 0.0
+        double inputs:target_mount_y.connect = </Griffin1SurfaceOps/SkyProbe.outputs:sun_direction_y>
+        custom double inputs:target_mount_z = 0.0
+        double inputs:target_mount_z.connect = </Griffin1SurfaceOps/SkyProbe.outputs:sun_direction_z>
+    }
+}
