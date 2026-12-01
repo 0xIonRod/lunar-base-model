@@ -56,7 +56,6 @@ fn bank_plan(doc,edit_target,docs,index){
     let actual=lander+"/"+spec::ramp_names()[index];let old=frames::mount_local_transform(doc,actual);
     if !old.ok{throw("Installed bank frame is unavailable");}
     let placement=bank_placements(model,docs,index);let position=placement.position;
-    let contract=query("ReadActiveTwinContract");if contract.open!=true{throw("Active Twin contract is unavailable");}
     let ops=[];
     let found=query("QueryUsdPrim",#{doc_id:doc,path:root});if found.type_name!=(){throw("Packaging bank already exists; revise its explicit placement instead");}
     ops.push(#{SetActive:#{edit_target:edit_target,path:actual,active:false}});
@@ -68,7 +67,7 @@ fn bank_plan(doc,edit_target,docs,index){
         #{label:"toe",parent:root+"/MiddleSection",name:"ToeSection",pose:placement.toe}]{
         let asset=model.value(component_owner(member.label)+"::componentAsset");
         ops.push(#{AddPrim:#{edit_target:edit_target,parent_path:member.parent,name:member.name,type_name:"Xform",
-            reference:"twin://"+contract.name+"/"+asset,reference_prim_path:"/RampSection"}});
+            reference:"twin:/"+asset,reference_prim_path:"/RampSection"}});
         let placement=frames::place_plan(edit_target,member.parent+"/"+member.name,
             member.pose.translation,frames::mount_xyz_deg_from_quat(member.pose.rotation),());
         if !placement.ok{return placement;}for op in placement.ops{ops.push(op);}

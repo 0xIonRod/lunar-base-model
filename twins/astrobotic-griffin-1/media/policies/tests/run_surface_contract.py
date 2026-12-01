@@ -38,7 +38,7 @@ with ProductionSession(args.port,windowed=True,extra_args=['--scene',str(scene),
  prim='/Griffin1SurfaceOps/FilmSource'
  def attr(name,kind,value):return {'SetAttribute':{'edit_target':'@root@','path':prim,'name':name,'type_name':kind,'value':value}}
  cmd('ApplyUsdOps',doc_id=doc,label='Reference the authored film policy',ops=[
-  {'AddPrim':{'edit_target':'@root@','parent_path':'/Griffin1SurfaceOps','name':'FilmSource','type_name':'LunCoPolicy','reference':'twin://astrobotic-griffin-1/media/griffin_flip_v13/scenes/drive.usda','reference_prim_path':'/Griffin1SurfaceOps/DrivePowerProperties'}}])
+  {'AddPrim':{'edit_target':'@root@','parent_path':'/Griffin1SurfaceOps','name':'FilmSource','type_name':'LunCoPolicy','reference':'twin:/media/griffin_flip_v13/scenes/drive.usda','reference_prim_path':'/Griffin1SurfaceOps/DrivePowerProperties'}}])
  entries=[('power_surface','film-motor'),('route_energy_surface','route-short'),('route_drive_surface','energy-blue'),('route_balance_surface','route-long'),('drive_power_surface','drive-power'),('route_dual_surface','energy-amber')]
  for i,(entry,surface) in enumerate(entries):
   def attr(name,kind,value):return {'SetAttribute':{'edit_target':'@root@','path':prim,'name':name,'type_name':kind,'value':value}}
