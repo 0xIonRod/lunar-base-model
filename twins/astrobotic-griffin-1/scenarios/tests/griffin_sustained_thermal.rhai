@@ -133,6 +133,10 @@ fn finish_report(state) {
 
 fn on_tick(me,ctx) {
     if this.done {return;}
+    // A failure that stops the study (a rejected or failed solve, a changed
+    // source) ends the test once with an ERROR verdict instead of raising on
+    // every following tick.
+    try {
     this.ticks+=1;if this.ticks>6000 {throw("sustained thermal experiment did not finish at "+this.phase);}
     if this.phase=="parse" {
         let compile=query("CompileStatus",#{doc_id:this.doc});
@@ -243,5 +247,9 @@ fn on_tick(me,ctx) {
         this.index+=1;
         if this.index<this.names.len() {this.phase="read";return;}
         this=finish_report(this);
+    }
+    } catch (error) {
+        this.done=true;
+        report_verdict_state("GRIFFIN SUSTAINED THERMAL","error","GRIFFIN_SUSTAINED_THERMAL",[error.to_string()],0);
     }
 }
