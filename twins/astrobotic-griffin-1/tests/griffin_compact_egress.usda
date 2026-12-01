@@ -6,7 +6,7 @@
 )
 
 def Xform "Griffin1SurfaceOps" (
-    prepend references = @twin://astrobotic-griffin-1/environments/lunar_surface_base.usda@</LunarSurface>
+    prepend references = @twin:/environments/lunar_surface_base.usda@</LunarSurface>
     prepend apiSchemas = ["LunCoCatalogAPI", "LunCoEpochAPI"]
     kind = "assembly"
     doc = "Griffin-1 landing study: guided descent, touchdown, top-deck FLIP egress, and bounded rover operations."
@@ -27,14 +27,14 @@ def Xform "Griffin1SurfaceOps" (
     custom string lunco:anchor:status = "MOON_ME ENU frame at NOBILE03 regional center; local height zero is the normalized terrain datum"
     custom string lunco:lighting:contract = "all Griffin and FLIP geometry uses LunarSurface/Sun polar direction and the authored mission epoch"
     custom string lunco:route:status = "ramp entry marker moved outside descent column; center lane remains clear of four solid legs"
-    custom string lunco:terrain:source = "twin://astrobotic-griffin-1/Assets.toml#nobile03_dem.process -> native pipeline -> .cache/terrain/nobile03 (.pipeline.toml)"
+    custom string lunco:terrain:source = "twin:/Assets.toml#nobile03_dem.process -> native pipeline -> .cache/terrain/nobile03 (.pipeline.toml)"
     def "SolarSystem" (
         prepend references = @lunco://celestial/solar_system.usda@</SolarSystem>
     )
     {
     }
     def Xform "Environment" (
-        prepend references = @twin://astrobotic-griffin-1/environments/south_pole_surrogate.usda@</SouthPoleSurrogate>
+        prepend references = @twin:/environments/south_pole_surrogate.usda@</SouthPoleSurrogate>
     )
     {
     }
@@ -59,7 +59,7 @@ def Xform "Griffin1SurfaceOps" (
         }
     }
     def "Lander" (
-        prepend references = [@twin://astrobotic-griffin-1/vehicles/griffin_1.usda@</Griffin1>, @lunco://components/gnc/position_pid_guidance.usda@</PositionPIDGuidance>]
+        prepend references = [@twin:/vehicles/griffin_1.usda@</Griffin1>, @lunco://components/gnc/position_pid_guidance.usda@</PositionPIDGuidance>]
         doc = "Final-approach study starts at 60 m with all connected rigid bodies at rest, yawed 172.483 degrees toward the Sun at the authored site/epoch. Guidance immediately descends while tracking solar heading. The initial yaw is an epoch-specific study value, not a flight attitude plan."
     )
     {
@@ -165,7 +165,7 @@ def Xform "Griffin1SurfaceOps" (
         }
     }
     def "FLIP" (
-        references = @twin://astrobotic-griffin-1/vehicles/flip_v5.usda@</FLIP>
+        references = @twin:/vehicles/flip_v5.usda@</FLIP>
     )
     {
         custom double3 xformOp:translate = (0.0, 62.82, 0.0)
@@ -330,7 +330,7 @@ def Xform "Griffin1SurfaceOps" (
         )
         {
             uniform token info:implementationSource = "sourceAsset"
-            uniform asset info:sourceAsset = @twin://astrobotic-griffin-1/scenarios/griffin_1_surface_ops.rhai@
+            uniform asset info:sourceAsset = @twin:/scenarios/griffin_1_surface_ops.rhai@
         }
     }
     def Scope "FlipRoute" (
@@ -359,7 +359,7 @@ def Xform "Griffin1SurfaceOps" (
         )
         {
             uniform token info:implementationSource = "sourceAsset"
-            uniform asset info:sourceAsset = @twin://astrobotic-griffin-1/scenarios/tests/griffin_compact_egress.rhai@
+            uniform asset info:sourceAsset = @twin:/scenarios/tests/griffin_compact_egress.rhai@
         }
     }
 }

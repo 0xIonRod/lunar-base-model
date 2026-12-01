@@ -6,7 +6,7 @@ fn attr(path,name,kind,value) {
     #{SetAttribute:#{edit_target:"@root@",path:path,name:name,type_name:kind,value:value}}
 }
 fn datum(name) {
-    let m=sysml_model("twin://astrobotic-griffin-1/requirements/griffin_presentation_study.sysml");
+    let m=sysml_model("twin:/requirements/griffin_presentation_study.sysml");
     let v=m.value("GriffinPresentationStudy::SocialFinish::"+name);
     if v==() {throw("Missing social appearance datum: "+name);}
     v
@@ -29,7 +29,7 @@ fn materials_plan(doc) {
     if query("QueryUsdPrim",#{doc_id:doc,path:root,attrs:[]}).type_name!=() {throw("Presentation materials already exist; inspect before revising");}
     let ops=[add("/FLIP","PresentationLooks","Scope")];
     for name in ["Frame","Chassis","DarkHousing","Tread","Spider","Cable","Fastener","Lens"] {
-        ops=shader(ops,root,name,"twin://astrobotic-griffin-1/shaders/hardware_finish.wesl");
+        ops=shader(ops,root,name,"twin:/shaders/hardware_finish.wesl");
         let p=root+"/"+name+"/Surface";
         ops.push(attr(p,"inputs:base_color","color3f",text_color(datum(name+"Color"))));
         ops.push(attr(p,"inputs:diffuseColor","color3f",text_color(datum(name+"Color"))));
@@ -37,7 +37,7 @@ fn materials_plan(doc) {
             ops.push(attr(p,"inputs:"+item[0],"float",datum(name+item[1]).to_string()));
         }
     }
-    ops=shader(ops,root,"Cell","twin://astrobotic-griffin-1/shaders/photovoltaic_finish.wesl");
+    ops=shader(ops,root,"Cell","twin:/shaders/photovoltaic_finish.wesl");
     let p=root+"/Cell/Surface";
     for item in [["cell_color","CellColor"],["electrode_color","ElectrodeColor"]] {
         ops.push(attr(p,"inputs:"+item[0],"color3f",text_color(datum(item[1]))));
@@ -114,14 +114,14 @@ fn check(doc,group) {
 }
 
 fn hardware_ops(shader,prefix) {
-    let m=sysml_model("twin://astrobotic-griffin-1/requirements/griffin_presentation_study.sysml");
+    let m=sysml_model("twin:/requirements/griffin_presentation_study.sysml");
     let owner="GriffinPresentationStudy::HardwareFinish::"+prefix;
     let color=m.value(owner+"Color");
     let metallic=m.value(owner+"Metallic");
     let roughness=m.value(owner+"Roughness");
     if color==() || metallic==() || roughness==() {throw("Missing existing hardware finish: "+prefix);}
     let ops=[attr(shader,"info:implementationSource","token","\"sourceAsset\""),
-        attr(shader,"info:wesl:sourceAsset","asset","@twin://astrobotic-griffin-1/shaders/hardware_finish.wesl@"),
+        attr(shader,"info:wesl:sourceAsset","asset","@twin:/shaders/hardware_finish.wesl@"),
         attr(shader,"inputs:base_color","color3f",text_color(color)),
         attr(shader,"inputs:diffuseColor","color3f",text_color(color)),
         attr(shader,"inputs:metallic","float",metallic.to_string()),
@@ -185,12 +185,12 @@ fn bus_hardware_plan(doc) {
     #{doc_id:doc,generation:q.generation,ops:ops}
 }
 fn check_bus_hardware(doc) {
-    let m=sysml_model("twin://astrobotic-griffin-1/requirements/griffin_presentation_study.sysml");
+    let m=sysml_model("twin:/requirements/griffin_presentation_study.sysml");
     let checks=0;
     for row in [["FrameMetal","aluminum"],["TankCollars","aluminum"],["TankFrame","retention"]] {
         let p=query("QueryUsdPrim",#{doc_id:doc,path:"/GriffinBus/Looks/"+row[0]+"/Surface",
           attrs:["info:wesl:sourceAsset","inputs:base_color","inputs:diffuseColor","inputs:metallic","inputs:roughness"]});
-        if p.attrs["info:wesl:sourceAsset"]!="twin://astrobotic-griffin-1/shaders/hardware_finish.wesl" {throw("Wrong bus hardware shader");}
+        if p.attrs["info:wesl:sourceAsset"]!="twin:/shaders/hardware_finish.wesl" {throw("Wrong bus hardware shader");}
         let prefix="GriffinPresentationStudy::HardwareFinish::"+row[1];
         let color=m.value(prefix+"Color");
         for i in 0..3 {for channel in ["base_color","diffuseColor"] {
@@ -213,9 +213,9 @@ fn blanket_detail_plan(doc,component) {
     let shader=blanket_path(component);
     let q=query("InspectUsdDocument",#{doc_id:doc,path:shader});
     if !q.prim.exists {throw("Open the canonical blanket owner: "+shader);}
-    let m=sysml_model("twin://astrobotic-griffin-1/requirements/griffin_presentation_study.sysml");
+    let m=sysml_model("twin:/requirements/griffin_presentation_study.sysml");
     let ops=[attr(shader,"info:implementationSource","token","\"sourceAsset\""),
-        attr(shader,"info:wesl:sourceAsset","asset","@twin://astrobotic-griffin-1/shaders/thermal_blanket.wesl@")];
+        attr(shader,"info:wesl:sourceAsset","asset","@twin:/shaders/thermal_blanket.wesl@")];
     for row in [["micro_scale","MicroScalePerM"],["micro_strength","MicroSlope"]] {
         let v=m.value("GriffinPresentationStudy::BlanketFinish::"+row[1]);
         if v==() {throw("Missing fine blanket control: "+row[1]);}
@@ -226,8 +226,8 @@ fn blanket_detail_plan(doc,component) {
 fn check_blanket_detail(doc,component) {
     let p=query("QueryUsdPrim",#{doc_id:doc,path:blanket_path(component),
       attrs:["info:wesl:sourceAsset","inputs:micro_scale","inputs:micro_strength"]});
-    if p.attrs["info:wesl:sourceAsset"]!="twin://astrobotic-griffin-1/shaders/thermal_blanket.wesl" {throw("Wrong blanket shader");}
-    let m=sysml_model("twin://astrobotic-griffin-1/requirements/griffin_presentation_study.sysml");
+    if p.attrs["info:wesl:sourceAsset"]!="twin:/shaders/thermal_blanket.wesl" {throw("Wrong blanket shader");}
+    let m=sysml_model("twin:/requirements/griffin_presentation_study.sysml");
     for row in [["micro_scale","MicroScalePerM"],["micro_strength","MicroSlope"]] {
         let expected=m.value("GriffinPresentationStudy::BlanketFinish::"+row[1]);
         if abs(p.attrs["inputs:"+row[0]]-expected)>0.00001 {throw("Blanket control readback differs from SysML");}

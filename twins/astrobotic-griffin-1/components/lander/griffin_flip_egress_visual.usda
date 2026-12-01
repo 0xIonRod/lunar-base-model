@@ -10,12 +10,12 @@ def Xform "World"
     def Scope "Looks"
     {
         def Material "Structure" (
-            prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_ramp_root_section_visual.usda@</RampSection/Looks/RampStructure>
+            prepend references = @./griffin_ramp_root_section_visual.usda@</RampSection/Looks/RampStructure>
         )
         {
         }
         def Material "Walking" (
-            prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_ramp_root_section_visual.usda@</RampSection/Looks/RampWalkingPlate>
+            prepend references = @./griffin_ramp_root_section_visual.usda@</RampSection/Looks/RampWalkingPlate>
         )
         {
         }
@@ -26,7 +26,7 @@ def Xform "World"
             def Shader "Surface"
             {
                 uniform token info:implementationSource = "sourceAsset"
-                custom asset info:wesl:sourceAsset = @twin://astrobotic-griffin-1/shaders/woven_webbing.wesl@
+                custom asset info:wesl:sourceAsset = @twin:/shaders/woven_webbing.wesl@
                 custom token outputs:surface = ""
                 custom color3f inputs:base_color = (0.30000001192092896, 0.2800000011920929, 0.23999999463558197)
                 custom color3f inputs:diffuseColor = (0.30000001192092896, 0.2800000011920929, 0.23999999463558197)

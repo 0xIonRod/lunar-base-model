@@ -6,7 +6,7 @@
 )
 
 def Xform "Griffin1SurfaceOps" (
-    prepend references = @twin://astrobotic-griffin-1/scenes/griffin_1_surface_ops.usda@</Griffin1SurfaceOps>
+    prepend references = @twin:/scenes/griffin_1_surface_ops.usda@</Griffin1SurfaceOps>
     kind = "assembly"
     documentation = "Twin-owned Griffin surface-operations contract and repeatability test."
 )
@@ -21,7 +21,7 @@ def Xform "Griffin1SurfaceOps" (
         )
         {
             uniform token info:implementationSource = "sourceAsset"
-            uniform asset info:sourceAsset = @twin://astrobotic-griffin-1/scenarios/tests/griffin_surface_ops_contract.rhai@
+            uniform asset info:sourceAsset = @twin:/scenarios/tests/griffin_surface_ops_contract.rhai@
         }
     }
 }

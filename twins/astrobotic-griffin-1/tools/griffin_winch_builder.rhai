@@ -51,7 +51,7 @@ fn program(edit,net,name,asset) {
 }
 fn thermal_drive_ops(edit,net,c) {
     let drive=net+"/WinchDrive";let mass=net+"/WinchMass";let heat=net+"/WinchHeat";let radiator=net+"/WinchRadiator";
-    let ops=program(edit,net,"WinchDrive","twin://astrobotic-griffin-1/models/GriffinWinchDrive.mo");
+    let ops=program(edit,net,"WinchDrive","twin:/models/GriffinWinchDrive.mo");
     ops+=program(edit,net,"WinchMass","lunco://models/LunCo/Thermal/ThermalMass.mo");
     ops+=program(edit,net,"WinchHeat","lunco://models/LunCo/Thermal/HeatLoad.mo");
     ops+=program(edit,net,"WinchRadiator","lunco://models/LunCo/Thermal/Radiator.mo");
@@ -132,7 +132,7 @@ fn fixture_plan(doc,edit,unpowered) {
     ops.push(support::connection(edit,battery,"connectors:p","token",[net+"/WinchDrive.connectors:p"]));
     let members=[battery];members+=member_names(net);
     ops.push(#{SetRelationship:#{edit_target:edit,path:net,name:"collection:components:includes",targets:members}});
-    ops+=program(edit,"/World","Tether","twin://astrobotic-griffin-1/models/GriffinTetherPairStudy.mo");
+    ops+=program(edit,"/World","Tether","twin:/models/GriffinTetherPairStudy.mo");
     ops.push(support::attribute(edit,tether,"lunco:program:realtimeSafe","bool","false"));
     for row in [["stiffness",c.stiffness],["damping",c.damping],["initial_length",c.initial_length],
         ["preload_tension",c.preload],["payout_extension",c.payout_extension],["tension_limit",c.tension_limit],
@@ -147,7 +147,7 @@ fn fixture_plan(doc,edit,unpowered) {
     }
     ops.push(support::connection(edit,tether,"inputs:drive_powered","double",[net+".outputs:winch_available"]));
     ops.push(support::add(edit,"/World","WinchObservation","Scope"));
-    ops+=program(edit,"/World/WinchObservation","Program","twin://astrobotic-griffin-1/scenarios/tests/griffin_winch_power.rhai");
+    ops+=program(edit,"/World/WinchObservation","Program","twin:/scenarios/tests/griffin_winch_power.rhai");
     ops.push(support::attribute(edit,"/World/WinchObservation/Program","inputs:initially_unpowered","bool",if unpowered {"true"}else{"false"}));
     #{ok:true,ops:ops,kind:"griffin_winch_power_fixture",source_revision:c.source_revision}
 }

@@ -18,7 +18,7 @@ fn visual_plan(doc) {
     if query("InspectUsdDocument",#{doc_id:doc,path:root}).prim.exists {return #{doc_id:doc,generation:q.generation,ops:[]};}
     let ops=[surface::add("/Griffin1","LiveTethers","Xform"),surface::add(root,"Looks","Scope")];
     ops.push(#{AddPrim:#{edit_target:"@root@",parent_path:root+"/Looks",name:"Webbing",type_name:"Material",
-        reference:"twin://astrobotic-griffin-1/components/lander/griffin_flip_egress_visual.usda",reference_prim_path:"/World/Looks/Webbing"}});
+        reference:"twin:/components/lander/griffin_flip_egress_visual.usda",reference_prim_path:"/World/Looks/Webbing"}});
     for side in ["Left","Right"] {
         let holder=root+"/"+side;ops.push(surface::add(root,side,"Xform"));
         for name in ["Span"] {
@@ -57,7 +57,7 @@ fn install_plan(doc) {
         ops.push(surface::attr(wheel,"inputs:brake","double","0.0"));
     }
     ops.push(surface::attr(tether,"info:implementationSource","token","\"sourceAsset\""));
-    ops.push(surface::attr(tether,"info:sourceAsset","asset","@twin://astrobotic-griffin-1/models/GriffinTetherPairStudy.mo@"));
+    ops.push(surface::attr(tether,"info:sourceAsset","asset","@twin:/models/GriffinTetherPairStudy.mo@"));
     for row in [["stiffness","stiffnessNPerM"],["damping","dampingNsPerM"],["initial_length","initialLengthM"],
       ["preload_tension","targetPretensionN"],["governor_tension","governorTensionN"],["pose_tension","poseTensionN"],
       ["loading_response_time","loadingResponseTimeS"],["unloading_response_time","unloadingResponseTimeS"],
@@ -114,7 +114,7 @@ fn install_plan(doc) {
     ops.push(surface::attr(tether,"inputs:governed_speed","double",datum("governedDescentSpeedMps").to_string()));
     ops.push(surface::attr(tether,"inputs:payout_stop_speed","double",datum("payoutStopSpeedMps").to_string()));
     ops.push(surface::attr(tether,"outputs:drive_scale","double","1.0"));
-    ops.push(surface::attr(program,"info:sourceAsset","asset","@twin://astrobotic-griffin-1/scenarios/griffin_tether_egress.rhai@"));
+    ops.push(surface::attr(program,"info:sourceAsset","asset","@twin:/scenarios/griffin_tether_egress.rhai@"));
     ops.push(surface::attr(program,"inputs:verification_mode","bool","false"));
     for output in ["force_x","force_y","force_z","reaction_x","reaction_y","reaction_z",
       "torque_x","torque_y","torque_z","reaction_torque_x","reaction_torque_y","reaction_torque_z",

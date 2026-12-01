@@ -10,7 +10,7 @@ def Xform "World"
 }
 
 def Xform "Griffin1SurfaceOps" (
-    prepend references = @twin://astrobotic-griffin-1/scenes/flip_cad_drive.usda@</Griffin1SurfaceOps>
+    prepend references = @twin:/scenes/flip_cad_drive.usda@</Griffin1SurfaceOps>
 )
 {
     over "FLIP"

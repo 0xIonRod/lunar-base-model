@@ -33,7 +33,7 @@ def Xform "GriffinRoverDeliveryTest" (
         float physics:friction = 1.0
     }
     def Xform "Lander" (
-        prepend references = @twin://astrobotic-griffin-1/vehicles/griffin_1.usda@</Griffin1>
+        prepend references = @twin:/vehicles/griffin_1.usda@</Griffin1>
     )
     {
         double3 xformOp:translate = (0.0, 14.0, 0.0)
@@ -42,7 +42,7 @@ def Xform "GriffinRoverDeliveryTest" (
         custom string lunco:test:role = "dynamic Griffin lander"
     }
     def Xform "Rover" (
-        prepend references = @twin://astrobotic-griffin-1/vehicles/flip.usda@</FLIP>
+        prepend references = @twin:/vehicles/flip.usda@</FLIP>
     )
     {
         custom double3 xformOp:translate = (0.0, 17.02, 0.0)
@@ -87,7 +87,7 @@ def Xform "GriffinRoverDeliveryTest" (
     )
     {
         uniform token info:implementationSource = "sourceAsset"
-        uniform asset info:sourceAsset = @twin://astrobotic-griffin-1/scenarios/griffin_1_delivery_release.rhai@
+        uniform asset info:sourceAsset = @twin:/scenarios/griffin_1_delivery_release.rhai@
         uniform bool lunco:program:realtimeSafe = false
     }
 }

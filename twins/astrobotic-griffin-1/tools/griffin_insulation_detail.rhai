@@ -5,7 +5,7 @@ import "griffin_tank_finish" as finish;
 // Pure geometry plans for the photo-derived insulation study. Each plan is
 // committed by the caller through the generation-checked document owner.
 fn settings() {
-    let model = sysml_model("twin://astrobotic-griffin-1/requirements/griffin_photo_wrapping.sysml");
+    let model = sysml_model("twin:/requirements/griffin_photo_wrapping.sysml");
     let values = #{};
     for name in ["BusColumns", "BusRows", "AftHemDropM", "AftPleatDepthM", "BusOutsetM", "BusLowerOverhangM",
                  "BusFoldDepthM", "BusEdgeGatherM", "ShellThicknessM",

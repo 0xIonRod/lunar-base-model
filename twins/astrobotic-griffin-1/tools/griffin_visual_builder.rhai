@@ -3711,7 +3711,7 @@ fn refine_griffin_engine_skirt_plan(doc, edit_target, root) {
         ops.push(#{AddPrim:#{edit_target:edit_target,path:blanket,type_name:"Material"}});
     }
     ops.push(#{SetReferenceArcs:#{edit_target:edit_target,path:blanket,list_op:"Explicit",references:[
-        #{asset_path:"twin://astrobotic-griffin-1/components/lander/griffin_bus_visual.usda",
+        #{asset_path:"twin:/components/lander/griffin_bus_visual.usda",
           prim_path:"/GriffinBus/Looks/ExteriorPanels"}]}});
     ops.push(#{SetApiSchemas:#{edit_target:edit_target,path:shell_path,
         schemas:["PhysicsCollisionAPI","MaterialBindingAPI"]}});
@@ -5749,7 +5749,7 @@ fn axial_landing_gear_plan(doc, edit_target, root) {
         let mount=root+"/"+name+"_BusMount";
         if !support::query_ok(assembly_builder::composed_query(doc,#{path:mount,children:false})) {
             ops.push(#{AddPrim:#{edit_target:edit_target,parent_path:root,name:name+"_BusMount",type_name:"Xform",
-                reference:"twin://astrobotic-griffin-1/components/lander/griffin_landing_leg_visual.usda",reference_prim_path:"/LandingLeg"}});
+                reference:"twin:/components/lander/griffin_landing_leg_visual.usda",reference_prim_path:"/LandingLeg"}});
         }
         let place=assembly_builder::place_plan(edit_target,mount,vec3_array(stations[i]),[0.0,yaws[i],0.0],());
         if !place.ok {return place;} for op in place.ops {ops.push(op);}

@@ -6,7 +6,7 @@
 )
 
 def Xform "Griffin1SurfaceOps" (
-    prepend references = @twin://astrobotic-griffin-1/scenes/griffin_1_surface_ops.usda@</Griffin1SurfaceOps>
+    prepend references = @twin:/scenes/griffin_1_surface_ops.usda@</Griffin1SurfaceOps>
 )
 {
     over "CompactEgressObservation"

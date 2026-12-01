@@ -27,7 +27,7 @@ def Xform "GriffinFlipNoJoint" (
         bool physics:collisionEnabled = true
     }
     def Xform "Lander" (
-        prepend references = @twin://astrobotic-griffin-1/vehicles/griffin_1.usda@</Griffin1>
+        prepend references = @twin:/vehicles/griffin_1.usda@</Griffin1>
     )
     {
         double3 xformOp:translate = (0.0, 10.0, 0.0)
@@ -35,7 +35,7 @@ def Xform "GriffinFlipNoJoint" (
         double3 physics:velocity = (0.0, -0.5, 0.0)
     }
     def Xform "Rover" (
-        prepend references = @twin://astrobotic-griffin-1/vehicles/flip.usda@</FLIP>
+        prepend references = @twin:/vehicles/flip.usda@</FLIP>
     )
     {
         double3 xformOp:translate = (0.0, 4.0, 0.0)

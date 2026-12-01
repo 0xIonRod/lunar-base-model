@@ -6,7 +6,7 @@
 )
 
 def Xform "GriffinRoverDeliveryTest" (
-    prepend references = @twin://astrobotic-griffin-1/tests/griffin_1_rover_delivery_test.usda@</GriffinRoverDeliveryTest>
+    prepend references = @./griffin_1_rover_delivery_test.usda@</GriffinRoverDeliveryTest>
     kind = "assembly"
     doc = "Post-release physics topology and performance regression fixture."
 )
@@ -18,7 +18,7 @@ def Xform "GriffinRoverDeliveryTest" (
         )
         {
             uniform token info:implementationSource = "sourceAsset"
-            uniform asset info:sourceAsset = @twin://astrobotic-griffin-1/scenarios/tests/griffin_detach_stability.rhai@
+            uniform asset info:sourceAsset = @twin:/scenarios/tests/griffin_detach_stability.rhai@
             uniform bool lunco:program:realtimeSafe = false
         }
     }

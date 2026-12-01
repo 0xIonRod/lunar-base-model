@@ -109,7 +109,7 @@ fn skirt_finish_plan(doc) {
     let root="/World/EngineSkirt";
     let q=query("InspectUsdDocument",#{doc_id:doc,path:root});
     if !q.prim.exists {throw("Open the canonical engine-skirt component");}
-    let model=sysml_model("twin://astrobotic-griffin-1/requirements/griffin_presentation_study.sysml");
+    let model=sysml_model("twin:/requirements/griffin_presentation_study.sysml");
     let prefix="GriffinPresentationStudy::EngineBayFinish::";
     let color=model.value(prefix+"apronColor");
     let metallic=model.value(prefix+"apronMetallic");
@@ -146,7 +146,7 @@ fn skirt_finish_check(doc) {
         || apron.relationships["material:binding"]!=[root+"/Looks/BayApronSatin"] {
         throw("Skirt apron must retain render-only ownership and its separate satin binding");
     }
-    let model=sysml_model("twin://astrobotic-griffin-1/requirements/griffin_presentation_study.sysml");
+    let model=sysml_model("twin:/requirements/griffin_presentation_study.sysml");
     let prefix="GriffinPresentationStudy::EngineBayFinish::";
     for item in [["Looks/BayApronSatin/Surface","inputs:metallic","apronMetallic"],
                  ["Looks/BayApronSatin/Surface","inputs:roughness","apronRoughness"],

@@ -79,7 +79,7 @@ def Xform "World" (
         )
         {
             uniform token info:implementationSource = "sourceAsset"
-            uniform asset info:sourceAsset = @twin://astrobotic-griffin-1/models/GriffinWinchDrive.mo@
+            uniform asset info:sourceAsset = @twin:/models/GriffinWinchDrive.mo@
             uniform bool lunco:program:realtimeSafe = true
             custom double parameters:efficiency = 0.8
             custom double parameters:idle_power_w = 15.0
@@ -147,7 +147,7 @@ def Xform "World" (
     )
     {
         uniform token info:implementationSource = "sourceAsset"
-        uniform asset info:sourceAsset = @twin://astrobotic-griffin-1/models/GriffinTetherPairStudy.mo@
+        uniform asset info:sourceAsset = @twin:/models/GriffinTetherPairStudy.mo@
         uniform bool lunco:program:realtimeSafe = false
         custom double inputs:stiffness = 4000.0
         custom double inputs:damping = 300.0
@@ -182,7 +182,7 @@ def Xform "World" (
         )
         {
             uniform token info:implementationSource = "sourceAsset"
-            uniform asset info:sourceAsset = @twin://astrobotic-griffin-1/scenarios/tests/griffin_winch_power.rhai@
+            uniform asset info:sourceAsset = @twin:/scenarios/tests/griffin_winch_power.rhai@
             uniform bool lunco:program:realtimeSafe = true
             custom bool inputs:initially_unpowered = false
         }

@@ -21,7 +21,7 @@ def Xform "World"
         bool physics:collisionEnabled = true
     }
     def Xform "Lander" (
-        prepend references = @twin://astrobotic-griffin-1/vehicles/griffin_1.usda@</Griffin1>
+        prepend references = @twin:/vehicles/griffin_1.usda@</Griffin1>
     )
     {
         custom double3 xformOp:translate = (0.0, 1000.0, 0.0)

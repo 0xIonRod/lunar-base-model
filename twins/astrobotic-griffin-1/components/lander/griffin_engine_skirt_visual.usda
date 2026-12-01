@@ -372,7 +372,7 @@ def Xform "World"
         def Scope "Looks"
         {
             def Material "BayBlanket" (
-                references = @twin://astrobotic-griffin-1/components/lander/griffin_bus_visual.usda@</GriffinBus/Looks/ExteriorPanels>
+                references = @./griffin_bus_visual.usda@</GriffinBus/Looks/ExteriorPanels>
             )
             {
                 token outputs:surface
@@ -386,7 +386,7 @@ def Xform "World"
                     float inputs:sheen = 0.3499999940395355
                     float inputs:v_scale = 1.399999976158142
                     uniform token info:implementationSource = "sourceAsset"
-                    asset info:wesl:sourceAsset = @twin://astrobotic-griffin-1/shaders/thermal_blanket.wesl@
+                    asset info:wesl:sourceAsset = @twin:/shaders/thermal_blanket.wesl@
                     custom float inputs:micro_scale = 240.0
                     custom float inputs:micro_strength = 0.014999999664723873
                 }
@@ -455,7 +455,7 @@ def Xform "World"
                     custom float inputs:metallic = 0.6600000262260437
                     custom float inputs:roughness = 0.23999999463558197
                     uniform token info:implementationSource = "sourceAsset"
-                    custom asset info:wesl:sourceAsset = @twin://astrobotic-griffin-1/shaders/thermal_blanket.wesl@
+                    custom asset info:wesl:sourceAsset = @twin:/shaders/thermal_blanket.wesl@
                     custom color3f inputs:foil_color = (0.5799999833106995, 0.6200000047683716, 0.6700000166893005)
                     custom color3f inputs:shade_color = (0.23999999463558197, 0.27000001072883606, 0.30000001192092896)
                     custom float inputs:crinkle = 12.0
@@ -476,7 +476,7 @@ def Xform "World"
                     custom float inputs:metallic = 0.5199999809265137
                     custom float inputs:roughness = 0.36000001430511475
                     uniform token info:implementationSource = "sourceAsset"
-                    custom asset info:wesl:sourceAsset = @twin://astrobotic-griffin-1/shaders/thermal_blanket.wesl@
+                    custom asset info:wesl:sourceAsset = @twin:/shaders/thermal_blanket.wesl@
                     custom color3f inputs:foil_color = (0.41999998688697815, 0.46000000834465027, 0.5099999904632568)
                     custom color3f inputs:shade_color = (0.23999999463558197, 0.27000001072883606, 0.30000001192092896)
                     custom float inputs:crinkle = 12.0

@@ -6,7 +6,7 @@
 )
 
 def Xform "World" (
-    prepend references = @twin://astrobotic-griffin-1/environments/lunar_surface_base.usda@</LunarSurface>
+    prepend references = @twin:/environments/lunar_surface_base.usda@</LunarSurface>
 )
 {
     def Scope "Scenario"
@@ -16,11 +16,11 @@ def Xform "World" (
         )
         {
             uniform token info:implementationSource = "sourceAsset"
-            uniform asset info:sourceAsset = @twin://astrobotic-griffin-1/scenarios/tests/flip_wheel_requirements.rhai@
+            uniform asset info:sourceAsset = @twin:/scenarios/tests/flip_wheel_requirements.rhai@
         }
     }
     def Xform "FLIP" (
-        references = @twin://astrobotic-griffin-1/vehicles/flip.usda@</FLIP>
+        references = @twin:/vehicles/flip.usda@</FLIP>
     )
     {
     }

@@ -10,7 +10,7 @@ def Xform "World"
 }
 
 def Xform "Griffin1SurfaceOps" (
-    prepend references = @twin://astrobotic-griffin-1/media/griffin_flip_v13/scenes/moon-region.usda@</Griffin1SurfaceOps>
+    prepend references = @twin:/media/griffin_flip_v13/scenes/moon-region.usda@</Griffin1SurfaceOps>
 )
 {
     def LunCoPolicy "FilmRecordingUI"

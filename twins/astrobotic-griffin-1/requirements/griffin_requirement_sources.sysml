@@ -24,43 +24,43 @@ package GriffinRequirementSources {
     part source_project_authoring_policy : EvidenceSource {
         doc /* Project authoring and review policy; not spacecraft engineering data. */
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/contracts/authoring.md";
+        attribute locator : SourceLocator = "twin:/contracts/authoring.md";
     }
 
     part source_project_part_contracts : EvidenceSource {
         doc /* Project part ownership, units and collision policy; study geometry remains explicitly provisional. */
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/contracts/parts.md";
+        attribute locator : SourceLocator = "twin:/contracts/parts.md";
     }
 
     part source_project_verification_boundary : EvidenceSource {
         doc /* Project acceptance and evidence policy, including planned and unavailable observations; not flight qualification. */
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/contracts/verification.md";
+        attribute locator : SourceLocator = "twin:/contracts/verification.md";
     }
 
     part source_project_check_catalog : EvidenceSource {
         doc /* Project screening cases and active/planned verification coverage. */
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/contracts/checks.md";
+        attribute locator : SourceLocator = "twin:/contracts/checks.md";
     }
 
     part source_project_landing_repeatability : EvidenceSource {
         doc /* Executable fixed-clock repeatability policy; simulator consistency rather than flight accuracy. */
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/tools/check_landing_determinism.sh";
+        attribute locator : SourceLocator = "twin:/tools/check_landing_determinism.sh";
     }
 
     part source_project_review_scene : EvidenceSource {
         doc /* Authored SI/Y-up static review camera and composition; visual-study context. */
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/scenes/griffin_flip_visual.usda";
+        attribute locator : SourceLocator = "twin:/scenes/griffin_flip_visual.usda";
     }
 
     part source_project_solar_contract : EvidenceSource {
         doc /* Project source-owned solar clearance and configuration assumptions; flight installation data remain unresolved. */
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/requirements/griffin_solar_requirements.sysml";
+        attribute locator : SourceLocator = "twin:/requirements/griffin_solar_requirements.sysml";
     }
 
     part source_pvwatts_temperature_coefficient : EvidenceSource {
@@ -77,47 +77,47 @@ package GriffinRequirementSources {
 
     part source_astrobotic_griffin_1_lander_griffin_bus_visual_usda : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/components/lander/griffin_bus_visual.usda";
+        attribute locator : SourceLocator = "twin:/components/lander/griffin_bus_visual.usda";
     }
 
     part source_astrobotic_griffin_1_requirements_flip_requirements_sysml : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/requirements/flip_requirements.sysml";
+        attribute locator : SourceLocator = "twin:/requirements/flip_requirements.sysml";
     }
 
     part source_astrobotic_griffin_1_requirements_flip_suspension_requirements_sysml : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/requirements/flip_suspension_requirements.sysml";
+        attribute locator : SourceLocator = "twin:/requirements/flip_suspension_requirements.sysml";
     }
 
     part source_astrobotic_griffin_1_requirements_griffin_bus_requirements_sysml : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/requirements/griffin_bus_requirements.sysml";
+        attribute locator : SourceLocator = "twin:/requirements/griffin_bus_requirements.sysml";
     }
 
     part source_astrobotic_griffin_1_requirements_griffin_ramp_requirements_sysml : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/requirements/griffin_ramp_requirements.sysml";
+        attribute locator : SourceLocator = "twin:/requirements/griffin_ramp_requirements.sysml";
     }
 
     part source_astrobotic_griffin_1_components_lander_griffin_ramp_section_visual_usda : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/components/lander/griffin_ramp_section_visual.usda";
+        attribute locator : SourceLocator = "twin:/components/lander/griffin_ramp_section_visual.usda";
     }
 
     part source_astrobotic_griffin_1_requirements_griffin_requirement_sources_sysml : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/requirements/griffin_requirement_sources.sysml";
+        attribute locator : SourceLocator = "twin:/requirements/griffin_requirement_sources.sysml";
     }
 
     part source_astrobotic_griffin_1_requirements_griffin_requirements_sysml : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/requirements/griffin_requirements.sysml";
+        attribute locator : SourceLocator = "twin:/requirements/griffin_requirements.sysml";
     }
 
     part source_astrobotic_griffin_1_requirements_griffin_assurance_requirements_sysml : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/requirements/griffin_assurance_requirements.sysml";
+        attribute locator : SourceLocator = "twin:/requirements/griffin_assurance_requirements.sysml";
     }
 
     part source_lunco_sysml_requirements_tool : EvidenceSource {
@@ -127,73 +127,73 @@ package GriffinRequirementSources {
 
     part source_astrobotic_griffin_1_requirements_griffin_lander_requirements_sysml : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/requirements/griffin_lander_requirements.sysml";
+        attribute locator : SourceLocator = "twin:/requirements/griffin_lander_requirements.sysml";
     }
 
     part source_astrobotic_griffin_1_requirements_griffin_simulation_accuracy_requiremen : EvidenceSource {
         doc /* Project simulation acceptance contract. GR-036 settling limits are engineering screening choices; their linked geometry and attitude datums supply the derivation. */
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/requirements/griffin_simulation_accuracy_requirements.sysml";
+        attribute locator : SourceLocator = "twin:/requirements/griffin_simulation_accuracy_requirements.sysml";
     }
 
     part source_astrobotic_griffin_1_requirements_griffin_visual_configuration_sysml : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/requirements/griffin_visual_configuration.sysml";
+        attribute locator : SourceLocator = "twin:/requirements/griffin_visual_configuration.sysml";
     }
 
     part source_astrobotic_griffin_1_research_griffin_1_assumptions_md : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/research/griffin_1_assumptions.md";
+        attribute locator : SourceLocator = "twin:/research/griffin_1_assumptions.md";
     }
 
     part source_astrobotic_griffin_1_scenarios_griffin_1_surface_ops_rhai : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/scenarios/griffin_1_surface_ops.rhai";
+        attribute locator : SourceLocator = "twin:/scenarios/griffin_1_surface_ops.rhai";
     }
 
     part source_astrobotic_griffin_1_scenes_griffin_1_surface_ops_usda : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/scenes/griffin_1_surface_ops.usda";
+        attribute locator : SourceLocator = "twin:/scenes/griffin_1_surface_ops.usda";
     }
 
     part source_astrobotic_griffin_1_tests_griffin_bus_requirements_rhai : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/scenarios/tests/griffin_bus_requirements.rhai";
+        attribute locator : SourceLocator = "twin:/scenarios/tests/griffin_bus_requirements.rhai";
     }
 
     part source_astrobotic_griffin_1_tests_griffin_lander_requirements_rhai : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/scenarios/tests/griffin_lander_requirements.rhai";
+        attribute locator : SourceLocator = "twin:/scenarios/tests/griffin_lander_requirements.rhai";
     }
 
     part source_astrobotic_griffin_1_tests_griffin_ramp_requirements_rhai : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/scenarios/tests/griffin_ramp_requirements.rhai";
+        attribute locator : SourceLocator = "twin:/scenarios/tests/griffin_ramp_requirements.rhai";
     }
 
     part source_astrobotic_griffin_1_tests_griffin_propulsion_requirements_rhai : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/scenarios/tests/griffin_propulsion_requirements.rhai";
+        attribute locator : SourceLocator = "twin:/scenarios/tests/griffin_propulsion_requirements.rhai";
     }
 
     part source_astrobotic_griffin_1_tools_griffin_visual_builder_rhai : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/tools/griffin_visual_builder.rhai";
+        attribute locator : SourceLocator = "twin:/tools/griffin_visual_builder.rhai";
     }
 
     part source_astrobotic_griffin_1_twin_toml : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/twin.toml";
+        attribute locator : SourceLocator = "twin:/twin.toml";
     }
 
     part source_astrobotic_griffin_1_vehicles_flip_usda : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/vehicles/flip.usda";
+        attribute locator : SourceLocator = "twin:/vehicles/flip.usda";
     }
 
     part source_astrobotic_griffin_1_vehicles_griffin_1_usda : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/vehicles/griffin_1.usda";
+        attribute locator : SourceLocator = "twin:/vehicles/griffin_1.usda";
     }
 
     part source_openusd_org_class_usd_geom_mesh_html : EvidenceSource {
@@ -278,7 +278,7 @@ package GriffinRequirementSources {
 
     part source_astrobotic_griffin_1_south_pole_surrogate : EvidenceSource {
         attribute role : EvidenceSourceRole = "VisualAsset";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/environments/south_pole_surrogate.usda";
+        attribute locator : SourceLocator = "twin:/environments/south_pole_surrogate.usda";
     }
 
     part source_lunco_terrain_layered_shader : EvidenceSource {
@@ -288,7 +288,7 @@ package GriffinRequirementSources {
 
     part source_griffin_solar_panel_visual_asset : EvidenceSource {
         attribute role : EvidenceSourceRole = "VisualAsset";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/components/lander/griffin_solar_panel_visual.usda";
+        attribute locator : SourceLocator = "twin:/components/lander/griffin_solar_panel_visual.usda";
     }
 
     part evidence_fcc_001 : RequirementEvidence {
@@ -843,11 +843,11 @@ package GriffinRequirementSources {
         doc /* Native interference finding and provisional unequal-fold study;
          * a Twin reconstruction basis, not supplier metrology. */
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/contracts/griffin-ramp-interference-2026-10-22.md";
+        attribute locator : SourceLocator = "twin:/contracts/griffin-ramp-interference-2026-10-22.md";
     }
     part source_griffin_root_section_component : EvidenceSource {
         attribute role : EvidenceSourceRole = "VisualAsset";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/components/lander/griffin_ramp_root_section_visual.usda";
+        attribute locator : SourceLocator = "twin:/components/lander/griffin_ramp_root_section_visual.usda";
     }
     part evidence_grs_001 : RequirementEvidence {
         ref targetRequirement = GriffinRampRootSectionRequirements::grs001;
@@ -1316,7 +1316,7 @@ package GriffinRequirementSources {
 
     part source_flip_cad_study : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/requirements/flip_cad_requirements.sysml";
+        attribute locator : SourceLocator = "twin:/requirements/flip_cad_requirements.sysml";
     }
 
     part evidence_fr_001 : RequirementEvidence {
@@ -1411,7 +1411,7 @@ package GriffinRequirementSources {
     part source_griffin_contact_validity : EvidenceSource {
         doc /* Project model-validity policy and production containment qualification; not a flight-hardware damage rating. */
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/contracts/griffin-contact-validity.md";
+        attribute locator : SourceLocator = "twin:/contracts/griffin-contact-validity.md";
     }
 
     part evidence_gr_040 : RequirementEvidence {
@@ -1425,32 +1425,32 @@ package GriffinRequirementSources {
 
     part source_griffin_engine_commands : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/scenarios/tests/griffin_engine_commands.rhai";
+        attribute locator : SourceLocator = "twin:/scenarios/tests/griffin_engine_commands.rhai";
     }
 
     part source_griffin_pilot_attitude : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/scenarios/tests/griffin_pilot_attitude.rhai";
+        attribute locator : SourceLocator = "twin:/scenarios/tests/griffin_pilot_attitude.rhai";
     }
 
     part source_griffin_rcs_commands : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/scenarios/tests/griffin_rcs_commands.rhai";
+        attribute locator : SourceLocator = "twin:/scenarios/tests/griffin_rcs_commands.rhai";
     }
 
     part source_griffin_starvation : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/scenarios/tests/griffin_fuel_exhaustion.rhai";
+        attribute locator : SourceLocator = "twin:/scenarios/tests/griffin_fuel_exhaustion.rhai";
     }
 
     part source_griffin_engine_out : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/scenarios/tests/griffin_engine_out.rhai";
+        attribute locator : SourceLocator = "twin:/scenarios/tests/griffin_engine_out.rhai";
     }
 
     part source_griffin_propulsion_study : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/requirements/griffin_propulsion_requirements.sysml";
+        attribute locator : SourceLocator = "twin:/requirements/griffin_propulsion_requirements.sysml";
     }
 
     part source_nasa_nozzle_topology : EvidenceSource {
@@ -1480,11 +1480,11 @@ package GriffinRequirementSources {
 
     part source_griffin_power_thermal_contract : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/contracts/griffin-power-thermal.md";
+        attribute locator : SourceLocator = "twin:/contracts/griffin-power-thermal.md";
     }
     part source_griffin_power_thermal_study : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/requirements/griffin_power_thermal.sysml";
+        attribute locator : SourceLocator = "twin:/requirements/griffin_power_thermal.sysml";
     }
     part source_azur_3g30a_study_reference : EvidenceSource {
         doc /* DB 00010893-01, 11-Apr-2025, p.2. BOL CIC performance and
@@ -1546,7 +1546,7 @@ package GriffinRequirementSources {
     part source_griffin_ramp_middle_component : EvidenceSource {
         doc /* Detached shorter-middle reconstruction, not supplier CAD or an installed mechanism. */
         attribute role : EvidenceSourceRole = "VisualAsset";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/components/lander/griffin_ramp_middle_section_visual.usda";
+        attribute locator : SourceLocator = "twin:/components/lander/griffin_ramp_middle_section_visual.usda";
     }
     part evidence_griffin_ramp_middle_component : RequirementEvidence {
         ref targetRequirement = GriffinRampMiddleSectionRequirements::gms001;
@@ -1555,7 +1555,7 @@ package GriffinRequirementSources {
     part source_griffin_ramp_toe_component : EvidenceSource {
         doc /* Detached lower-axis toe reconstruction; not supplier CAD or an installed mechanism. */
         attribute role : EvidenceSourceRole = "VisualAsset";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/components/lander/griffin_ramp_toe_visual.usda";
+        attribute locator : SourceLocator = "twin:/components/lander/griffin_ramp_toe_visual.usda";
     }
     part evidence_griffin_ramp_toe_component : RequirementEvidence {
         ref targetRequirement = GriffinRampToeSectionRequirements::gts001;
@@ -1564,7 +1564,7 @@ package GriffinRequirementSources {
     part source_griffin_ramp_packaging_study : EvidenceSource {
         doc /* Native reconstruction study and its explicit coverage boundaries; not flight CAD. */
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/contracts/griffin-ramp-packaging-study-2026-10-23.md";
+        attribute locator : SourceLocator = "twin:/contracts/griffin-ramp-packaging-study-2026-10-23.md";
     }
     part evidence_griffin_ramp_payload_packaging : RequirementEvidence {
         ref targetRequirement = GriffinVehicleAssemblyRequirements::gva001;
@@ -1574,7 +1574,7 @@ package GriffinRequirementSources {
     }
     part source_root_bearing_reconstruction : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/contracts/griffin-root-bearing-2026-10-23.md";
+        attribute locator : SourceLocator = "twin:/contracts/griffin-root-bearing-2026-10-23.md";
     }
     part source_venturi_wheel_2023 : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
@@ -1586,7 +1586,7 @@ package GriffinRequirementSources {
     }
     part source_flip_airless_wheel_study : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/contracts/flip-airless-wheel-2026-10-23.md";
+        attribute locator : SourceLocator = "twin:/contracts/flip-airless-wheel-2026-10-23.md";
     }
     part evidence_faw_001 : RequirementEvidence {
         ref targetRequirement = FlipAirlessWheelRequirements::faw001;
@@ -1610,12 +1610,12 @@ package GriffinRequirementSources {
         doc /* Project-owned reduced rigging and deployment assumptions;
          * this source does not establish flight hardware or qualification. */
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/requirements/griffin_flip_egress.sysml";
+        attribute locator : SourceLocator = "twin:/requirements/griffin_flip_egress.sysml";
     }
     part source_griffin_tether_observer : EvidenceSource {
         doc /* Executable production-controller acceptance procedure. */
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/scenarios/griffin_tether_egress.rhai";
+        attribute locator : SourceLocator = "twin:/scenarios/griffin_tether_egress.rhai";
     }
     part evidence_gfe_001 : RequirementEvidence {
         ref targetRequirement = GriffinFlipEgressStudy::gfe001;
@@ -1650,7 +1650,7 @@ package GriffinRequirementSources {
         doc /* Reconstructed rover simulator envelope and observation method;
          * these are study assumptions, not supplier braking specifications. */
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/contracts/flip-motion-runtime.md";
+        attribute locator : SourceLocator = "twin:/contracts/flip-motion-runtime.md";
     }
     part evidence_fmr_001 : RequirementEvidence {
         ref targetRequirement = FlipMotionRequirements::fmr001;
@@ -1710,11 +1710,11 @@ package GriffinRequirementSources {
         doc /* Assumed actuator ratings and lumped thermal path selected for
          * this integration study; no flight hardware identification. */
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/requirements/griffin_winch_requirements.sysml";
+        attribute locator : SourceLocator = "twin:/requirements/griffin_winch_requirements.sysml";
     }
     part source_griffin_winch_observer : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin://astrobotic-griffin-1/scenarios/tests/griffin_winch_power.rhai";
+        attribute locator : SourceLocator = "twin:/scenarios/tests/griffin_winch_power.rhai";
     }
     part evidence_gwp_001 : RequirementEvidence {
         ref targetRequirement = GriffinWinchRequirements::gwp001;

@@ -6,7 +6,7 @@
 )
 
 def Xform "GriffinFlipVisual" (
-    prepend references = @twin://astrobotic-griffin-1/environments/lunar_surface_base.usda@</LunarSurface>
+    prepend references = @twin:/environments/lunar_surface_base.usda@</LunarSurface>
     kind = "assembly"
     doc = "Griffin-1 and Astrolab FLIP visual review composition; SI metres."
     prepend apiSchemas = ["LunCoEpochAPI"]
@@ -16,7 +16,7 @@ def Xform "GriffinFlipVisual" (
     custom string lunco:visual:ownership = "Twin USD owns topology/material placement; Rhai owns visual acceptance"
     custom string lunco:visual:camera = "VisualCamera"
     custom token lunco:visual:terrain_mode = "standard_layered"
-    custom asset lunco:visual:terrain_asset = @twin://astrobotic-griffin-1/environments/south_pole_surrogate.usda@
+    custom asset lunco:visual:terrain_asset = @twin:/environments/south_pole_surrogate.usda@
     custom asset lunco:visual:terrain_shader = @lunco://shaders/terrain_layered.wesl@
     double lunco:anchor:lat = -84.72672255
     double lunco:anchor:lon = 29.14428685
@@ -64,7 +64,7 @@ def Xform "GriffinFlipVisual" (
         }
     }
     def Xform "Griffin1" (
-        references = @twin://astrobotic-griffin-1/vehicles/griffin_1.usda@</Griffin1>
+        references = @twin:/vehicles/griffin_1.usda@</Griffin1>
     )
     {
         bool physics:rigidBodyEnabled = false
@@ -224,7 +224,7 @@ def Xform "GriffinFlipVisual" (
         }
     }
     def Xform "FLIP" (
-        references = @twin://astrobotic-griffin-1/vehicles/flip_v5.usda@</FLIP>
+        references = @twin:/vehicles/flip_v5.usda@</FLIP>
     )
     {
         bool physics:rigidBodyEnabled = false
@@ -273,11 +273,11 @@ def Xform "GriffinFlipVisual" (
         )
         {
             uniform token info:implementationSource = "sourceAsset"
-            uniform asset info:sourceAsset = @twin://astrobotic-griffin-1/scenarios/tests/griffin_flip_visual.rhai@
+            uniform asset info:sourceAsset = @twin:/scenarios/tests/griffin_flip_visual.rhai@
         }
     }
     def Xform "Environment" (
-        references = @twin://astrobotic-griffin-1/environments/south_pole_surrogate.usda@
+        references = @twin:/environments/south_pole_surrogate.usda@
     )
     {
         over "VisualBerms"

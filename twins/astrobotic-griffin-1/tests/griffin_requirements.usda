@@ -8,12 +8,12 @@
 def Xform "GriffinRequirementsTest" (
     kind = "assembly"
     documentation = "Twin-owned Griffin-1 requirements and limiter fixture."
-    prepend references = @twin://astrobotic-griffin-1/environments/lunar_surface_base.usda@</LunarSurface>
+    prepend references = @twin:/environments/lunar_surface_base.usda@</LunarSurface>
 )
 {
     uniform bool lunco:spawnable = false
     def Xform "Griffin1" (
-        prepend references = @twin://astrobotic-griffin-1/vehicles/griffin_1.usda@</Griffin1>
+        prepend references = @twin:/vehicles/griffin_1.usda@</Griffin1>
     )
     {
     }
@@ -25,7 +25,7 @@ def Xform "GriffinRequirementsTest" (
         )
         {
             uniform token info:implementationSource = "sourceAsset"
-            uniform asset info:sourceAsset = @twin://astrobotic-griffin-1/scenarios/tests/griffin_requirements.rhai@
+            uniform asset info:sourceAsset = @twin:/scenarios/tests/griffin_requirements.rhai@
         }
     }
 }

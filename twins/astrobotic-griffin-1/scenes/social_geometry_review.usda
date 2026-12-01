@@ -8,7 +8,7 @@
 def Xform "World"
 {
     def Xform "Lander" (
-        prepend references = @twin://astrobotic-griffin-1/vehicles/griffin_1.usda@</Griffin1>
+        prepend references = @twin:/vehicles/griffin_1.usda@</Griffin1>
     )
     {
         custom double3 xformOp:translate = (0.0, 0.0, 0.0)
@@ -231,7 +231,7 @@ def Xform "World"
         }
     }
     def Xform "FLIP" (
-        prepend references = @twin://astrobotic-griffin-1/vehicles/flip_v5.usda@</FLIP>
+        prepend references = @twin:/vehicles/flip_v5.usda@</FLIP>
     )
     {
         double3 xformOp:translate = (5.7, 0.7, -3.0)

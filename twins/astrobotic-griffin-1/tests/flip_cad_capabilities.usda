@@ -10,14 +10,14 @@ def Xform "World"
 }
 
 def Xform "Griffin1SurfaceOps" (
-    prepend references = @twin://astrobotic-griffin-1/tests/flip_route_follow.usda@</Griffin1SurfaceOps>
+    prepend references = @./flip_route_follow.usda@</Griffin1SurfaceOps>
 )
 {
     over "Scenario"
     {
         over "Test"
         {
-            uniform asset info:sourceAsset = @twin://astrobotic-griffin-1/scenarios/tests/flip_cad_capabilities.rhai@
+            uniform asset info:sourceAsset = @twin:/scenarios/tests/flip_cad_capabilities.rhai@
         }
     }
     over "Avatar"

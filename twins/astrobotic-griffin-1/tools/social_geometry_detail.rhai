@@ -5,7 +5,7 @@ import "lunco://scripting/tools/assembly_builder" as builder;
 
 // Pure, source-mounted visual detail plans. No imported mesh or physics edits.
 fn datum(name) {
-    let model=sysml_model("twin://astrobotic-griffin-1/requirements/griffin_presentation_study.sysml");
+    let model=sysml_model("twin:/requirements/griffin_presentation_study.sysml");
     let value=model.value("GriffinPresentationStudy::GeometryDetail::"+name);
     if value==() {throw("Missing geometry-detail source: "+name);}
     value

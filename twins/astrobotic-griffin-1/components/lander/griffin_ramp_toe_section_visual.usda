@@ -7,7 +7,7 @@
 
 def Xform "RampToeSection" (
     kind = "component"
-    prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_ramp_section_visual.usda@</RampSection>
+    prepend references = @./griffin_ramp_section_visual.usda@</RampSection>
 )
 {
     custom token lunco:component:role = "Griffin articulated egress ramp toe section"

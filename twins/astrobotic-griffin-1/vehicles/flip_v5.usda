@@ -105,7 +105,7 @@ def Xform "FLIP" (
             custom string documentation = "Rigid wheel geometry. On authored soil the tire uses a WES rolling curve and a coupled Modelica tread shear and passive soil resistance model. Other supports use the nominal rigid tire."
             custom double2[] lunco:tire:soilSideForceCurve = [(0.0, 0.0), (5.0, 0.24496), (10.0, 0.37195), (15.0, 0.481), (25.0, 0.517), (40.0, 0.533), (65.0, 0.809), (85.0, 1.266), (90.0, 1.107)]
             def Xform "CADVisuals" (
-                references = @twin://astrobotic-griffin-1/components/rover/flip_v5/FLIP_visual_FL.usdc@</World>
+                references = @twin:/components/rover/flip_v5/FLIP_visual_FL.usdc@</World>
                 prepend apiSchemas = ["VisibilityAPI"]
             )
             {
@@ -479,7 +479,7 @@ def Xform "FLIP" (
             custom string documentation = "Rigid wheel geometry. On authored soil the tire uses a WES rolling curve and a coupled Modelica tread shear and passive soil resistance model. Other supports use the nominal rigid tire."
             custom double2[] lunco:tire:soilSideForceCurve = [(0.0, 0.0), (5.0, 0.24496), (10.0, 0.37195), (15.0, 0.481), (25.0, 0.517), (40.0, 0.533), (65.0, 0.809), (85.0, 1.266), (90.0, 1.107)]
             def Xform "CADVisuals" (
-                references = @twin://astrobotic-griffin-1/components/rover/flip_v5/FLIP_visual_FR.usdc@</World>
+                references = @twin:/components/rover/flip_v5/FLIP_visual_FR.usdc@</World>
                 prepend apiSchemas = ["VisibilityAPI"]
             )
             {
@@ -853,7 +853,7 @@ def Xform "FLIP" (
             custom string documentation = "Rigid wheel geometry. On authored soil the tire uses a WES rolling curve and a coupled Modelica tread shear and passive soil resistance model. Other supports use the nominal rigid tire."
             custom double2[] lunco:tire:soilSideForceCurve = [(0.0, 0.0), (5.0, 0.24496), (10.0, 0.37195), (15.0, 0.481), (25.0, 0.517), (40.0, 0.533), (65.0, 0.809), (85.0, 1.266), (90.0, 1.107)]
             def Xform "CADVisuals" (
-                references = @twin://astrobotic-griffin-1/components/rover/flip_v5/FLIP_visual_RL.usdc@</World>
+                references = @twin:/components/rover/flip_v5/FLIP_visual_RL.usdc@</World>
                 prepend apiSchemas = ["VisibilityAPI"]
             )
             {
@@ -1241,7 +1241,7 @@ def Xform "FLIP" (
             custom string documentation = "Rigid wheel geometry. On authored soil the tire uses a WES rolling curve and a coupled Modelica tread shear and passive soil resistance model. Other supports use the nominal rigid tire."
             custom double2[] lunco:tire:soilSideForceCurve = [(0.0, 0.0), (5.0, 0.24496), (10.0, 0.37195), (15.0, 0.481), (25.0, 0.517), (40.0, 0.533), (65.0, 0.809), (85.0, 1.266), (90.0, 1.107)]
             def Xform "CADVisuals" (
-                references = @twin://astrobotic-griffin-1/components/rover/flip_v5/FLIP_visual_RR.usdc@</World>
+                references = @twin:/components/rover/flip_v5/FLIP_visual_RR.usdc@</World>
                 prepend apiSchemas = ["VisibilityAPI"]
             )
             {
@@ -1603,7 +1603,7 @@ def Xform "FLIP" (
         point3f physics:localPos1 = (0.0, 0.0, 0.0)
     }
     def Xform "CADVisuals" (
-        references = @twin://astrobotic-griffin-1/components/rover/flip_v5/FLIP_visual_Body.usda@</World>
+        references = @twin:/components/rover/flip_v5/FLIP_visual_Body.usda@</World>
     )
     {
         uniform token purpose = "render"
@@ -2542,7 +2542,7 @@ def Xform "FLIP" (
         {
             custom rel material:binding = </FLIP/PresentationLooks/Frame>
             def Xform "METAL" (
-                prepend references = @twin://astrobotic-griffin-1/components/rover/flip_metal_imager.usda@</METAL>
+                prepend references = @twin:/components/rover/flip_metal_imager.usda@</METAL>
             )
             {
                 custom double3 xformOp:translate = (-0.49, 0.131, -0.23)
@@ -2640,7 +2640,7 @@ def Xform "FLIP" (
     )
     {
         uniform token info:implementationSource = "sourceAsset"
-        uniform asset info:sourceAsset = @twin://astrobotic-griffin-1/components/rover/flip_v5/models/FlipManualSteering.mo@
+        uniform asset info:sourceAsset = @twin:/components/rover/flip_v5/models/FlipManualSteering.mo@
         float outputs:demand
         float inputs:steer
         float inputs:steer.connect = </FLIP.inputs:steer>
@@ -2720,7 +2720,7 @@ def Xform "FLIP" (
         double3 xformOp:rotateXYZ = (0.0, 0.0, -82.0)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
         def Xform "CADVisuals" (
-            references = @twin://astrobotic-griffin-1/components/rover/flip_v5/FLIP_visual_Body.usda@</World>
+            references = @twin:/components/rover/flip_v5/FLIP_visual_Body.usda@</World>
         )
         {
             uniform token purpose = "render"
@@ -3672,7 +3672,7 @@ def Xform "FLIP" (
         )
         {
             uniform token info:implementationSource = "sourceAsset"
-            uniform asset info:sourceAsset = @twin://astrobotic-griffin-1/components/rover/flip_v5/models/FlipPanelController.mo@
+            uniform asset info:sourceAsset = @twin:/components/rover/flip_v5/models/FlipPanelController.mo@
             double inputs:command_deg = 82.0
             double outputs:angle = -1.4311699866353502
             double outputs:deployment_deg = 82.0
@@ -3740,7 +3740,7 @@ def Xform "FLIP" (
         double inputs:angle.connect = </FLIP/SolarMechanism/Controller.outputs:angle>
     }
     def Scope "Thermal" (
-        prepend references = @twin://astrobotic-griffin-1/vehicles/flip.usda@</FLIP/Thermal>
+        prepend references = @./flip.usda@</FLIP/Thermal>
     )
     {
         float inputs:motor_heat_FL
@@ -3797,7 +3797,7 @@ def Xform "FLIP" (
     )
     {
         uniform token info:implementationSource = "sourceAsset"
-        uniform asset info:sourceAsset = @twin://astrobotic-griffin-1/scenarios/flip_panel_controls.rhai@
+        uniform asset info:sourceAsset = @twin:/scenarios/flip_panel_controls.rhai@
         custom double inputs:open_angle_deg = 82.0
         custom double inputs:stow_angle_deg = 0.0
     }
@@ -3810,7 +3810,7 @@ def Xform "FLIP" (
             def Shader "Surface"
             {
                 uniform token info:implementationSource = "sourceAsset"
-                custom asset info:wesl:sourceAsset = @twin://astrobotic-griffin-1/shaders/hardware_finish.wesl@
+                custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
                 custom token outputs:surface = ""
                 custom color3f inputs:base_color = (0.550000011920929, 0.5899999737739563, 0.6399999856948853)
                 custom float inputs:metallic = 0.8199999928474426
@@ -3828,7 +3828,7 @@ def Xform "FLIP" (
             def Shader "Surface"
             {
                 uniform token info:implementationSource = "sourceAsset"
-                custom asset info:wesl:sourceAsset = @twin://astrobotic-griffin-1/shaders/hardware_finish.wesl@
+                custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
                 custom token outputs:surface = ""
                 custom color3f inputs:base_color = (0.6700000166893005, 0.699999988079071, 0.7300000190734863)
                 custom float inputs:metallic = 0.15000000596046448
@@ -3846,7 +3846,7 @@ def Xform "FLIP" (
             def Shader "Surface"
             {
                 uniform token info:implementationSource = "sourceAsset"
-                custom asset info:wesl:sourceAsset = @twin://astrobotic-griffin-1/shaders/hardware_finish.wesl@
+                custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
                 custom token outputs:surface = ""
                 custom color3f inputs:base_color = (0.03500000014901161, 0.04500000178813934, 0.05999999865889549)
                 custom float inputs:metallic = 0.15000000596046448
@@ -3864,7 +3864,7 @@ def Xform "FLIP" (
             def Shader "Surface"
             {
                 uniform token info:implementationSource = "sourceAsset"
-                custom asset info:wesl:sourceAsset = @twin://astrobotic-griffin-1/shaders/hardware_finish.wesl@
+                custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
                 custom token outputs:surface = ""
                 custom color3f inputs:base_color = (0.11999999731779099, 0.09000000357627869, 0.03500000014901161)
                 custom float inputs:metallic = 0.0
@@ -3882,7 +3882,7 @@ def Xform "FLIP" (
             def Shader "Surface"
             {
                 uniform token info:implementationSource = "sourceAsset"
-                custom asset info:wesl:sourceAsset = @twin://astrobotic-griffin-1/shaders/hardware_finish.wesl@
+                custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
                 custom token outputs:surface = ""
                 custom color3f inputs:base_color = (0.47999998927116394, 0.5299999713897705, 0.5899999737739563)
                 custom float inputs:metallic = 0.8799999952316284
@@ -3900,7 +3900,7 @@ def Xform "FLIP" (
             def Shader "Surface"
             {
                 uniform token info:implementationSource = "sourceAsset"
-                custom asset info:wesl:sourceAsset = @twin://astrobotic-griffin-1/shaders/hardware_finish.wesl@
+                custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
                 custom token outputs:surface = ""
                 custom color3f inputs:base_color = (0.20999999344348907, 0.23999999463558197, 0.28999999165534973)
                 custom float inputs:metallic = 0.8500000238418579
@@ -3918,7 +3918,7 @@ def Xform "FLIP" (
             def Shader "Surface"
             {
                 uniform token info:implementationSource = "sourceAsset"
-                custom asset info:wesl:sourceAsset = @twin://astrobotic-griffin-1/shaders/hardware_finish.wesl@
+                custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
                 custom token outputs:surface = ""
                 custom color3f inputs:base_color = (0.6299999952316284, 0.6700000166893005, 0.7200000286102295)
                 custom float inputs:metallic = 0.9200000166893005
@@ -3936,7 +3936,7 @@ def Xform "FLIP" (
             def Shader "Surface"
             {
                 uniform token info:implementationSource = "sourceAsset"
-                custom asset info:wesl:sourceAsset = @twin://astrobotic-griffin-1/shaders/hardware_finish.wesl@
+                custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
                 custom token outputs:surface = ""
                 custom color3f inputs:base_color = (0.00800000037997961, 0.017999999225139618, 0.02800000086426735)
                 custom float inputs:metallic = 0.15000000596046448
@@ -3954,7 +3954,7 @@ def Xform "FLIP" (
             def Shader "Surface"
             {
                 uniform token info:implementationSource = "sourceAsset"
-                custom asset info:wesl:sourceAsset = @twin://astrobotic-griffin-1/shaders/photovoltaic_finish.wesl@
+                custom asset info:wesl:sourceAsset = @twin:/shaders/photovoltaic_finish.wesl@
                 custom token outputs:surface = ""
                 custom color3f inputs:cell_color = (0.017999999225139618, 0.03500000014901161, 0.07500000298023224)
                 custom color3f inputs:electrode_color = (0.3199999928474426, 0.36000001430511475, 0.41999998688697815)
@@ -4050,7 +4050,7 @@ def Xform "FLIP" (
     def Scope "TetherLooks"
     {
         def Material "TetherWebbing" (
-            prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_flip_egress_visual.usda@</World/Looks/Webbing>
+            prepend references = @twin:/components/lander/griffin_flip_egress_visual.usda@</World/Looks/Webbing>
         )
         {
         }

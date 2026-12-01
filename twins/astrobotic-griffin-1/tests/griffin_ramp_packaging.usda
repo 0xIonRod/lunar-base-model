@@ -6,7 +6,7 @@
 )
 
 def Xform "GriffinFlipVisual" (
-    prepend references = @twin://astrobotic-griffin-1/environments/lunar_surface_base.usda@</LunarSurface>
+    prepend references = @twin:/environments/lunar_surface_base.usda@</LunarSurface>
     kind = "assembly"
     documentation = "Griffin-1 and Astrolab FLIP visual review composition; SI metres."
     prepend apiSchemas = ["LunCoEpochAPI"]
@@ -16,7 +16,7 @@ def Xform "GriffinFlipVisual" (
     custom string lunco:visual:ownership = "Twin USD owns topology/material placement; Rhai owns visual acceptance"
     custom string lunco:visual:camera = "VisualCamera"
     custom token lunco:visual:terrain_mode = "standard_layered"
-    custom asset lunco:visual:terrain_asset = @twin://astrobotic-griffin-1/environments/south_pole_surrogate.usda@
+    custom asset lunco:visual:terrain_asset = @twin:/environments/south_pole_surrogate.usda@
     custom asset lunco:visual:terrain_shader = @lunco://shaders/terrain_layered.wesl@
     double lunco:anchor:lat = -84.72672255
     double lunco:anchor:lon = 29.14428685
@@ -64,7 +64,7 @@ def Xform "GriffinFlipVisual" (
         }
     }
     def Xform "Griffin1" (
-        references = @twin://astrobotic-griffin-1/vehicles/griffin_1.usda@</Griffin1>
+        references = @twin:/vehicles/griffin_1.usda@</Griffin1>
     )
     {
         bool physics:rigidBodyEnabled = false
@@ -326,7 +326,7 @@ def Xform "GriffinFlipVisual" (
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
             custom double3 xformOp:rotateXYZ = (0.0, 0.0, 119.99999999999999)
             def Xform "DeckSection" (
-                prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_ramp_root_section_visual.usda@</RampSection>
+                prepend references = @twin:/components/lander/griffin_ramp_root_section_visual.usda@</RampSection>
             )
             {
                 custom double3 xformOp:translate = (0.0, -0.06, 0.0)
@@ -334,14 +334,14 @@ def Xform "GriffinFlipVisual" (
                 custom double3 xformOp:rotateXYZ = (0.0, 0.0, 0.0)
             }
             def Xform "MiddleSection" (
-                prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_ramp_middle_section_visual.usda@</RampSection>
+                prepend references = @twin:/components/lander/griffin_ramp_middle_section_visual.usda@</RampSection>
             )
             {
                 custom double3 xformOp:translate = (2.1490840539179583, 0.33999999999999997, 0.0)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
                 custom double3 xformOp:rotateXYZ = (0.0, 0.0, -179.9999999764969)
                 def Xform "ToeSection" (
-                    prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_ramp_toe_visual.usda@</RampSection>
+                    prepend references = @twin:/components/lander/griffin_ramp_toe_visual.usda@</RampSection>
                 )
                 {
                     custom double3 xformOp:translate = (1.4490840539671834, -0.16, 0.0)
@@ -404,7 +404,7 @@ def Xform "GriffinFlipVisual" (
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
             custom double3 xformOp:rotateXYZ = (180.0, 0.000000000000007016709298534876, 60.00000000000002)
             def Xform "DeckSection" (
-                prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_ramp_root_section_visual.usda@</RampSection>
+                prepend references = @twin:/components/lander/griffin_ramp_root_section_visual.usda@</RampSection>
             )
             {
                 custom double3 xformOp:translate = (0.0, -0.06, 0.0)
@@ -412,14 +412,14 @@ def Xform "GriffinFlipVisual" (
                 custom double3 xformOp:rotateXYZ = (0.0, 0.0, 0.0)
             }
             def Xform "MiddleSection" (
-                prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_ramp_middle_section_visual.usda@</RampSection>
+                prepend references = @twin:/components/lander/griffin_ramp_middle_section_visual.usda@</RampSection>
             )
             {
                 custom double3 xformOp:translate = (2.1490840539179583, 0.33999999999999997, 0.0)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
                 custom double3 xformOp:rotateXYZ = (0.0, 0.0, -179.9999999764969)
                 def Xform "ToeSection" (
-                    prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_ramp_toe_visual.usda@</RampSection>
+                    prepend references = @twin:/components/lander/griffin_ramp_toe_visual.usda@</RampSection>
                 )
                 {
                     custom double3 xformOp:translate = (1.4490840539671834, -0.16, 0.0)
@@ -528,7 +528,7 @@ def Xform "GriffinFlipVisual" (
         }
     }
     def Xform "FLIP" (
-        references = @twin://astrobotic-griffin-1/vehicles/flip.usda@</FLIP>
+        references = @twin:/vehicles/flip.usda@</FLIP>
     )
     {
         bool physics:rigidBodyEnabled = false
@@ -574,11 +574,11 @@ def Xform "GriffinFlipVisual" (
         )
         {
             uniform token info:implementationSource = "sourceAsset"
-            uniform asset info:sourceAsset = @twin://astrobotic-griffin-1/scenarios/tests/griffin_flip_visual.rhai@
+            uniform asset info:sourceAsset = @twin:/scenarios/tests/griffin_flip_visual.rhai@
         }
     }
     def Xform "Environment" (
-        references = @twin://astrobotic-griffin-1/environments/south_pole_surrogate.usda@
+        references = @twin:/environments/south_pole_surrogate.usda@
     )
     {
         over "VisualBerms"

@@ -6,7 +6,7 @@
 )
 
 def Xform "World" (
-    prepend references = @twin://astrobotic-griffin-1/tests/griffin_winch_power.usda@</World>
+    prepend references = @./griffin_winch_power.usda@</World>
 )
 {
     over "WinchPower"

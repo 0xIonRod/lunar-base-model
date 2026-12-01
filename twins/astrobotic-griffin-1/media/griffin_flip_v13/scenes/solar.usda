@@ -10,7 +10,7 @@ def Xform "World"
 }
 
 def Xform "Griffin1SurfaceOps" (
-    prepend references = @twin://astrobotic-griffin-1/tests/flip_route_follow.usda@</Griffin1SurfaceOps>
+    prepend references = @twin:/tests/flip_route_follow.usda@</Griffin1SurfaceOps>
 )
 {
     over "Scenario"
@@ -19,7 +19,7 @@ def Xform "Griffin1SurfaceOps" (
             active = true
         )
         {
-            uniform asset info:sourceAsset = @twin://astrobotic-griffin-1/media/griffin_flip_v13/scenarios/solar_policy_validated_profile.rhai@
+            uniform asset info:sourceAsset = @twin:/media/griffin_flip_v13/scenarios/solar_policy_validated_profile.rhai@
         }
     }
     over "Avatar"
@@ -191,7 +191,7 @@ def Xform "Griffin1SurfaceOps" (
         custom double3 xformOp:rotateXYZ = (-18.736901380909107, 147.9946167919165, 0.0)
     }
     over "Environment" (
-        references = @twin://astrobotic-griffin-1/media/griffin_flip_v8/environments/south_pole_surrogate.usda@</SouthPoleSurrogate>
+        references = @twin:/media/griffin_flip_v8/environments/south_pole_surrogate.usda@</SouthPoleSurrogate>
     )
     {
     }
@@ -203,7 +203,7 @@ def Xform "Griffin1SurfaceOps" (
             {
                 over "Shader"
                 {
-                    custom asset inputs:albedo_map = @twin://astrobotic-griffin-1/textures/moon/lroc_color_2025_8k.png@
+                    custom asset inputs:albedo_map = @twin:/textures/moon/lroc_color_2025_8k.png@
                     color3f inputs:surface_color = (1.0, 1.0, 1.0)
                 }
             }

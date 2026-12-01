@@ -11,7 +11,7 @@ def Xform "World"
     def Scope "Looks"
     {
         def Material "Insulation" (
-            prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_tank_visual.usda@</PropellantTank/MliTank/Looks/TankInsulation>
+            prepend references = @./griffin_tank_visual.usda@</PropellantTank/MliTank/Looks/TankInsulation>
         )
         {
             over "Surface"
@@ -23,17 +23,17 @@ def Xform "World"
             }
         }
         def Material "Retention" (
-            prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_tank_visual.usda@</PropellantTank/MliTank/Looks/RetentionMetal>
+            prepend references = @./griffin_tank_visual.usda@</PropellantTank/MliTank/Looks/RetentionMetal>
         )
         {
         }
         def Material "Aluminum" (
-            prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_tank_visual.usda@</PropellantTank/MliTank/Looks/MachinedAluminum>
+            prepend references = @./griffin_tank_visual.usda@</PropellantTank/MliTank/Looks/MachinedAluminum>
         )
         {
         }
         def Material "Valve" (
-            prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_tank_visual.usda@</PropellantTank/MliTank/Looks/ValveMetal>
+            prepend references = @./griffin_tank_visual.usda@</PropellantTank/MliTank/Looks/ValveMetal>
         )
         {
         }

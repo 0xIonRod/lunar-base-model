@@ -6,7 +6,7 @@ import "lunco://scripting/tools/assembly_builder" as builder;
 import "griffin_insulation_detail" as wrapping;
 
 fn datum(name) {
-    let m=sysml_model("twin://astrobotic-griffin-1/requirements/griffin_upper_visuals.sysml");
+    let m=sysml_model("twin:/requirements/griffin_upper_visuals.sysml");
     let v=m.value("GriffinUpperVisualStudy::UpperHardware::"+name);
     if v==() {throw("Missing upper-hardware study datum: "+name);}v
 }
@@ -71,7 +71,7 @@ fn revolve(ops,parent,name,profile,position,material,crease) {
 }
 fn looks_plan(doc) {
     let q=query("InspectUsdDocument",#{doc_id:doc,path:"/World"});let ops=[surface::add("/World","Looks","Scope")];
-    let asset="twin://astrobotic-griffin-1/components/lander/griffin_tank_visual.usda";
+    let asset="twin:/components/lander/griffin_tank_visual.usda";
     for row in [["Insulation","TankInsulation"],["Retention","RetentionMetal"],["Aluminum","MachinedAluminum"],["Valve","ValveMetal"]] {
         ops.push(reference("/World/Looks",row[0],asset,"/PropellantTank/MliTank/Looks/"+row[1],"Material"));
     }
@@ -103,7 +103,7 @@ fn bottle_plan(doc,index) {
 fn install_plan(doc) {
     let q=query("InspectUsdDocument",#{doc_id:doc,path:"/GriffinBus"});
     if !q.prim.exists {throw("Open canonical bus source");}
-    let ops=[reference("/GriffinBus","UpperPressurantVisuals","twin://astrobotic-griffin-1/components/lander/griffin_upper_pressurant_visual.usda","/World","Xform")];
+    let ops=[reference("/GriffinBus","UpperPressurantVisuals","twin:/components/lander/griffin_upper_pressurant_visual.usda","/World","Xform")];
     #{doc_id:doc,generation:q.generation,ops:ops}
 }
 fn deck_plan(doc) {

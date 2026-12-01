@@ -2420,7 +2420,7 @@ def Xform "Griffin1" (
         def Xform "MainEngineCluster"
         {
             def Xform "Engine01" (
-                prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_engine_bell_visual.usda@</EngineBell>
+                prepend references = @twin:/components/lander/griffin_engine_bell_visual.usda@</EngineBell>
                 prepend apiSchemas = ["LunCoForceActuatorAPI"]
             )
             {
@@ -2555,7 +2555,7 @@ def Xform "Griffin1" (
                 }
             }
             def Xform "Engine02" (
-                prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_engine_bell_visual.usda@</EngineBell>
+                prepend references = @twin:/components/lander/griffin_engine_bell_visual.usda@</EngineBell>
                 prepend apiSchemas = ["LunCoForceActuatorAPI"]
             )
             {
@@ -2690,7 +2690,7 @@ def Xform "Griffin1" (
                 }
             }
             def Xform "Engine03" (
-                prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_engine_bell_visual.usda@</EngineBell>
+                prepend references = @twin:/components/lander/griffin_engine_bell_visual.usda@</EngineBell>
                 prepend apiSchemas = ["LunCoForceActuatorAPI"]
             )
             {
@@ -2825,7 +2825,7 @@ def Xform "Griffin1" (
                 }
             }
             def Xform "Engine04" (
-                prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_engine_bell_visual.usda@</EngineBell>
+                prepend references = @twin:/components/lander/griffin_engine_bell_visual.usda@</EngineBell>
                 prepend apiSchemas = ["LunCoForceActuatorAPI"]
             )
             {
@@ -2960,7 +2960,7 @@ def Xform "Griffin1" (
                 }
             }
             def Xform "Engine05" (
-                prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_engine_bell_visual.usda@</EngineBell>
+                prepend references = @twin:/components/lander/griffin_engine_bell_visual.usda@</EngineBell>
                 prepend apiSchemas = ["LunCoForceActuatorAPI"]
             )
             {
@@ -3095,14 +3095,14 @@ def Xform "Griffin1" (
                 }
             }
             def Xform "EngineSkirt" (
-                prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_engine_skirt_visual.usda@</World/EngineSkirt>
+                prepend references = @twin:/components/lander/griffin_engine_skirt_visual.usda@</World/EngineSkirt>
             )
             {
                 custom double3 xformOp:translate = (0.0, 0.34, 0.0)
                 uniform token[] xformOpOrder = ["xformOp:translate"]
             }
             def Xform "Engine06" (
-                prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_engine_bell_visual.usda@</EngineBell>
+                prepend references = @twin:/components/lander/griffin_engine_bell_visual.usda@</EngineBell>
                 prepend apiSchemas = ["LunCoForceActuatorAPI"]
             )
             {
@@ -3237,7 +3237,7 @@ def Xform "Griffin1" (
                 }
             }
             def Xform "Engine07" (
-                prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_engine_bell_visual.usda@</EngineBell>
+                prepend references = @twin:/components/lander/griffin_engine_bell_visual.usda@</EngineBell>
                 prepend apiSchemas = ["LunCoForceActuatorAPI"]
             )
             {
@@ -3543,14 +3543,14 @@ def Xform "Griffin1" (
         }
     }
     def Xform "GriffinBody" (
-        references = @twin://astrobotic-griffin-1/components/lander/griffin_body_collision.usda@</GriffinBody>
+        references = @twin:/components/lander/griffin_body_collision.usda@</GriffinBody>
     )
     {
         custom double3 xformOp:translate = (0.0, 1.34, 0.0)
         uniform token[] xformOpOrder = ["xformOp:translate"]
     }
     def Xform "LegPX" (
-        references = @twin://astrobotic-griffin-1/components/lander/griffin_landing_leg_physics.usda@</World>
+        references = @twin:/components/lander/griffin_landing_leg_physics.usda@</World>
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxRigidBodyAPI"]
     )
     {
@@ -3565,7 +3565,7 @@ def Xform "Griffin1" (
         point3f physics:centerOfMass = (0.0, -1.2599999904632568, 0.0)
         custom double outputs:contact_approach_speed = 0.0
         def Xform "LandingLegVisual" (
-            prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_landing_leg_visual.usda@</LandingLeg>
+            prepend references = @twin:/components/lander/griffin_landing_leg_visual.usda@</LandingLeg>
         )
         {
             def Cylinder "FootPadCollider" (
@@ -3690,7 +3690,7 @@ def Xform "Griffin1" (
         }
     }
     def Xform "LegNX" (
-        references = @twin://astrobotic-griffin-1/components/lander/griffin_landing_leg_physics.usda@</World>
+        references = @twin:/components/lander/griffin_landing_leg_physics.usda@</World>
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxRigidBodyAPI"]
     )
     {
@@ -3705,7 +3705,7 @@ def Xform "Griffin1" (
         point3f physics:centerOfMass = (0.0, -1.2599999904632568, 0.0)
         custom double outputs:contact_approach_speed = 0.0
         def Xform "LandingLegVisual" (
-            prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_landing_leg_visual.usda@</LandingLeg>
+            prepend references = @twin:/components/lander/griffin_landing_leg_visual.usda@</LandingLeg>
         )
         {
             def Cylinder "FootPadCollider" (
@@ -3830,7 +3830,7 @@ def Xform "Griffin1" (
         }
     }
     def Xform "LegPZ" (
-        references = @twin://astrobotic-griffin-1/components/lander/griffin_landing_leg_physics.usda@</World>
+        references = @twin:/components/lander/griffin_landing_leg_physics.usda@</World>
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxRigidBodyAPI"]
     )
     {
@@ -3845,7 +3845,7 @@ def Xform "Griffin1" (
         point3f physics:centerOfMass = (0.0, -1.2599999904632568, 0.0)
         custom double outputs:contact_approach_speed = 0.0
         def Xform "LandingLegVisual" (
-            prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_landing_leg_visual.usda@</LandingLeg>
+            prepend references = @twin:/components/lander/griffin_landing_leg_visual.usda@</LandingLeg>
         )
         {
             def Cylinder "FootPadCollider" (
@@ -3970,7 +3970,7 @@ def Xform "Griffin1" (
         }
     }
     def Xform "LegNZ" (
-        references = @twin://astrobotic-griffin-1/components/lander/griffin_landing_leg_physics.usda@</World>
+        references = @twin:/components/lander/griffin_landing_leg_physics.usda@</World>
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxRigidBodyAPI"]
     )
     {
@@ -3985,7 +3985,7 @@ def Xform "Griffin1" (
         point3f physics:centerOfMass = (0.0, -1.2599999904632568, 0.0)
         custom double outputs:contact_approach_speed = 0.0
         def Xform "LandingLegVisual" (
-            prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_landing_leg_visual.usda@</LandingLeg>
+            prepend references = @twin:/components/lander/griffin_landing_leg_visual.usda@</LandingLeg>
         )
         {
             def Cylinder "FootPadCollider" (
@@ -4259,7 +4259,7 @@ def Xform "Griffin1" (
         bool physics:collisionEnabled = false
     }
     def Xform "Bus" (
-        references = @twin://astrobotic-griffin-1/components/lander/griffin_bus_visual.usda@
+        references = @twin:/components/lander/griffin_bus_visual.usda@
     )
     {
         custom double3 xformOp:translate = (0.0, 1.34, 0.0)
@@ -4315,7 +4315,7 @@ def Xform "Griffin1" (
         }
     }
     def Xform "TankPX" (
-        references = @twin://astrobotic-griffin-1/components/lander/griffin_tank_visual.usda@
+        references = @twin:/components/lander/griffin_tank_visual.usda@
     )
     {
         custom double3 xformOp:translate = (0.85, 1.39, 0.0)
@@ -4329,7 +4329,7 @@ def Xform "Griffin1" (
         }
     }
     def Xform "TankNX" (
-        references = @twin://astrobotic-griffin-1/components/lander/griffin_tank_visual.usda@
+        references = @twin:/components/lander/griffin_tank_visual.usda@
     )
     {
         custom double3 xformOp:translate = (-0.85, 1.39, 0.0)
@@ -4343,7 +4343,7 @@ def Xform "Griffin1" (
         }
     }
     def Xform "TankPZ" (
-        references = @twin://astrobotic-griffin-1/components/lander/griffin_tank_visual.usda@
+        references = @twin:/components/lander/griffin_tank_visual.usda@
     )
     {
         custom double3 xformOp:translate = (0.0, 1.39, 0.85)
@@ -4357,7 +4357,7 @@ def Xform "Griffin1" (
         }
     }
     def Xform "TankNZ" (
-        references = @twin://astrobotic-griffin-1/components/lander/griffin_tank_visual.usda@
+        references = @twin:/components/lander/griffin_tank_visual.usda@
     )
     {
         custom double3 xformOp:translate = (0.0, 1.39, -0.85)
@@ -4498,7 +4498,7 @@ def Xform "Griffin1" (
         custom rel lunco:collider:geometrySource = </Griffin1/Bus/RoverPayloadDeck>
     }
     def Xform "SolarPanelForward" (
-        references = @twin://astrobotic-griffin-1/components/lander/griffin_solar_panel_visual.usda@</SolarPanel>
+        references = @twin:/components/lander/griffin_solar_panel_visual.usda@</SolarPanel>
     )
     {
         custom double3 xformOp:translate = (0.0, 1.4205, 2.87)
@@ -4554,7 +4554,7 @@ def Xform "Griffin1" (
         }
     }
     def Xform "SolarPanelFrontStarboard" (
-        references = @twin://astrobotic-griffin-1/components/lander/griffin_solar_panel_starboard_visual.usda@</SolarPanel>
+        references = @twin:/components/lander/griffin_solar_panel_starboard_visual.usda@</SolarPanel>
     )
     {
         custom double3 xformOp:translate = (1.592730626847049, 1.4205, 2.210269373152951)
@@ -4734,7 +4734,7 @@ def Xform "Griffin1" (
         bool physics:collisionEnabled = false
     }
     def Xform "LegPX_BusMount" (
-        prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_landing_leg_visual.usda@</LandingLeg>
+        prepend references = @twin:/components/lander/griffin_landing_leg_visual.usda@</LandingLeg>
     )
     {
         custom double3 xformOp:translate = (0.0, 0.9, 2.68700576850888)
@@ -4908,7 +4908,7 @@ def Xform "Griffin1" (
         }
     }
     def Xform "LegNX_BusMount" (
-        prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_landing_leg_visual.usda@</LandingLeg>
+        prepend references = @twin:/components/lander/griffin_landing_leg_visual.usda@</LandingLeg>
     )
     {
         custom double3 xformOp:translate = (0.0, 0.9, -2.68700576850888)
@@ -5082,7 +5082,7 @@ def Xform "Griffin1" (
         }
     }
     def Xform "LegPZ_BusMount" (
-        prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_landing_leg_visual.usda@</LandingLeg>
+        prepend references = @twin:/components/lander/griffin_landing_leg_visual.usda@</LandingLeg>
     )
     {
         custom double3 xformOp:translate = (-2.68700576850888, 0.9, 0.0)
@@ -5256,7 +5256,7 @@ def Xform "Griffin1" (
         }
     }
     def Xform "LegNZ_BusMount" (
-        prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_landing_leg_visual.usda@</LandingLeg>
+        prepend references = @twin:/components/lander/griffin_landing_leg_visual.usda@</LandingLeg>
     )
     {
         custom double3 xformOp:translate = (2.68700576850888, 0.9, 0.0)
@@ -5554,7 +5554,7 @@ def Xform "Griffin1" (
         custom float inputs:force_command
         float inputs:force_command.connect = </Griffin1/AttitudePropulsion.outputs:pitch_pos_a_thrust_n>
         def Xform "Nozzle" (
-            prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_rcs_bell_visual.usda@</World>
+            prepend references = @twin:/components/lander/griffin_rcs_bell_visual.usda@</World>
         )
         {
             custom double3 xformOp:rotateXYZ = (180.0, 0.0, 0.0)
@@ -5670,7 +5670,7 @@ def Xform "Griffin1" (
         custom float inputs:force_command
         float inputs:force_command.connect = </Griffin1/AttitudePropulsion.outputs:pitch_pos_b_thrust_n>
         def Xform "Nozzle" (
-            prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_rcs_bell_visual.usda@</World>
+            prepend references = @twin:/components/lander/griffin_rcs_bell_visual.usda@</World>
         )
         {
             custom double3 xformOp:rotateXYZ = (180.0, 0.0, 0.0)
@@ -5786,7 +5786,7 @@ def Xform "Griffin1" (
         custom float inputs:force_command
         float inputs:force_command.connect = </Griffin1/AttitudePropulsion.outputs:pitch_neg_a_thrust_n>
         def Xform "Nozzle" (
-            prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_rcs_bell_visual.usda@</World>
+            prepend references = @twin:/components/lander/griffin_rcs_bell_visual.usda@</World>
         )
         {
             custom double3 xformOp:rotateXYZ = (180.0, 0.0, 0.0)
@@ -5902,7 +5902,7 @@ def Xform "Griffin1" (
         custom float inputs:force_command
         float inputs:force_command.connect = </Griffin1/AttitudePropulsion.outputs:pitch_neg_b_thrust_n>
         def Xform "Nozzle" (
-            prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_rcs_bell_visual.usda@</World>
+            prepend references = @twin:/components/lander/griffin_rcs_bell_visual.usda@</World>
         )
         {
             custom double3 xformOp:rotateXYZ = (180.0, 0.0, 0.0)
@@ -6018,7 +6018,7 @@ def Xform "Griffin1" (
         custom float inputs:force_command
         float inputs:force_command.connect = </Griffin1/AttitudePropulsion.outputs:roll_pos_a_thrust_n>
         def Xform "Nozzle" (
-            prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_rcs_bell_visual.usda@</World>
+            prepend references = @twin:/components/lander/griffin_rcs_bell_visual.usda@</World>
         )
         {
             custom double3 xformOp:rotateXYZ = (180.0, 0.0, 0.0)
@@ -6134,7 +6134,7 @@ def Xform "Griffin1" (
         custom float inputs:force_command
         float inputs:force_command.connect = </Griffin1/AttitudePropulsion.outputs:roll_pos_b_thrust_n>
         def Xform "Nozzle" (
-            prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_rcs_bell_visual.usda@</World>
+            prepend references = @twin:/components/lander/griffin_rcs_bell_visual.usda@</World>
         )
         {
             custom double3 xformOp:rotateXYZ = (180.0, 0.0, 0.0)
@@ -6250,7 +6250,7 @@ def Xform "Griffin1" (
         custom float inputs:force_command
         float inputs:force_command.connect = </Griffin1/AttitudePropulsion.outputs:roll_neg_a_thrust_n>
         def Xform "Nozzle" (
-            prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_rcs_bell_visual.usda@</World>
+            prepend references = @twin:/components/lander/griffin_rcs_bell_visual.usda@</World>
         )
         {
             custom double3 xformOp:rotateXYZ = (180.0, 0.0, 0.0)
@@ -6366,7 +6366,7 @@ def Xform "Griffin1" (
         custom float inputs:force_command
         float inputs:force_command.connect = </Griffin1/AttitudePropulsion.outputs:roll_neg_b_thrust_n>
         def Xform "Nozzle" (
-            prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_rcs_bell_visual.usda@</World>
+            prepend references = @twin:/components/lander/griffin_rcs_bell_visual.usda@</World>
         )
         {
             custom double3 xformOp:rotateXYZ = (180.0, 0.0, 0.0)
@@ -6482,7 +6482,7 @@ def Xform "Griffin1" (
         custom float inputs:force_command
         float inputs:force_command.connect = </Griffin1/AttitudePropulsion.outputs:yaw_pos_a_thrust_n>
         def Xform "Nozzle" (
-            prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_rcs_bell_visual.usda@</World>
+            prepend references = @twin:/components/lander/griffin_rcs_bell_visual.usda@</World>
         )
         {
             custom double3 xformOp:rotateXYZ = (180.0, 0.0, 0.0)
@@ -6598,7 +6598,7 @@ def Xform "Griffin1" (
         custom float inputs:force_command
         float inputs:force_command.connect = </Griffin1/AttitudePropulsion.outputs:yaw_pos_b_thrust_n>
         def Xform "Nozzle" (
-            prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_rcs_bell_visual.usda@</World>
+            prepend references = @twin:/components/lander/griffin_rcs_bell_visual.usda@</World>
         )
         {
             custom double3 xformOp:rotateXYZ = (180.0, 0.0, 0.0)
@@ -6714,7 +6714,7 @@ def Xform "Griffin1" (
         custom float inputs:force_command
         float inputs:force_command.connect = </Griffin1/AttitudePropulsion.outputs:yaw_neg_a_thrust_n>
         def Xform "Nozzle" (
-            prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_rcs_bell_visual.usda@</World>
+            prepend references = @twin:/components/lander/griffin_rcs_bell_visual.usda@</World>
         )
         {
             custom double3 xformOp:rotateXYZ = (180.0, 0.0, 0.0)
@@ -6830,7 +6830,7 @@ def Xform "Griffin1" (
         custom float inputs:force_command
         float inputs:force_command.connect = </Griffin1/AttitudePropulsion.outputs:yaw_neg_b_thrust_n>
         def Xform "Nozzle" (
-            prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_rcs_bell_visual.usda@</World>
+            prepend references = @twin:/components/lander/griffin_rcs_bell_visual.usda@</World>
         )
         {
             custom double3 xformOp:rotateXYZ = (180.0, 0.0, 0.0)
@@ -6934,7 +6934,7 @@ def Xform "Griffin1" (
         }
     }
     def Xform "SolarPanelFrontPort" (
-        references = @twin://astrobotic-griffin-1/components/lander/griffin_solar_panel_port_visual.usda@</SolarPanel>
+        references = @twin:/components/lander/griffin_solar_panel_port_visual.usda@</SolarPanel>
     )
     {
         custom double3 xformOp:translate = (-1.592730626847049, 1.4205, 2.210269373152951)
@@ -7662,7 +7662,7 @@ def Xform "Griffin1" (
         )
         {
             uniform token info:implementationSource = "sourceAsset"
-            uniform asset info:sourceAsset = @twin://astrobotic-griffin-1/models/GriffinWinchDrive.mo@
+            uniform asset info:sourceAsset = @twin:/models/GriffinWinchDrive.mo@
             uniform bool lunco:program:realtimeSafe = true
             custom double parameters:efficiency = 0.8
             custom double parameters:idle_power_w = 15.0
@@ -8256,7 +8256,7 @@ def Xform "Griffin1" (
         }
     }
     def Xform "CompactEgress" (
-        prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_flip_egress_visual.usda@</World>
+        prepend references = @twin:/components/lander/griffin_flip_egress_visual.usda@</World>
     )
     {
         custom double3 xformOp:rotateXYZ = (0.0, 180.0, 0.0)
@@ -8395,7 +8395,7 @@ def Xform "Griffin1" (
         def Scope "Looks"
         {
             def Material "Webbing" (
-                prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_flip_egress_visual.usda@</World/Looks/Webbing>
+                prepend references = @twin:/components/lander/griffin_flip_egress_visual.usda@</World/Looks/Webbing>
             )
             {
             }

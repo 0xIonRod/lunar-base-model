@@ -21,11 +21,11 @@ def Xform "World"
         )
         {
             uniform token info:implementationSource = "sourceAsset"
-            uniform asset info:sourceAsset = @twin://astrobotic-griffin-1/scenarios/tests/griffin_ramp_root_section.rhai@
+            uniform asset info:sourceAsset = @twin:/scenarios/tests/griffin_ramp_root_section.rhai@
         }
     }
     def Xform "RampRootSection" (
-        prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_ramp_root_section_visual.usda@</RampSection>
+        prepend references = @twin:/components/lander/griffin_ramp_root_section_visual.usda@</RampSection>
     )
     {
     }

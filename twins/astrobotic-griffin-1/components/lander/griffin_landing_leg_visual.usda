@@ -303,7 +303,7 @@ def Xform "LandingLeg" (
                 float inputs:metallic = 0.8199999928474426
                 float inputs:roughness = 0.33000001311302185
                 uniform token info:implementationSource = "sourceAsset"
-                custom asset info:wesl:sourceAsset = @twin://astrobotic-griffin-1/shaders/hardware_finish.wesl@
+                custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
                 custom color3f inputs:base_color = (0.6299999952316284, 0.6700000166893005, 0.7200000286102295)
                 custom float inputs:grain_strength = 0.03500000014901161
                 custom float inputs:grain_scale = 160.0
@@ -322,7 +322,7 @@ def Xform "LandingLeg" (
                 custom float inputs:metallic = 0.9200000166893005
                 custom float inputs:roughness = 0.20000000298023224
                 uniform token info:implementationSource = "sourceAsset"
-                custom asset info:wesl:sourceAsset = @twin://astrobotic-griffin-1/shaders/hardware_finish.wesl@
+                custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
                 custom color3f inputs:base_color = (0.5799999833106995, 0.6299999952316284, 0.6800000071525574)
                 custom float inputs:grain_strength = 0.03500000014901161
                 custom float inputs:grain_scale = 160.0
@@ -341,7 +341,7 @@ def Xform "LandingLeg" (
                 custom float inputs:metallic = 0.699999988079071
                 custom float inputs:roughness = 0.47999998927116394
                 uniform token info:implementationSource = "sourceAsset"
-                custom asset info:wesl:sourceAsset = @twin://astrobotic-griffin-1/shaders/hardware_finish.wesl@
+                custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
                 custom color3f inputs:base_color = (0.3199999928474426, 0.36000001430511475, 0.3799999952316284)
                 custom float inputs:grain_strength = 0.03500000014901161
                 custom float inputs:grain_scale = 160.0
@@ -360,7 +360,7 @@ def Xform "LandingLeg" (
                 custom float inputs:metallic = 0.800000011920929
                 custom float inputs:roughness = 0.3400000035762787
                 uniform token info:implementationSource = "sourceAsset"
-                custom asset info:wesl:sourceAsset = @twin://astrobotic-griffin-1/shaders/hardware_finish.wesl@
+                custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
                 custom color3f inputs:base_color = (0.25, 0.28999999165534973, 0.33000001311302185)
                 custom float inputs:grain_strength = 0.03500000014901161
                 custom float inputs:grain_scale = 160.0
@@ -368,7 +368,7 @@ def Xform "LandingLeg" (
             }
         }
         def Material "UpperStrutBlanket" (
-            prepend references = @twin://astrobotic-griffin-1/components/lander/griffin_bus_visual.usda@</GriffinBus/Looks/ExteriorPanels>
+            prepend references = @./griffin_bus_visual.usda@</GriffinBus/Looks/ExteriorPanels>
         )
         {
             token outputs:surface

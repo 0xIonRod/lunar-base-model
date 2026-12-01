@@ -27,7 +27,7 @@ def Xform "FlipOnly" (
         bool physics:collisionEnabled = true
     }
     def Xform "Rover" (
-        prepend references = @twin://astrobotic-griffin-1/vehicles/flip.usda@</FLIP>
+        prepend references = @twin:/vehicles/flip.usda@</FLIP>
     )
     {
         double3 xformOp:translate = (0.0, 4.0, 0.0)

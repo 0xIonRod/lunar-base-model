@@ -38,15 +38,15 @@ def Xform "SouthPoleSurrogate" (
                 token outputs:surface
                 uniform asset info:wesl:sourceAsset = @lunco://shaders/terrain_layered.wesl@
                 asset info:wesl:vertexAsset = @lunco://shaders/terrain_geomorph.wesl@
-                custom asset inputs:albedo_map = @twin://astrobotic-griffin-1/terrain/nobile03/materials/textures/albedo.png@
+                custom asset inputs:albedo_map = @twin:/terrain/nobile03/materials/textures/albedo.png@
                 custom float inputs:weight_albedo = 1.0
                 custom float inputs:micro_albedo = 0.07000000029802322
                 custom float inputs:macro_clump_scale = 4.0
                 custom float inputs:macro_bump = 0.014999999664723873
                 custom float inputs:micro_bump = 0.0002500000118743628
-                custom asset inputs:detail_albedo_map = @twin://astrobotic-griffin-1/materials/lunar_regolith/moon_01_diff_2k.jpg@
-                custom asset inputs:detail_normal_map = @twin://astrobotic-griffin-1/materials/lunar_regolith/moon_01_nor_gl_2k.png@
-                custom asset inputs:detail_surface_map = @twin://astrobotic-griffin-1/materials/lunar_regolith/moon_01_rough_2k.jpg@
+                custom asset inputs:detail_albedo_map = @twin:/materials/lunar_regolith/moon_01_diff_2k.jpg@
+                custom asset inputs:detail_normal_map = @twin:/materials/lunar_regolith/moon_01_nor_gl_2k.png@
+                custom asset inputs:detail_surface_map = @twin:/materials/lunar_regolith/moon_01_rough_2k.jpg@
                 custom float inputs:detail_tile_size_m = 3.0999999046325684
                 custom float inputs:detail_albedo_weight = 0.699999988079071
                 custom float inputs:detail_albedo_mean = 0.18660478293895721
@@ -70,14 +70,14 @@ def Xform "SouthPoleSurrogate" (
         int lunco:anchor:body = 301
         custom string lunco:terrain:horizontalDatum = "MOON_ME; local ENU (+X east, +Y up, -Z north)"
         custom string lunco:terrain:verticalDatum = "LROC source datum normalized by -5187.322 m into scene-local height"
-        custom asset lunco:terrain:processedAsset = @twin://astrobotic-griffin-1/terrain/nobile03@
+        custom asset lunco:terrain:processedAsset = @twin:/terrain/nobile03@
         rel material:binding = </SouthPoleSurrogate/Looks/RegolithSurface>
         def Xform "dem" (
             prepend apiSchemas = ["LunCoTerrainLayerAPI"]
         )
         {
             uniform token lunco:layer = "dem"
-            asset lunco:layer:demSource = @twin://astrobotic-griffin-1/terrain/nobile03@
+            asset lunco:layer:demSource = @twin:/terrain/nobile03@
             float lunco:layer:windowM = 2048.0
             int lunco:layer:targetRes = 513
             bool lunco:layer:lodViz = true

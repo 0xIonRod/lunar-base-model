@@ -10,7 +10,7 @@ def Xform "World"
 }
 
 def Xform "Griffin1SurfaceOps" (
-    references = @twin://astrobotic-griffin-1/media/griffin_flip_v13/scenes/landing.usda@</Griffin1SurfaceOps>
+    references = @twin:/media/griffin_flip_v13/scenes/landing.usda@</Griffin1SurfaceOps>
 )
 {
     over "FilmRecordingUI"

@@ -117,7 +117,7 @@
         )
         {
             uniform token info:implementationSource = "sourceAsset"
-            uniform asset info:sourceAsset = @twin://astrobotic-griffin-1/models/GriffinTrackingCamera.mo@
+            uniform asset info:sourceAsset = @twin:/models/GriffinTrackingCamera.mo@
             uniform bool lunco:program:realtimeSafe = true
             double parameters:mount_x_m = 0.0
             double parameters:mount_y_m = 10.0

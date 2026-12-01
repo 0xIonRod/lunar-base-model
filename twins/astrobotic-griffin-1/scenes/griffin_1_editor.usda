@@ -8,7 +8,7 @@
 def Xform "World"
 {
     def Xform "Griffin1" (
-        prepend references = @twin://astrobotic-griffin-1/vehicles/griffin_1.usda@</Griffin1>
+        prepend references = @twin:/vehicles/griffin_1.usda@</Griffin1>
     )
     {
     }

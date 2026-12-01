@@ -6,7 +6,7 @@ import "lunco://scripting/tools/assembly_builder" as builder;
 
 // Photo-informed presentation, never a second engineering geometry authority.
 fn datum(name) {
-    let model=sysml_model("twin://astrobotic-griffin-1/requirements/griffin_presentation_study.sysml");
+    let model=sysml_model("twin:/requirements/griffin_presentation_study.sysml");
     let value=model.value("GriffinPresentationStudy::PublicHardwareDetail::"+name);
     if value==() {throw("Missing public-reference appearance datum: "+name);}
     value
@@ -137,7 +137,7 @@ fn leg_material_plan(doc) {
     if query("QueryUsdPrim",#{doc_id:doc,path:"/LandingLeg/Looks/UpperStrutBlanket",attrs:[]}).type_name!=() {throw("Thermal sleeves already exist");}
     let material="/LandingLeg/Looks/UpperStrutBlanket";
     let ops=[#{AddPrim:#{edit_target:"@root@",parent_path:"/LandingLeg/Looks",name:"UpperStrutBlanket",type_name:"Material",
-        reference:"twin://astrobotic-griffin-1/components/lander/griffin_bus_visual.usda",reference_prim_path:"/GriffinBus/Looks/ExteriorPanels"}}];
+        reference:"twin:/components/lander/griffin_bus_visual.usda",reference_prim_path:"/GriffinBus/Looks/ExteriorPanels"}}];
     ops=finish::study_material(ops,"/LandingLeg/Looks","PhotoCuffMetal","valve");
     #{doc_id:doc,generation:q.generation,ops:ops}
 }

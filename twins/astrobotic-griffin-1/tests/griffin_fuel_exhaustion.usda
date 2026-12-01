@@ -18,11 +18,11 @@ def Xform "World"
         )
         {
             uniform token info:implementationSource = "sourceAsset"
-            uniform asset info:sourceAsset = @twin://astrobotic-griffin-1/scenarios/tests/griffin_fuel_exhaustion.rhai@
+            uniform asset info:sourceAsset = @twin:/scenarios/tests/griffin_fuel_exhaustion.rhai@
         }
     }
     def Xform "Griffin1" (
-        prepend references = @twin://astrobotic-griffin-1/vehicles/griffin_1.usda@</Griffin1>
+        prepend references = @twin:/vehicles/griffin_1.usda@</Griffin1>
     )
     {
         bool physics:rigidBodyEnabled = false

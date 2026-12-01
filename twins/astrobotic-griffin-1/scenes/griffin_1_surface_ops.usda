@@ -6,7 +6,7 @@
 )
 
 def Xform "Griffin1SurfaceOps" (
-    prepend references = @twin://astrobotic-griffin-1/environments/lunar_surface_base.usda@</LunarSurface>
+    prepend references = @twin:/environments/lunar_surface_base.usda@</LunarSurface>
     prepend apiSchemas = ["LunCoCatalogAPI", "LunCoEpochAPI"]
     kind = "assembly"
     doc = "Griffin-1 landing study: guided descent, touchdown, top-deck FLIP egress, and bounded rover operations."
@@ -27,14 +27,14 @@ def Xform "Griffin1SurfaceOps" (
     custom string lunco:anchor:status = "MOON_ME ENU frame at NOBILE03 regional center; local height zero is the normalized terrain datum"
     custom string lunco:lighting:contract = "all Griffin and FLIP geometry uses LunarSurface/Sun polar direction and the authored mission epoch"
     custom string lunco:route:status = "hidden ramp-entry navigation datum remains outside descent column; center lane remains clear of four solid legs"
-    custom string lunco:terrain:source = "twin://astrobotic-griffin-1/Assets.toml#nobile03_dem.process -> native pipeline -> .cache/terrain/nobile03 (.pipeline.toml)"
+    custom string lunco:terrain:source = "twin:/Assets.toml#nobile03_dem.process -> native pipeline -> .cache/terrain/nobile03 (.pipeline.toml)"
     def "SolarSystem" (
         prepend references = @lunco://celestial/solar_system.usda@</SolarSystem>
     )
     {
     }
     def Xform "Environment" (
-        prepend references = @twin://astrobotic-griffin-1/environments/south_pole_surrogate.usda@</SouthPoleSurrogate>
+        prepend references = @twin:/environments/south_pole_surrogate.usda@</SouthPoleSurrogate>
     )
     {
     }
@@ -50,7 +50,7 @@ def Xform "Griffin1SurfaceOps" (
         custom double3 xformOp:rotateXYZ = (-31.65, 45.0, 0.0)
     }
     def Xform "TrackingCameraStation" (
-        prepend references = @twin://astrobotic-griffin-1/components/cameras/object_tracking_camera.usda@</ObjectTrackingCamera>
+        prepend references = @twin:/components/cameras/object_tracking_camera.usda@</ObjectTrackingCamera>
         doc = "Ground-level virtual two-axis tracking camera at the marked south-east landing-site overlook; no rendered mast or camera body."
     )
     {
@@ -60,7 +60,7 @@ def Xform "Griffin1SurfaceOps" (
         custom string lunco:tracking:role = "remote landing and surface-operations observer"
         over "Controller"
         {
-            uniform asset info:sourceAsset = @twin://astrobotic-griffin-1/models/GriffinTrackingCameraGround.mo@
+            uniform asset info:sourceAsset = @twin:/models/GriffinTrackingCameraGround.mo@
             double parameters:mount_x_m = 11.0
             double parameters:mount_y_m = 2.0
             double parameters:mount_z_m = 20.0
@@ -116,7 +116,7 @@ def Xform "Griffin1SurfaceOps" (
         }
     }
     def "Lander" (
-        prepend references = [@twin://astrobotic-griffin-1/vehicles/griffin_1.usda@</Griffin1>, @lunco://components/gnc/position_pid_guidance.usda@</PositionPIDGuidance>]
+        prepend references = [@twin:/vehicles/griffin_1.usda@</Griffin1>, @lunco://components/gnc/position_pid_guidance.usda@</PositionPIDGuidance>]
         doc = "Final-approach study starts at 60 m with all connected rigid bodies at rest, at an authored yaw of 172.483 degrees that is not Sun-aligned at the site epoch. Guidance descends at once; the lander's sun sensor acquires the Sun and the heading loop turns the forward solar bank toward the measured azimuth during descent. The start yaw is a study value, not a flight attitude plan."
     )
     {
@@ -233,7 +233,7 @@ def Xform "Griffin1SurfaceOps" (
         }
     }
     def "FLIP" (
-        references = @twin://astrobotic-griffin-1/vehicles/flip_v5.usda@</FLIP>
+        references = @twin:/vehicles/flip_v5.usda@</FLIP>
     )
     {
         custom double3 xformOp:translate = (0.0, 62.82, 0.0)
@@ -377,7 +377,7 @@ def Xform "Griffin1SurfaceOps" (
         )
         {
             uniform token info:implementationSource = "sourceAsset"
-            uniform asset info:sourceAsset = @twin://astrobotic-griffin-1/scenarios/griffin_1_surface_ops.rhai@
+            uniform asset info:sourceAsset = @twin:/scenarios/griffin_1_surface_ops.rhai@
         }
     }
     def Scope "FlipRoute" (
@@ -404,7 +404,7 @@ def Xform "Griffin1SurfaceOps" (
     )
     {
         uniform token info:implementationSource = "sourceAsset"
-        uniform asset info:sourceAsset = @twin://astrobotic-griffin-1/models/GriffinTetherPairStudy.mo@
+        uniform asset info:sourceAsset = @twin:/models/GriffinTetherPairStudy.mo@
         custom double inputs:regulate = 0.0
         custom double inputs:body_speed = 0.0
         custom double inputs:governed_speed = 0.1
@@ -577,7 +577,7 @@ def Xform "Griffin1SurfaceOps" (
         )
         {
             uniform token info:implementationSource = "sourceAsset"
-            uniform asset info:sourceAsset = @twin://astrobotic-griffin-1/scenarios/griffin_tether_egress.rhai@
+            uniform asset info:sourceAsset = @twin:/scenarios/griffin_tether_egress.rhai@
             custom bool inputs:verification_mode = false
         }
     }

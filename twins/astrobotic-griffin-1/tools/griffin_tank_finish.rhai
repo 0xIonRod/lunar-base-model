@@ -20,7 +20,7 @@ fn study(name) {
         if result==(){throw("Missing source-owned insulation appearance: "+name);}
         return result;
     }
-    let m=sysml_model("twin://astrobotic-griffin-1/requirements/griffin_presentation_study.sysml");
+    let m=sysml_model("twin:/requirements/griffin_presentation_study.sysml");
     let value=m.value("GriffinPresentationStudy::HardwareFinish::"+name);
     if value==(){throw("Missing presentation study datum: "+name);}
     value

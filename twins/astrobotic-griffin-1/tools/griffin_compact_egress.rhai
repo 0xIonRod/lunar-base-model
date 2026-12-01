@@ -79,7 +79,7 @@ fn track_plan(doc,index) {
     let ops=[];
     if index==0 && !query("InspectUsdDocument",#{doc_id:doc,path:root+"/Looks"}).prim.exists {
         ops=reference(ops,root,"Looks",(),"","Scope");
-        let asset="twin://astrobotic-griffin-1/components/lander/griffin_ramp_root_section_visual.usda";
+        let asset="twin:/components/lander/griffin_ramp_root_section_visual.usda";
         ops=reference(ops,root+"/Looks","Structure",asset,"/RampSection/Looks/RampStructure","Material");
         ops=reference(ops,root+"/Looks","Walking",asset,"/RampSection/Looks/RampWalkingPlate","Material");
     }
@@ -116,7 +116,7 @@ fn tether_plan(doc) {
 fn webbing_finish_plan(doc) {
     let root="/World";let q=query("InspectUsdDocument",#{doc_id:doc,path:root+"/TetherRestRouting"});
     if !q.prim.exists {throw("Open the canonical compact-egress component");}
-    let ops=surface::shader([],root+"/Looks","Webbing","twin://astrobotic-griffin-1/shaders/woven_webbing.wesl");
+    let ops=surface::shader([],root+"/Looks","Webbing","twin:/shaders/woven_webbing.wesl");
     let shader=root+"/Looks/Webbing/Surface";
     ops.push(surface::attr(shader,"inputs:base_color","color3f",surface::text_color(datum("webbingColor"))));
     ops.push(surface::attr(shader,"inputs:diffuseColor","color3f",surface::text_color(datum("webbingColor"))));
@@ -140,7 +140,7 @@ fn install_plan(doc) {
     }
     if retired.len()<30 {throw("Expected the complete legacy articulated installation");}
     for op in retired_bus_hardware_plan(doc).ops {ops.push(op);}
-    ops=reference(ops,root,"CompactEgress","twin://astrobotic-griffin-1/components/lander/griffin_flip_egress_visual.usda","/World","Xform");
+    ops=reference(ops,root,"CompactEgress","twin:/components/lander/griffin_flip_egress_visual.usda","/World","Xform");
     ops=append(ops,builder::place_plan("@root@",root+"/CompactEgress",[0.0,0.0,0.0],[0.0,datum("installationYawDeg"),0.0],[1.0,1.0,1.0]));
     ops.push(surface::attr(root,"lunco:egress","string","\"Compact steep FLIP tracks; fabric tether rest routing; restrained descent not yet qualified\""));
     #{doc_id:doc,generation:q.generation,ops:ops,retired:retired}

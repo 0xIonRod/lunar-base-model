@@ -145,7 +145,7 @@ def Xform "FLIP" (
     {
     }
     def Xform "SensorMast" (
-        references = @twin://astrobotic-griffin-1/components/rover/flip_sensor_mast_visual.usda@
+        references = @twin:/components/rover/flip_sensor_mast_visual.usda@
     )
     {
         custom double3 xformOp:translate = (0.0, 0.46, -0.28)
@@ -189,7 +189,7 @@ def Xform "FLIP" (
             }
         }
         def Xform "Visual" (
-            references = @twin://astrobotic-griffin-1/components/rover/flip_suspension_visual.usda@
+            references = @twin:/components/rover/flip_suspension_visual.usda@
         )
         {
             custom double3 xformOp:rotateXYZ = (0.0, -90.0, 0.0)
@@ -234,7 +234,7 @@ def Xform "FLIP" (
             }
         }
         def Xform "Visual" (
-            references = @twin://astrobotic-griffin-1/components/rover/flip_suspension_visual.usda@
+            references = @twin:/components/rover/flip_suspension_visual.usda@
         )
         {
             custom double3 xformOp:rotateXYZ = (0.0, 90.0, 0.0)
@@ -279,7 +279,7 @@ def Xform "FLIP" (
             }
         }
         def Xform "Visual" (
-            references = @twin://astrobotic-griffin-1/components/rover/flip_suspension_visual.usda@
+            references = @twin:/components/rover/flip_suspension_visual.usda@
         )
         {
             custom double3 xformOp:rotateXYZ = (0.0, -90.0, 0.0)
@@ -324,7 +324,7 @@ def Xform "FLIP" (
             }
         }
         def Xform "Visual" (
-            references = @twin://astrobotic-griffin-1/components/rover/flip_suspension_visual.usda@
+            references = @twin:/components/rover/flip_suspension_visual.usda@
         )
         {
             custom double3 xformOp:rotateXYZ = (0.0, 90.0, 0.0)
@@ -557,7 +557,7 @@ def Xform "FLIP" (
         {
         }
         def Xform "SolarArrayVisual" (
-            references = @twin://astrobotic-griffin-1/components/rover/flip_solar_panel_visual.usda@
+            references = @twin:/components/rover/flip_solar_panel_visual.usda@
         )
         {
         }
@@ -1055,7 +1055,7 @@ def Xform "FLIP" (
         }
     }
     def Xform "Chassis" (
-        references = @twin://astrobotic-griffin-1/components/rover/flip_chassis_visual.usda@
+        references = @twin:/components/rover/flip_chassis_visual.usda@
     )
     {
     }

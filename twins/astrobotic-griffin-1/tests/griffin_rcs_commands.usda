@@ -6,7 +6,7 @@
 )
 
 def Xform "World" (
-    prepend references = @twin://astrobotic-griffin-1/tests/griffin_fuel_exhaustion.usda@</World>
+    prepend references = @./griffin_fuel_exhaustion.usda@</World>
 )
 {
     def "Griffin1"
@@ -27,7 +27,7 @@ def Xform "World" (
     {
         def "Test"
         {
-            uniform asset info:sourceAsset = @twin://astrobotic-griffin-1/scenarios/tests/griffin_rcs_commands.rhai@
+            uniform asset info:sourceAsset = @twin:/scenarios/tests/griffin_rcs_commands.rhai@
         }
     }
 }
