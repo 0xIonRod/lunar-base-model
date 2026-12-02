@@ -757,9 +757,8 @@ fn surface_route() {
 fn engage_route_subject() {
     let rover = find_path("/Griffin1SurfaceOps/FLIP");
     if rover < 0 { return #{ ok: false, error: "FLIP entity is unavailable" }; }
-    // Deployment hands the operator's local input to FLIP as well as claiming
-    // its control surface, so keyboard and HUD target one vessel. The view is
-    // the operator's choice and is never moved by the mission.
+    // Deployment claims FLIP's control surface for the mission route. It moves
+    // neither the view nor the operator's keyboard: clicking FLIP does both.
     let result = griffin_controls::acquire_control(rover);
     if result == () || result.ok != true {
         return #{ ok: false, error: "FLIP rejected mission control" };

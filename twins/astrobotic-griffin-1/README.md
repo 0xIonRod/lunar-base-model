@@ -137,8 +137,9 @@ the documented roles of its terrain-relative navigation camera and
 hazard-detection lidar, alongside ESA's LandCam-X landing camera; public
 sources do not define the viewport transforms used here ([NASA](https://www.nasa.gov/stmd-flight-opportunities/transitions-of-flight-tested-technologies/hazard-detection-lidar-system-goes-to-the-moon/), [ESA](https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/LandCam-X_a_lunar_landing_camera)).
 
-The surface-operations scene opens on `GriffinTrackingCamera`, a virtual
-pan/tilt observer from the reusable `components/cameras/` library. It sits on
+The surface-operations scene opens on the operator's `Avatar` camera, which
+follows the lander from powered-descent start. `GriffinTrackingCamera` is a
+virtual pan/tilt observer from the reusable `components/cameras/` library. It sits on
 the sun-facing side of the site for a lit three-quarter view of Griffin. Its
 Modelica controller reads Griffin's live world-position ports through explicit USD
 connections and drives two revolute joints with rate-limited commands. The
@@ -852,7 +853,9 @@ the mission route remains a visible phase after adapter release.
 The mission starts on the lander follow camera. After that no mission phase or
 HUD action moves the camera (DISCONNECT TETHERS included); click Griffin or
 FLIP to possess and view it. The one exception is the GNC disconnect, which
-binds the operator, and therefore the view, to Griffin for manual flight. Starting or stopping
+binds the operator, and therefore the view, to Griffin for manual flight.
+Known engine issue: when FLIP's adapter joint is cut, the follow camera's
+obstruction check pulls the same camera in close to the lander. Starting or stopping
 its operator route also retires automatic mission driving, so the mission
 cannot re-enable guidance after the HUD stop.
 

@@ -112,7 +112,7 @@ def Xform "Griffin1SurfaceOps" (
     {
         token lunco:activeCamera
         token lunco:activeCamera.timeSamples = {
-            0.0: "GriffinTrackingCamera",
+            0.0: "Avatar",
         }
     }
     def "Lander" (
