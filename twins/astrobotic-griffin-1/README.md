@@ -854,10 +854,8 @@ The mission starts on the lander follow camera. After that no mission phase or
 HUD action moves the camera (DISCONNECT TETHERS included); click Griffin or
 FLIP to possess and view it. The one exception is the GNC disconnect, which
 binds the operator, and therefore the view, to Griffin for manual flight.
-Known engine issue: when FLIP's adapter joint is cut, the follow camera's
-obstruction check pulls the same camera in close to the lander. Starting or stopping
-its operator route also retires automatic mission driving, so the mission
-cannot re-enable guidance after the HUD stop.
+Starting or stopping FLIP's operator route also retires automatic mission
+driving, so the mission cannot re-enable guidance after the HUD stop.
 
 The default scene includes the shared procedural starfield and physical Sun
 disk, driven by its existing celestial Sun. Native W/S, A/D and Space press and
