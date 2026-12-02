@@ -460,8 +460,10 @@ fn on_event(me,event,ctx) {
         this.impact_ratio=event.value;
         this.failure="Powered landing exceeded the authored contact-model validity envelope before tether egress";
     }
-    if event.name=="simulation-object-paused" && this.failure==() {
+    if event.name=="simulation-object-paused" && event.source==this.lander && this.pause_reason==() {
         this.pause_reason=event.value;
+    }
+    if event.name=="simulation-object-paused" && this.failure==() {
         this.failure="Lander paused during powered landing before the tether sequence could arm";
     }
     if event.name=="griffin_flip_egress_unlocked" {this.unlock_seen=true;this.unlock_tick=();}
@@ -562,7 +564,11 @@ fn step_egress() {
             }
         }
         if !this.verification {
-            let paused=pause_egress_objects(this.rover,this.lander,this.tether,this.failure);
+            // An impact or pause before arming already holds the complete coupled
+            // lander, FLIP included. GR-040 keeps the rest of the scene usable.
+            let held_by_lander=!this.restraint_armed && this.pause_reason!=();
+            let paused=if held_by_lander {#{state:"coupled lander already paused"}}
+                else {pause_egress_objects(this.rover,this.lander,this.tether,this.failure)};
             emit("griffin_flip_egress_fault",#{reason:this.failure,stage:this.stage,tether_hold:safe_hold,brake:brake,paused:paused});
             notify_kind("FLIP egress stopped: "+this.failure+" Reset the scene before retrying.","error");
             this.failure_reported=true;this.stage="fault_hold";this.done=true;
