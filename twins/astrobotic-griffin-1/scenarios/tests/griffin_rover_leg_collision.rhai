@@ -1,5 +1,5 @@
 // Real FLIP contact with the landed Griffin's structural landing gear.
-// The fixture points the authored wheel rolling axis (+X with Z axles)
+// The fixture points FLIP's driven forward axis (-Z)
 // toward the landing gear; the avatar supplies its normal drive controller.
 // The Sun-oriented bus can present any named leg or its bus-owned mounting hardware.
 const TEST_KIND="headless";
@@ -27,7 +27,7 @@ fn on_start(me,ctx) {
         this.checks.push(t_true(actual.ok==true && actual.value==expected.value,
             fixture.path+": authored start pose matches the terrain-clearance study datum"));
     }
-    this.checks.push(t_true(cmd("AcquireControl",#{source:find_path(ROOT+"/Avatar"),target:this.rover,bind_camera:false}).ok,
+    this.checks.push(t_true(cmd("AcquireControl",#{target:this.rover,bind_camera:true}).ok,
         "FLIP manual control is acquired"));
     for suffix in ["PX","NX","PZ","NZ"] {
         let leg=ROOT+"/Lander/Leg"+suffix;let mount=leg+"_BusMount";

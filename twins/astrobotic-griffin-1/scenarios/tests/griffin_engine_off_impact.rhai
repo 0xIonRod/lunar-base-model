@@ -15,7 +15,7 @@ fn on_start(me, ctx) {
     this.propulsion = find_path(LANDER + "/MainPropulsion");
     this.start_tick = sim_tick(); this.held_at = (); this.done = false;
     this.maximum_thrust = 0.0; this.peak_descent = 0.0; this.bounded = true;
-    this.impact = false; this.warnings = 0; this.explained = false; this.released = false;
+    this.impact = false; this.impact_tick = (); this.warnings = 0; this.explained = false; this.released = false;
     subscribe("griffin.contact-validity-exceeded"); subscribe("simulation-object-paused");
     let control = griffin_controls::control_lander();
     let input = cmd("SimulateIntent", #{target: this.lander, intent: "forward", held: true});
@@ -23,7 +23,9 @@ fn on_start(me, ctx) {
 }
 fn on_event(me, evt, ctx) {
     if evt.name == "griffin.contact-validity-exceeded" && evt.source == this.model {
-        this.impact = evt.value > 1.0 && evt.sim_tick <= sim_tick();
+        // The event can arrive on the lifecycle route, which has no sim_tick(),
+        // so the verdict compares the producer tick instead.
+        this.impact = evt.value > 1.0; this.impact_tick = evt.sim_tick;
         emit("GRIFFIN_ENGINE_OFF_IMPACT_EVENT_EVIDENCE", evt);
     }
     if evt.name == "simulation-object-paused" && evt.source == this.lander {
@@ -60,7 +62,7 @@ fn on_tick(me, ctx) {
     report_verdict([
         t_true(this.released && this.maximum_thrust == 0.0, "the ballistic drop keeps its engines extinguished"),
         t_true(this.peak_descent > limit && limit > 0.0, "the drop reaches the authored model-validity boundary"),
-        t_true(this.impact && this.held_at != (), "a source-qualified impact event pauses the lander"),
+        t_true(this.impact && this.impact_tick <= sim_tick() && this.held_at != (), "a source-qualified impact event pauses the lander"),
         t_true(state.rigid_body_disabled && state.simulation_object_pause_reason.condition == "griffin:impact-outside-model-validity",
             "native integration stops with its explicit validity condition"),
         t_true(this.warnings == 1 && this.explained, "one warning explains the impact and complete coupled pause"),

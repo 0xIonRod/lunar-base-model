@@ -34,14 +34,16 @@ fn on_start(me, ctx) {
     this.members = bodies(); this.lander = find_path(ROOT + "/Lander");
     this.model = find_path(ROOT + "/Lander/ContactValidity");
     this.gnc = find_path(ROOT + "/Lander/GNC");
-    this.started = sim_tick(); this.launched = false; this.done = false; this.held_at = ();
-    this.impact = false; this.events = 0; this.warned = false; this.bounded = true;
+    this.started = sim_tick(); this.launched = false; this.release_force = false; this.done = false; this.held_at = ();
+    this.impact = false; this.impact_tick = (); this.events = 0; this.warned = false; this.bounded = true;
     this.peak_descent = 0.0;
     subscribe("griffin.contact-validity-exceeded"); subscribe("simulation-object-paused");
 }
 fn on_event(me, evt, ctx) {
     if evt.name == "griffin.contact-validity-exceeded" && evt.source == this.model {
-        this.impact = evt.value > 1.0 && evt.sim_tick <= sim_tick();
+        // The event can arrive on the lifecycle route, which has no sim_tick(),
+        // so the verdict compares the producer tick instead.
+        this.impact = evt.value > 1.0; this.impact_tick = evt.sim_tick;
         emit("GRIFFIN_CONTACT_VALIDITY_EVENT_EVIDENCE", evt);
     }
     if evt.name == "simulation-object-paused" && evt.source == this.lander {
@@ -60,7 +62,16 @@ fn on_tick(me, ctx) {
             if applied.ok != true { throw("Impact launch input was rejected: " + applied); }
         }
         this.launched = true;
+        this.release_force = true;
         return;
+    }
+    // A port write is held until released; the launch impulse lasts one tick.
+    if this.release_force {
+        this.release_force = false;
+        for body in this.members {
+            let released = cmd("ReleasePort", #{target: body, name: "force_y"});
+            if released.ok != true { throw("Impact launch input was not released: " + released); }
+        }
     }
     let state = query("QueryPhysicsState", #{id: this.lander});
     this.peak_descent = max(this.peak_descent, -state.linear_velocity_mps[1]);
@@ -86,10 +97,14 @@ fn on_tick(me, ctx) {
         for body in this.members {
             let member = query("QueryPhysicsState", #{id: body});
             stopped = stopped && member.simulation_object_paused && member.rigid_body_disabled;
+            if !member.simulation_object_paused || !member.rigid_body_disabled {
+                emit("GRIFFIN_CONTACT_VALIDITY_UNCONTAINED", #{path: query("QueryEntity", #{id: body}).usd_prim_path,
+                    paused: member.simulation_object_paused, disabled: member.rigid_body_disabled});
+            }
         }
         checks.push(t_true(this.launched && this.peak_descent > 280.0,
             "the complete articulated assembly reaches the high-energy return condition"));
-        checks.push(t_true(this.impact && stopped, "the validity event contains every connected dynamic body"));
+        checks.push(t_true(this.impact && this.impact_tick <= sim_tick() && stopped, "the validity event contains every connected dynamic body"));
         checks.push(t_true(this.events == 1 && this.warned, "one warning explains the study boundary and complete pause"));
         checks.push(t_true(this.held_at != () && world_pos(this.lander) == this.pose
             && get(this.model, "ModelicaModel.current_time") == this.model_time

@@ -221,11 +221,9 @@ fn on_tick(me, ctx) {
         this.fuel_before = sample.engine_vehicle_mass_kg;
         this.native_before=properties;
         this.cold_pressure=_peak_engine_pressure(this.main);
-        // Explicit controller ownership is required when no render camera is
-        // bound. A session-only possession cannot deliver semantic pilot input.
-        let avatar = find_path("/Griffin1SurfaceOps/Avatar");
-        if avatar < 0 {throw("pilot avatar is unavailable");}
-        let acquired = cmd("AcquireControl", #{target: this.lander, source: avatar, bind_camera: false});
+        // A script cannot name the local avatar: the engine drops `source`. Only a
+        // camera-bound claim links pilot input, as in griffin_controls::control_lander.
+        let acquired = cmd("AcquireControl", #{target: this.lander, bind_camera: true});
         if !acquired.ok {throw("pilot acquisition rejected: " + acquired);}
         this.phase = "acquiring";
         this.phase_tick = sim_tick();
