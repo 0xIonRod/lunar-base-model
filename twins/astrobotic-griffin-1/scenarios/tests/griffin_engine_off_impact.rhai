@@ -1,4 +1,5 @@
-// A ballistic engine-off drop exceeds the authored contact-model envelope.
+// A ballistic engine-off drop lands faster than the crash speed: the engine
+// arrests the assembly at contact and pauses it as a structural crash.
 const TEST_KIND = "headless";
 const LANDER = "/Griffin1SurfaceOps/Lander";
 fn simulation_dependencies(me, ctx) {
@@ -15,25 +16,24 @@ fn on_start(me, ctx) {
     this.propulsion = find_path(LANDER + "/MainPropulsion");
     this.start_tick = sim_tick(); this.held_at = (); this.done = false;
     this.maximum_thrust = 0.0; this.peak_descent = 0.0; this.bounded = true;
-    this.impact = false; this.impact_tick = (); this.warnings = 0; this.explained = false; this.released = false;
-    subscribe("griffin.contact-validity-exceeded"); subscribe("simulation-object-paused");
+    this.crashes = 0; this.crash_explained = false; this.warnings = 0; this.explained = false; this.released = false;
+    subscribe("physics.crash"); subscribe("simulation-object-paused");
     let control = griffin_controls::control_lander();
     let input = cmd("SimulateIntent", #{target: this.lander, intent: "forward", held: true});
     if control.ok != true || input.ok != true { throw("Engine-off input was not admitted"); }
 }
 fn on_event(me, evt, ctx) {
-    if evt.name == "griffin.contact-validity-exceeded" && evt.source == this.model {
-        // The event can arrive on the lifecycle route, which has no sim_tick(),
-        // so the verdict compares the producer tick instead.
-        this.impact = evt.value > 1.0; this.impact_tick = evt.sim_tick;
+    if evt.name == "physics.crash" {
+        this.crashes += 1;
+        this.crash_explained = evt.severity == "Warning"
+            && evt.value.contains("beyond the scene's impact speed of 10.0 m/s")
+            && evt.value.contains("of motion dissipated across");
         emit("GRIFFIN_ENGINE_OFF_IMPACT_EVENT_EVIDENCE", evt);
     }
-    if evt.name == "simulation-object-paused" && evt.source == this.lander {
+    // The crashed contact may be any member of the coupled assembly.
+    if evt.name == "simulation-object-paused" && evt.value.contains("structural-crash") {
         this.warnings += 1;
-        this.explained = evt.severity == "Warning"
-            && evt.value.contains("Impact normal approach speed=")
-            && evt.value.contains("contact-model study limit=")
-            && evt.value.contains("including Modelica");
+        this.explained = evt.severity == "Warning" && evt.value.contains("coupled simulation paused");
     }
 }
 fn on_tick(me, ctx) {
@@ -62,10 +62,11 @@ fn on_tick(me, ctx) {
     report_verdict([
         t_true(this.released && this.maximum_thrust == 0.0, "the ballistic drop keeps its engines extinguished"),
         t_true(this.peak_descent > limit && limit > 0.0, "the drop reaches the authored model-validity boundary"),
-        t_true(this.impact && this.impact_tick <= sim_tick() && this.held_at != (), "a source-qualified impact event pauses the lander"),
-        t_true(state.rigid_body_disabled && state.simulation_object_pause_reason.condition == "griffin:impact-outside-model-validity",
-            "native integration stops with its explicit validity condition"),
-        t_true(this.warnings == 1 && this.explained, "one warning explains the impact and complete coupled pause"),
+        t_true(this.crashes == 1 && this.crash_explained && this.held_at != (),
+            "one crash names the impact speed, the crash speed and the dissipated energy"),
+        t_true(state.rigid_body_disabled && state.simulation_object_pause_reason.condition == "structural-crash",
+            "native integration stops with the crash condition"),
+        t_true(this.warnings == 1 && this.explained, "one warning explains the complete coupled pause"),
         t_true(this.held_at != () && world_pos(this.lander) == this.pose
             && get(this.model, "ModelicaModel.current_time") == this.model_time
             && get(this.lander, "ModelicaModel.current_time") == this.controller_time

@@ -79,7 +79,7 @@
             float physics:lowerLimit = -170.0
             float physics:upperLimit = 170.0
             bool physics:collisionEnabled = false
-            token drive:angular:physics:type = "force"
+            uniform token drive:angular:physics:type = "force"
             float drive:angular:physics:maxForce = 30.0
             float drive:angular:physics:stiffness = 45.0
             float drive:angular:physics:damping = 5.0
@@ -103,7 +103,7 @@
             float physics:lowerLimit = -85.0
             float physics:upperLimit = 85.0
             bool physics:collisionEnabled = false
-            token drive:angular:physics:type = "force"
+            uniform token drive:angular:physics:type = "force"
             float drive:angular:physics:maxForce = 20.0
             float drive:angular:physics:stiffness = 35.0
             float drive:angular:physics:damping = 4.0

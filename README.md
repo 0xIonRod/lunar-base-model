@@ -82,3 +82,15 @@ then requires native Twin/SysML/scene preflight and bounded production verdicts.
 It rejects a mismatched or dirty engine and leaves evidence under
 `runs/qualification/`. It never builds LunCoSim, edits USD, or publishes a
 release. On a headless host, run the second command under `xvfb-run`.
+
+During development, `tools/run_verification.py` runs selected registered cases on
+any local LunCoSim build. With `--jitter` it can repeat them over several
+frame-timing seeds, and `--threads 0` uses the GUI's thread count:
+
+```sh
+python3 tools/run_verification.py --engine /path/to/lunco-sim \
+  --binary /path/to/luncosim griffin_tether_descent --jitter 0.3 --seeds 1 2 3
+```
+
+It reads the scene and verdict channel from `twin.toml` and writes logs under
+`runs/verification/`. It is not release evidence.

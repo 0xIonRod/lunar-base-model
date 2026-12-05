@@ -12,7 +12,7 @@ def Xform "FlipOnly" (
 {
     def PhysicsScene "MoonPhysics"
     {
-        float3 physics:gravityDirection = (0.0, -1.0, 0.0)
+        vector3f physics:gravityDirection = (0.0, -1.0, 0.0)
         float physics:gravityMagnitude = 1.6200000047683716
     }
     def Cube "Ground" (

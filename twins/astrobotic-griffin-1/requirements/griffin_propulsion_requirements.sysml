@@ -720,9 +720,11 @@ package GriffinPropulsionRequirements {
          * forward pitch intent for pilotPitchTapDurationS. During the subsequent
          * pilotAttitudeRecoveryDurationS under held thrust, upright Y shall
          * exceed minimumBurnUprightY and angular speed shall stay below
-         * maximumBurnAngularSpeedRadS. Recover upright with the ramps physically
-         * locked in their authored transport pose. These are simulator study
-         * thresholds, not flight GNC qualification. */
+         * maximumBurnAngularSpeedRadS. Where the vehicle authors the folding
+         * ramps active, recover upright with them physically locked in their
+         * authored transport pose. The compact-egress vehicle authors all
+         * twelve ramp hinges inactive, so that clause does not apply to it.
+         * These are simulator study thresholds, not flight GNC qualification. */
     }
     requirement <'GPP-013'> gpp013 : GPP013_PilotAttitudeRecovery {
         subject control : GriffinEngineControlStudy;

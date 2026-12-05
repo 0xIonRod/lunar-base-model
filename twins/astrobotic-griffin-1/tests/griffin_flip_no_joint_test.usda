@@ -12,7 +12,7 @@ def Xform "GriffinFlipNoJoint" (
 {
     def PhysicsScene "MoonPhysics"
     {
-        float3 physics:gravityDirection = (0.0, -1.0, 0.0)
+        vector3f physics:gravityDirection = (0.0, -1.0, 0.0)
         float physics:gravityMagnitude = 1.6200000047683716
     }
     def Cube "Ground" (
@@ -32,7 +32,7 @@ def Xform "GriffinFlipNoJoint" (
     {
         double3 xformOp:translate = (0.0, 10.0, 0.0)
         uniform token[] xformOpOrder = ["xformOp:translate"]
-        double3 physics:velocity = (0.0, -0.5, 0.0)
+        vector3f physics:velocity = (0.0, -0.5, 0.0)
     }
     def Xform "Rover" (
         prepend references = @twin:/vehicles/flip.usda@</FLIP>

@@ -352,7 +352,7 @@ fn on_start(me,ctx) {
     this.motion_granted=false;this.brake_clear_since=();
     this.stage="wait_landing";this.started=sim_tick();this.done=false;
     this.landing_setup=();
-    this.failure=();this.failure_reported=false;this.restraint_armed=false;this.impact_ratio=();this.pause_reason=();
+    this.failure=();this.failure_reported=false;this.restraint_armed=false;this.impact_ratio=();this.pause_reason=();this.other_pause=();
     this.arm_since=();this.ground_since=();this.release_since=();
     this.ground_requalify_since=();this.ground_requalifications=0;
     this.requested=false;this.detached_tick=();this.descent_start=();
@@ -463,6 +463,11 @@ fn on_event(me,event,ctx) {
     if event.name=="simulation-object-paused" && event.source==this.lander && this.pause_reason==() {
         this.pause_reason=event.value;
     }
+    // A crash pause names whichever leg or wheel struck first; it still holds
+    // the lander when that body belongs to the lander's coupled object.
+    if event.name=="simulation-object-paused" && this.other_pause==() {
+        this.other_pause=event.value;
+    }
     if event.name=="simulation-object-paused" && this.failure==() {
         this.failure="Lander paused during powered landing before the tether sequence could arm";
     }
@@ -566,6 +571,10 @@ fn step_egress() {
         if !this.verification {
             // An impact or pause before arming already holds the complete coupled
             // lander, FLIP included. GR-040 keeps the rest of the scene usable.
+            if this.pause_reason==() && this.other_pause!=()
+                && query("QueryPhysicsState",#{id:this.lander}).simulation_object_paused {
+                this.pause_reason=this.other_pause;
+            }
             let held_by_lander=!this.restraint_armed && this.pause_reason!=();
             let paused=if held_by_lander {#{state:"coupled lander already paused"}}
                 else {pause_egress_objects(this.rover,this.lander,this.tether,this.failure)};

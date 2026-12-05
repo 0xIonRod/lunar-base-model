@@ -33,7 +33,7 @@ def Xform "Griffin1SurfaceOps" (
                 float physics:staticFriction = 0.6000000238418579
                 float physics:dynamicFriction = 0.6000000238418579
                 float physics:restitution = 0.0
-                custom token physxMaterial:frictionCombineMode = "min"
+                token physxMaterial:frictionCombineMode = "min"
                 custom string documentation = "Native rigid wheel/soil contact, nominal mu 0.6. An estimated Coulomb approximation; wheel deformation and soil sinkage are not resolved. The separate tire slip-force layer is excluded by native material ownership."
             }
         }

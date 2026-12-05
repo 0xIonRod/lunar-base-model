@@ -16,7 +16,7 @@ def Xform "SouthPoleSurrogate" (
     def Scope "PhysicsMaterials"
     {
         def Material "RegolithSurrogate" (
-            prepend apiSchemas = ["PhysicsMaterialAPI"]
+            prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
         )
         {
             float physics:dynamicFriction = 0.6499999761581421

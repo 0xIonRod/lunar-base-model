@@ -170,7 +170,7 @@ def Xform "Griffin1SurfaceOps" (
     {
         custom double3 xformOp:translate = (0.0, 62.635, 0.0)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
-        double3 physics:velocity = (0.0, 0.0, 0.0)
+        vector3f physics:velocity = (0.0, 0.0, 0.0)
         custom token lunco:mission:deploymentState = "top_deck_attached_until_touchdown"
         custom double3 xformOp:rotateXYZ = (0.0, 172.483, 0.0)
         custom rel programs = </Griffin1SurfaceOps/FlipRoute/Program>

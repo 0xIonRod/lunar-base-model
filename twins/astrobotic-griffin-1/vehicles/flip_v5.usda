@@ -14,7 +14,7 @@ def Xform "FLIP" (
     uniform token[] xformOpOrder = ["xformOp:translate"]
     float physics:mass = 343.0
     float3 physics:diagonalInertia = (132.4629364013672, 190.2515869140625, 66.75328826904297)
-    float3 physics:centerOfMass = (0.0, -0.13500000536441803, 0.0)
+    point3f physics:centerOfMass = (0.0, -0.13500000536441803, 0.0)
     custom string lunco:ui:surfaceId = "vessel-hud"
     custom string lunco:ui:visibilityMode = "possessed"
     custom float outputs:bus_voltage
@@ -2709,12 +2709,13 @@ def Xform "FLIP" (
         }
     }
     def Xform "SolarMechanism" (
-        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysxRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
         bool physics:rigidBodyEnabled = true
+        bool physxRigidBody:enableCCD = true
         float physics:mass = 15.0
-        float3 physics:centerOfMass = (-0.6899999976158142, 0.009999999776482582, 0.0)
+        point3f physics:centerOfMass = (-0.6899999976158142, 0.009999999776482582, 0.0)
         float3 physics:diagonalInertia = (4.05049991607666, 6.430500030517578, 2.38100004196167)
         double3 xformOp:translate = (0.69, 0.257, 0.0)
         double3 xformOp:rotateXYZ = (0.0, 0.0, -82.0)
@@ -3730,7 +3731,7 @@ def Xform "FLIP" (
         float physics:lowerLimit = -90.0
         float physics:upperLimit = 0.0
         bool physics:collisionEnabled = false
-        token drive:angular:physics:type = "force"
+        uniform token drive:angular:physics:type = "force"
         float drive:angular:physics:maxForce = 60.0
         float drive:angular:physics:stiffness = 20.0
         float drive:angular:physics:damping = 3.5

@@ -124,8 +124,13 @@ package GriffinLandingLegRequirements {
         // Backend: Avian 0.7 SweptCcd NON_LINEAR (translation and rotation).
         attribute continuousCollisionDetection : Boolean = true;
         attribute padColliderToleranceM : Real = 0.001;
-        // Runtime numerical allowance for the contact solver, separate from geometry fidelity.
-        attribute runtimeContactToleranceM : Real = 0.01;
+        // Numerical limits for the contact solver, separate from geometry fidelity.
+        // They are simulator quality targets, not hardware data. The peak limit is
+        // the travel of one solver substep at the bench's closing speed:
+        // 2.4 m/s / (60 Hz * 8 substeps) = 5 mm. The settled limit is the 1 mm
+        // that the engine's continuous-contact scene tests hold.
+        attribute runtimeContactToleranceM : Real = 0.005;
+        attribute settledContactToleranceM : Real = 0.001;
         // Collision-bench initial poses, not vehicle dimensions. Native DEM
         // footprint sampling on 2026-10-20 measured maxima 0.409260 m at the
         // four pads and 0.711725 m over FLIP's conservative rotated footprint.

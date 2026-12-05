@@ -64,7 +64,7 @@ def Xform "Griffin1SurfaceOps" (
     {
         custom double3 xformOp:translate = (0.0, 1.8, 0.0)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
-        double3 physics:velocity = (0.0, 0.0, 0.0)
+        vector3f physics:velocity = (0.0, 0.0, 0.0)
         custom double3 xformOp:rotateXYZ = (0.0, 0.0, 0.0)
         custom rel programs = </Griffin1SurfaceOps/FlipRoute/Program>
     }

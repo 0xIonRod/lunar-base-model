@@ -22,7 +22,7 @@ def Xform "FLIP" (
     custom string lunco:provenance:video = "https://www.youtube.com/watch?v=UFEMOrg27KE"
     custom string lunco:provenance:engineering_boundary = "replace proxy values with FLIP as-built CAD and test data"
     float physics:mass = 450.0
-    float3 physics:centerOfMass = (0.0, -0.05000000074505806, 0.0)
+    point3f physics:centerOfMass = (0.0, -0.05000000074505806, 0.0)
     float3 physics:diagonalInertia = (240.0, 337.5, 145.5)
     float physxRigidBody:linearDamping = 0.0
     float physxRigidBody:angularDamping = 2.0
@@ -101,7 +101,7 @@ def Xform "FLIP" (
                     prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
                 )
                 {
-                    custom rel physics:filteredPairs = [</FLIP/Chassis/LowerFrame>, </FLIP/Chassis/WhiteEquipmentBox>, </FLIP/Chassis/FrontBumper>, </FLIP/Chassis/PayloadDeck>]
+                    rel physics:filteredPairs = [</FLIP/Chassis/LowerFrame>, </FLIP/Chassis/WhiteEquipmentBox>, </FLIP/Chassis/FrontBumper>, </FLIP/Chassis/PayloadDeck>]
                 }
             }
             over "Suspension_FR" (
@@ -112,7 +112,7 @@ def Xform "FLIP" (
                     prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
                 )
                 {
-                    custom rel physics:filteredPairs = [</FLIP/Chassis/LowerFrame>, </FLIP/Chassis/WhiteEquipmentBox>, </FLIP/Chassis/FrontBumper>, </FLIP/Chassis/PayloadDeck>]
+                    rel physics:filteredPairs = [</FLIP/Chassis/LowerFrame>, </FLIP/Chassis/WhiteEquipmentBox>, </FLIP/Chassis/FrontBumper>, </FLIP/Chassis/PayloadDeck>]
                 }
             }
             over "Suspension_RL" (
@@ -123,7 +123,7 @@ def Xform "FLIP" (
                     prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
                 )
                 {
-                    custom rel physics:filteredPairs = [</FLIP/Chassis/LowerFrame>, </FLIP/Chassis/WhiteEquipmentBox>, </FLIP/Chassis/FrontBumper>, </FLIP/Chassis/PayloadDeck>]
+                    rel physics:filteredPairs = [</FLIP/Chassis/LowerFrame>, </FLIP/Chassis/WhiteEquipmentBox>, </FLIP/Chassis/FrontBumper>, </FLIP/Chassis/PayloadDeck>]
                 }
             }
             over "Suspension_RR" (
@@ -134,7 +134,7 @@ def Xform "FLIP" (
                     prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
                 )
                 {
-                    custom rel physics:filteredPairs = [</FLIP/Chassis/LowerFrame>, </FLIP/Chassis/WhiteEquipmentBox>, </FLIP/Chassis/FrontBumper>, </FLIP/Chassis/PayloadDeck>]
+                    rel physics:filteredPairs = [</FLIP/Chassis/LowerFrame>, </FLIP/Chassis/WhiteEquipmentBox>, </FLIP/Chassis/FrontBumper>, </FLIP/Chassis/PayloadDeck>]
                 }
             }
         }
@@ -171,7 +171,7 @@ def Xform "FLIP" (
             float inputs:drive
             float inputs:drive.connect = </FLIP/Shaft_FL.outputs:torque>
             float lunco:suspension:restLength = 0.7649999856948853
-            custom rel physics:filteredPairs = [</FLIP/Chassis/LowerFrame>, </FLIP/Chassis/WhiteEquipmentBox>, </FLIP/Chassis/FrontBumper>, </FLIP/Chassis/PayloadDeck>]
+            rel physics:filteredPairs = [</FLIP/Chassis/LowerFrame>, </FLIP/Chassis/WhiteEquipmentBox>, </FLIP/Chassis/FrontBumper>, </FLIP/Chassis/PayloadDeck>]
             uniform token purpose = "proxy"
             uniform token axis = "Z"
             uniform token proxyVisibility = "invisible"
@@ -216,7 +216,7 @@ def Xform "FLIP" (
             float inputs:drive
             float inputs:drive.connect = </FLIP/Shaft_FR.outputs:torque>
             float lunco:suspension:restLength = 0.7649999856948853
-            custom rel physics:filteredPairs = [</FLIP/Chassis/LowerFrame>, </FLIP/Chassis/WhiteEquipmentBox>, </FLIP/Chassis/FrontBumper>, </FLIP/Chassis/PayloadDeck>]
+            rel physics:filteredPairs = [</FLIP/Chassis/LowerFrame>, </FLIP/Chassis/WhiteEquipmentBox>, </FLIP/Chassis/FrontBumper>, </FLIP/Chassis/PayloadDeck>]
             uniform token purpose = "proxy"
             uniform token axis = "Z"
             uniform token proxyVisibility = "invisible"
@@ -261,7 +261,7 @@ def Xform "FLIP" (
             float inputs:drive
             float inputs:drive.connect = </FLIP/Shaft_RL.outputs:torque>
             float lunco:suspension:restLength = 0.7649999856948853
-            custom rel physics:filteredPairs = [</FLIP/Chassis/LowerFrame>, </FLIP/Chassis/WhiteEquipmentBox>, </FLIP/Chassis/FrontBumper>, </FLIP/Chassis/PayloadDeck>]
+            rel physics:filteredPairs = [</FLIP/Chassis/LowerFrame>, </FLIP/Chassis/WhiteEquipmentBox>, </FLIP/Chassis/FrontBumper>, </FLIP/Chassis/PayloadDeck>]
             uniform token purpose = "proxy"
             uniform token axis = "Z"
             uniform token proxyVisibility = "invisible"
@@ -306,7 +306,7 @@ def Xform "FLIP" (
             float inputs:drive
             float inputs:drive.connect = </FLIP/Shaft_RR.outputs:torque>
             float lunco:suspension:restLength = 0.7649999856948853
-            custom rel physics:filteredPairs = [</FLIP/Chassis/LowerFrame>, </FLIP/Chassis/WhiteEquipmentBox>, </FLIP/Chassis/FrontBumper>, </FLIP/Chassis/PayloadDeck>]
+            rel physics:filteredPairs = [</FLIP/Chassis/LowerFrame>, </FLIP/Chassis/WhiteEquipmentBox>, </FLIP/Chassis/FrontBumper>, </FLIP/Chassis/PayloadDeck>]
             uniform token purpose = "proxy"
             uniform token axis = "Z"
             uniform token proxyVisibility = "invisible"

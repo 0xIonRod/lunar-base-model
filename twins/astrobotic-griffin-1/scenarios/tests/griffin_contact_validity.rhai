@@ -36,8 +36,9 @@ fn on_start(me, ctx) {
     this.gnc = find_path(ROOT + "/Lander/GNC");
     this.started = sim_tick(); this.launched = false; this.release_force = false; this.done = false; this.held_at = ();
     this.impact = false; this.impact_tick = (); this.events = 0; this.warned = false; this.bounded = true;
-    this.peak_descent = 0.0;
+    this.peak_descent = 0.0; this.crashes = 0; this.crash_explained = false;
     subscribe("griffin.contact-validity-exceeded"); subscribe("simulation-object-paused");
+    subscribe("physics.crash");
 }
 fn on_event(me, evt, ctx) {
     if evt.name == "griffin.contact-validity-exceeded" && evt.source == this.model {
@@ -46,10 +47,17 @@ fn on_event(me, evt, ctx) {
         this.impact = evt.value > 1.0; this.impact_tick = evt.sim_tick;
         emit("GRIFFIN_CONTACT_VALIDITY_EVENT_EVIDENCE", evt);
     }
-    if evt.name == "simulation-object-paused" && evt.source == this.lander {
+    if evt.name == "physics.crash" {
+        this.crashes += 1;
+        this.crash_explained = evt.severity == "Warning"
+            && evt.value.contains("beyond the scene's impact speed of 10.0 m/s")
+            && evt.value.contains("MJ of motion dissipated across");
+    }
+    // A crash is judged at the first contact, which may be any member of the
+    // assembly; the pause it causes covers the whole coupled object.
+    if evt.name == "simulation-object-paused" && evt.value.contains("structural-crash") {
         this.events += 1;
-        this.warned = evt.severity == "Warning" && evt.value.contains("Impact normal approach speed=")
-            && evt.value.contains("study limit=5") && evt.value.contains("including Modelica");
+        this.warned = evt.severity == "Warning" && evt.value.contains("coupled simulation paused");
     }
 }
 fn on_tick(me, ctx) {
@@ -104,8 +112,9 @@ fn on_tick(me, ctx) {
         }
         checks.push(t_true(this.launched && this.peak_descent > 280.0,
             "the complete articulated assembly reaches the high-energy return condition"));
-        checks.push(t_true(this.impact && this.impact_tick <= sim_tick() && stopped, "the validity event contains every connected dynamic body"));
-        checks.push(t_true(this.events == 1 && this.warned, "one warning explains the study boundary and complete pause"));
+        checks.push(t_true(this.crashes == 1 && this.crash_explained && stopped,
+            "the crash is judged once and contains every connected dynamic body"));
+        checks.push(t_true(this.events == 1 && this.warned, "one warning explains the complete coupled pause"));
         checks.push(t_true(this.held_at != () && world_pos(this.lander) == this.pose
             && get(this.model, "ModelicaModel.current_time") == this.model_time
             && get(this.lander, "ModelicaModel.current_time") == this.controller_time

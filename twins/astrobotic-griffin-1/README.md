@@ -949,19 +949,21 @@ retain nonlinear CCD against the sampled terrain collision mesh.
 
 Engine-off impact acceptance uses `tests/griffin_engine_off_impact.usda` and
 `GriffinSimulationAccuracyRequirements::Verify_GriffinEngineOffImpact` with
-verdict `GRIFFIN_ENGINE_OFF_IMPACT`. It observes a zero-throttle ballistic drop,
-the source-qualified contact-envelope violation, one warning and the complete
-coupled pause. The [GR-040 contract](contracts/griffin-contact-validity.md)
+verdict `GRIFFIN_ENGINE_OFF_IMPACT`. It observes a zero-throttle ballistic drop
+that lands faster than the engine's 10 m/s crash speed, the engine's crash
+judgment, one warning and the complete coupled pause under `structural-crash`. The [GR-040 contract](contracts/griffin-contact-validity.md)
 states the study cutoff and qualification scope. Survivable impact absorption,
 footpad clearance and suspension hard-stop travel outside that model envelope
 require separate qualification.
 
-`tests/griffin_rover_leg_collision.usda` drives the real FLIP into the PX gear
-using its authored rolling axis and normal avatar controls. The
+`tests/griffin_rover_leg_collision.usda` drives the real FLIP into the
+landing gear along its driven forward axis (-Z) with normal operator controls. The
 `GRIFFIN_ROVER_LEG_COLLISION` verdict checks every structural proxy against its
 composed source and requires powered motion, contact, collision response, and
-bounded penetration.
-FLIP enables CCD so thin landing-gear members remain swept at driving speed.
+bounded penetration: at most 5 mm at the peak and 1 mm at the last touching contact.
+The landing legs and FLIP's solar mechanism author `physxRigidBody:enableCCD`, and
+FLIP's physical wheels use it by default, so thin members remain swept at driving
+speed. FLIP's chassis does not.
 
 Landing-gear regeneration has two authored phases: apply
 `griffin_visual_builder::axial_landing_gear_plan` to update source geometry,

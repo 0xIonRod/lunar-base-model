@@ -13,7 +13,10 @@ fn on_start(me,ctx) {
     this.checks=[];this.done=false;this.started=false;this.hit=false;this.maximum_penetration=0.0;
     this.contact_tolerance=sysml_requirements::model().value("GriffinLandingLegRequirements::GriffinLandingLegAssembly::runtimeContactToleranceM");
     if this.contact_tolerance==() || this.contact_tolerance<=0.0 {throw("runtime contact tolerance unavailable");}
+    this.settled_tolerance=sysml_requirements::model().value("GriffinLandingLegRequirements::GriffinLandingLegAssembly::settledContactToleranceM");
+    if this.settled_tolerance==() || this.settled_tolerance<=0.0 {throw("settled contact tolerance unavailable");}
     this.proxy_owners=[];
+    this.body_penetration=#{};this.peak=();this.first_contact=();this.final_penetration=0.0;this.previous_speed=0.0;
     this.maximum_contact_impulse=0.0;this.hit_source="";this.maximum_speed=0.0;this.maximum_demand=0.0;
     for fixture in [#{path:ROOT+"/Lander",datum:"collisionBenchLanderStart"},
                     #{path:ROOT+"/FLIP",datum:"collisionBenchRoverStart"}] {
@@ -92,7 +95,18 @@ fn on_tick(me,ctx) {
     for suffix in ["", "/LegPX", "/LegNX", "/LegPZ", "/LegNZ"] {
         let sample=contact_debug(find_path(ROOT+"/Lander"+suffix),this.rover);
         if sample==() || sample.parts==() {throw("native landing-gear contact part identities unavailable");}
-        this.maximum_penetration=max(this.maximum_penetration,sample.max_penetration);
+        let label="Lander"+suffix;
+        if this.body_penetration[label]==() || sample.max_penetration>this.body_penetration[label] {
+            this.body_penetration[label]=sample.max_penetration;
+        }
+        if sample.max_penetration>this.maximum_penetration {
+            this.maximum_penetration=sample.max_penetration;
+            this.peak=#{body:label,elapsed_ticks:elapsed,rover_speed_mps:vlen(velocity(this.rover)),parts:sample.parts};
+        }
+        if sample.touching_pair_count>0 {
+            if this.first_contact==() {this.first_contact=#{elapsed_ticks:elapsed,rover_speed_mps:this.previous_speed};}
+            this.final_penetration=sample.max_penetration;
+        }
         for part in sample.parts {
             for proxy in this.proxy_owners {
                 if part.source1==proxy.path || part.source2==proxy.path {
@@ -104,6 +118,7 @@ fn on_tick(me,ctx) {
             }
         }
     }
+    this.previous_speed=vlen(velocity(this.rover));
     if elapsed<900 {return;}
     this.done=true;
     cmd("SimulateIntent",#{target:this.rover,intent:"forward",held:false});
@@ -112,9 +127,12 @@ fn on_tick(me,ctx) {
     this.checks.push(t_true(this.hit,"a source-derived landing-gear collider gains a physical contact with the rover"));
     this.checks.push(t_true(this.maximum_penetration<=this.contact_tolerance,
         "the rover's actual collision envelope does not penetrate the leg beyond the authored tolerance"));
+    this.checks.push(t_true(this.final_penetration<=this.settled_tolerance,
+        "the last touching contact of the bench stays within the settled tolerance"));
     this.checks.push(t_true(this.maximum_contact_impulse>0.0,
         "an admitted structural landing-gear collider applies a physical collision impulse"));
-    print("GRIFFIN ROVER LEG CONTACT "+#{contact_observed:this.hit,maximum_penetration_m:this.maximum_penetration,
+    print("GRIFFIN ROVER LEG CONTACT "+#{contact_observed:this.hit,maximum_penetration_m:this.maximum_penetration,final_penetration_m:this.final_penetration,body_penetration_m:this.body_penetration,
+        first_contact:this.first_contact,peak_penetration:this.peak,
         maximum_contact_impulse_ns:this.maximum_contact_impulse,collision_source:this.hit_source,final_velocity:velocity(this.rover),maximum_speed_mps:this.maximum_speed,maximum_drive_demand:this.maximum_demand,
         rover:vec3_array(pose),leg:vec3_array(leg_pose)});
     report_verdict(this.checks,"Griffin rover landing-leg collision","GRIFFIN_ROVER_LEG_COLLISION");

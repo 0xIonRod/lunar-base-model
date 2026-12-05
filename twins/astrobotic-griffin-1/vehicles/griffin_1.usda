@@ -141,7 +141,7 @@ def Xform "Griffin1" (
     def Scope "PhysicsMaterials"
     {
         def Material "LandingPadSlide" (
-            prepend apiSchemas = ["PhysicsMaterialAPI"]
+            prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
         )
         {
             float physics:dynamicFriction = 0.4000000059604645
@@ -4140,7 +4140,7 @@ def Xform "Griffin1" (
         point3f physics:localPos1 = (0.0, 0.0, 1.0)
         quatf physics:localRot0 = (0.0, 0.0, 0.0, 1.0)
         quatf physics:localRot1 = (0.0, 0.0, 0.0, 1.0)
-        token drive:angular:physics:type = "force"
+        uniform token drive:angular:physics:type = "force"
         float drive:angular:physics:targetPosition = 120.0
         float drive:angular:physics:targetVelocity = 0.0
         float drive:angular:physics:stiffness = 3000.0
@@ -4162,7 +4162,7 @@ def Xform "Griffin1" (
         point3f physics:localPos1 = (0.0, 0.0, 1.0)
         quatf physics:localRot0 = (0.0, 0.0, 0.0, 1.0)
         quatf physics:localRot1 = (0.0, 1.0, 0.0, 0.0)
-        token drive:angular:physics:type = "force"
+        uniform token drive:angular:physics:type = "force"
         float drive:angular:physics:targetPosition = -120.0
         float drive:angular:physics:targetVelocity = 0.0
         float drive:angular:physics:stiffness = 3000.0
@@ -8031,7 +8031,7 @@ def Xform "Griffin1" (
         float drive:angular:physics:stiffness = 3000.0
         float drive:angular:physics:targetPosition = 120.0
         float drive:angular:physics:targetVelocity = 0.0
-        token drive:angular:physics:type = "force"
+        uniform token drive:angular:physics:type = "force"
         uniform token physics:axis = "Z"
         bool physics:collisionEnabled = false
         point3f physics:localPos0 = (2.4433441162109375, 2.159615993499756, -1.0)
@@ -8133,7 +8133,7 @@ def Xform "Griffin1" (
         float drive:angular:physics:stiffness = 3000.0
         float drive:angular:physics:targetPosition = -120.0
         float drive:angular:physics:targetVelocity = 0.0
-        token drive:angular:physics:type = "force"
+        uniform token drive:angular:physics:type = "force"
         uniform token physics:axis = "Z"
         bool physics:collisionEnabled = false
         point3f physics:localPos0 = (-2.4433441162109375, 2.159615993499756, 1.0)
