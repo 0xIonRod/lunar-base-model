@@ -147,7 +147,7 @@ fn native_transform_plan_check() {
     let engine = _plan_record(plan, "Engine01");
     let expected_component_count = 1 + griffin_spec::propellant_tank_names().len()
         + griffin_spec::landing_leg_names().len()
-        + griffin_spec::solar_array_names().len() + griffin_spec::ramp_names().len()
+        + griffin_spec::solar_array_names().len()
         + griffin_spec::main_engine_names().len() + 1;
     let expected_rail_count = griffin_spec::visual_rail_names().len();
     let ok = plan.len() == expected_component_count && rails.len() == expected_rail_count
@@ -259,17 +259,15 @@ fn on_tick(me, ctx) {
         PART + "solarStations", PART + "engineStations", PART + "frameRails",
         PART + "tankInstances",
         PART + "landingLegInstances", PART + "solarArrayInstances",
-        PART + "mainEngineInstances", PART + "bodyProfile", PART + "rampState",
+        PART + "mainEngineInstances", PART + "bodyProfile",
         PART + "silverDisplayColor",
         PART + "avionicsDeckDisplayColor", PART + "avionicsPodDisplayColor",
         PART + "tankSupportDisplayColor", PART + "tankCollarDisplayColor",
-        PART + "verificationToleranceM",
-        "GriffinRampRequirements::GriffinEgressRamp::rampPortMountX",
-        "GriffinRampRequirements::GriffinEgressRamp::rampStarboardMountX"
+        PART + "verificationToleranceM"
     ], [
         PACKAGE + "::gvc001", PACKAGE + "::gvc002", PACKAGE + "::gvc003",
         PACKAGE + "::gvc004", PACKAGE + "::gvc005", PACKAGE + "::gvc006",
-        PACKAGE + "::gvc007", PACKAGE + "::gvc008", PACKAGE + "::gvc009",
+        PACKAGE + "::gvc007", PACKAGE + "::gvc008",
         PACKAGE + "::gvc010", PACKAGE + "::gvc011", PACKAGE + "::gvc012",
         PACKAGE + "::gvc013", PACKAGE + "::gvc014", PACKAGE + "::gvc015"
     ], [PACKAGE + "::" + VERIFICATION]);
@@ -296,16 +294,8 @@ fn on_tick(me, ctx) {
             "GriffinSolarArrayInstanceName", griffin_spec::solar_array_count(), "EnumValue"),
         typed_collection_check(source, "GVC-T-engine-identities", "mainEngineInstances", "GriffinMainEngineInstanceName", 7, "EnumValue"),
         typed_enum_check(source, "GVC-T-body-profile", "bodyProfile", "OctagonalOpenFrame"),
-        typed_enum_check(source, "GVC-T-ramp-state", "rampState", "Stowed"),
         display_color_check(source),
-        native_transform_plan_check(),
-        sysml_requirement_checks::preflight("GVC-T-ramp-source",
-            sysml_requirements::number(source,
-                "GriffinRampRequirements::GriffinEgressRamp::rampPortMountX") != ()
-                && sysml_requirements::number(source,
-                "GriffinRampRequirements::GriffinEgressRamp::rampStarboardMountX") != (),
-            "ramp placement resolves from the dedicated Griffin ramp subsystem contract",
-            "GriffinRampRequirements::GriffinEgressRamp", "typed ramp mount datums")
+        native_transform_plan_check()
     ];
     sysml_requirement_checks::finish_preflight(checks,
         "GRIFFIN VISUAL CONFIGURATION TYPES", "GRIFFIN_VISUAL_CONFIGURATION_TYPES",

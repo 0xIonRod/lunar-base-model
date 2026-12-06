@@ -8,9 +8,8 @@ const PAD = ROOT + "/LandingPad";
 fn simulation_dependencies(me, ctx) {
     let reads = [find_path(TARGET), find_path(ROOT+"/Lander")];
     if ctx.landed==true && ctx.headless!=true {
-        let ramp = if griffin_compact_egress::enabled() {"CompactEgress"} else {"EgressRampPort"};
-        reads.push(find_path(ROOT+"/Lander/"+ramp));
-        if griffin_compact_egress::enabled() {reads.push(find_path(ROOT+"/Lander/CompactEgress/RouteEntryAnnotation"));}
+        reads.push(find_path(ROOT+"/Lander/CompactEgress"));
+        reads.push(find_path(ROOT+"/Lander/CompactEgress/RouteEntryAnnotation"));
     }
     for name in ["RoverRampApproach", "RoverRampExit", "RoverTarget1", "RoverTarget2", "BaseSite"] {
         reads.push(find_path(ROOT + "/" + name));

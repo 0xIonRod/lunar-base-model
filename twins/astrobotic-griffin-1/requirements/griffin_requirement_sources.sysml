@@ -95,16 +95,6 @@ package GriffinRequirementSources {
         attribute locator : SourceLocator = "twin:/requirements/griffin_bus_requirements.sysml";
     }
 
-    part source_astrobotic_griffin_1_requirements_griffin_ramp_requirements_sysml : EvidenceSource {
-        attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin:/requirements/griffin_ramp_requirements.sysml";
-    }
-
-    part source_astrobotic_griffin_1_components_lander_griffin_ramp_section_visual_usda : EvidenceSource {
-        attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin:/components/lander/griffin_ramp_section_visual.usda";
-    }
-
     part source_astrobotic_griffin_1_requirements_griffin_requirement_sources_sysml : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
         attribute locator : SourceLocator = "twin:/requirements/griffin_requirement_sources.sysml";
@@ -731,132 +721,6 @@ package GriffinRequirementSources {
         ref sources = (source_www_astrobotic_com_griffin_lander);
     }
 
-    part evidence_grr_001 : RequirementEvidence {
-        ref targetRequirement = GriffinRampRequirements::grr001;
-        ref sources = (source_astrobotic_griffin_rendering_2021, source_www_astrobotic_com_griffin_lander, source_astrobotic_griffin_1_requirements_griffin_ramp_requirements_sysml);
-    }
-
-    part evidence_grr_002 : RequirementEvidence {
-        ref targetRequirement = GriffinRampRequirements::grr002;
-        ref sources = (source_www_astrobotic_com_griffin_lander, source_astrobotic_griffin_1_requirements_griffin_ramp_requirements_sysml);
-    }
-
-    part evidence_grr_003 : RequirementEvidence {
-        ref targetRequirement = GriffinRampRequirements::grr003;
-        ref sources = (source_www_astrobotic_com_griffin_lander, source_astrobotic_griffin_1_requirements_griffin_ramp_requirements_sysml, source_astrobotic_griffin_1_requirements_flip_requirements_sysml);
-    }
-
-    part evidence_grr_004 : RequirementEvidence {
-        ref targetRequirement = GriffinRampRequirements::grr004;
-        ref sources = (source_www_astrobotic_com_griffin_lander, source_astrobotic_griffin_1_requirements_griffin_bus_requirements_sysml, source_astrobotic_griffin_1_requirements_griffin_ramp_requirements_sysml);
-    }
-
-    part evidence_grr_005 : RequirementEvidence {
-        ref targetRequirement = GriffinRampRequirements::grr005;
-        ref sources = (source_astrobotic_griffin_1_requirements_griffin_ramp_requirements_sysml);
-    }
-
-    part evidence_grr_006 : RequirementEvidence {
-        ref targetRequirement = GriffinRampRequirements::grr006;
-        ref sources = (source_www_astrobotic_com_griffin_lander, source_astrobotic_griffin_1_requirements_griffin_ramp_requirements_sysml);
-    }
-
-    part evidence_grr_007 : RequirementEvidence {
-        ref targetRequirement = GriffinRampRequirements::grr007;
-        ref sources = (source_astrobotic_griffin_rendering_2021, source_astrobotic_griffin_1_tools_griffin_visual_builder_rhai);
-    }
-
-    part evidence_grr_008 : RequirementEvidence {
-        ref targetRequirement = GriffinRampRequirements::grr008;
-        ref sources = (source_www_astrobotic_com_griffin_lander, source_astrobotic_griffin_1_requirements_griffin_ramp_requirements_sysml);
-    }
-
-    part evidence_grr_009 : RequirementEvidence {
-        ref targetRequirement = GriffinRampRequirements::grr009;
-        ref sources = (source_www_astrobotic_com_griffin_lander, source_astrobotic_griffin_1_requirements_griffin_ramp_requirements_sysml);
-    }
-
-    part evidence_grr_010 : RequirementEvidence {
-        ref targetRequirement = GriffinRampRequirements::grr010;
-        ref sources = (source_www_astrobotic_com_griffin_1_lunar_lander_unveiled_ahead_of_environmenta, source_www_astrobotic_com_griffin_lander, source_astrobotic_griffin_1_research_griffin_1_assumptions_md);
-    }
-
-    part evidence_grr_011 : RequirementEvidence {
-        ref targetRequirement = GriffinRampRequirements::grr011;
-        ref sources = (source_astrobotic_griffin_1_requirements_griffin_ramp_requirements_sysml);
-    }
-
-    part evidence_grr_012 : RequirementEvidence {
-        ref targetRequirement = GriffinRampRequirements::grr012;
-        ref sources = (source_www_astrobotic_com_griffin_1_lunar_lander_unveiled_ahead_of_environmenta, source_www_astrobotic_com_griffin_lander, source_astrobotic_griffin_1_research_griffin_1_assumptions_md, source_astrobotic_griffin_1_vehicles_griffin_1_usda);
-    }
-
-    part evidence_grr_013 : RequirementEvidence {
-        ref targetRequirement = GriffinRampRequirements::grr013;
-        ref sources = (source_www_astrobotic_com_griffin_lander, source_astrobotic_griffin_1_requirements_griffin_ramp_requirements_sysml);
-    }
-
-    part evidence_grr_014 : RequirementEvidence {
-        ref targetRequirement = GriffinRampRequirements::grr014;
-        ref sources = (source_www_astrobotic_com_griffin_lander, source_astrobotic_griffin_1_requirements_griffin_ramp_requirements_sysml, source_astrobotic_griffin_1_tools_griffin_visual_builder_rhai);
-    }
-
-    part evidence_grr_015 : RequirementEvidence {
-        ref targetRequirement = GriffinRampRequirements::grr015;
-        ref sources = (source_www_astrobotic_com_griffin_lander, source_astrobotic_griffin_1_requirements_griffin_ramp_requirements_sysml, source_astrobotic_griffin_1_tools_griffin_visual_builder_rhai);
-    }
-
-    part evidence_grr_016 : RequirementEvidence {
-        ref targetRequirement = GriffinRampRequirements::grr016;
-        ref sources = (source_astrobotic_griffin_1_requirements_griffin_ramp_requirements_sysml,
-            source_astrobotic_griffin_1_vehicles_griffin_1_usda);
-    }
-
-    part evidence_grr_017 : RequirementEvidence {
-        ref targetRequirement = GriffinRampRequirements::grr017;
-        ref sources = (source_astrobotic_griffin_1_requirements_griffin_ramp_requirements_sysml,
-            source_astrobotic_griffin_1_vehicles_griffin_1_usda,
-            source_astrobotic_griffin_1_scenarios_griffin_1_surface_ops_rhai);
-    }
-
-    part evidence_grr_018 : RequirementEvidence {
-        ref targetRequirement = GriffinRampRequirements::grr018;
-        ref sources = (source_astrobotic_griffin_rendering_2021, source_astrobotic_griffin_1_requirements_griffin_ramp_requirements_sysml,
-            source_astrobotic_griffin_1_components_lander_griffin_ramp_section_visual_usda);
-    }
-
-    part evidence_grr_019 : RequirementEvidence {
-        ref targetRequirement = GriffinRampRequirements::grr019;
-        ref sources = (source_astrobotic_griffin_rendering_2021, source_astrobotic_griffin_1_requirements_griffin_ramp_requirements_sysml,
-            source_astrobotic_griffin_1_components_lander_griffin_ramp_section_visual_usda,
-            source_astrobotic_griffin_1_tools_griffin_visual_builder_rhai,
-            source_astrobotic_griffin_1_research_griffin_1_assumptions_md);
-    }
-
-    part source_griffin_root_section_study : EvidenceSource {
-        doc /* Native interference finding and provisional unequal-fold study;
-         * a Twin reconstruction basis, not supplier metrology. */
-        attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin:/contracts/griffin-ramp-interference-2026-10-22.md";
-    }
-    part source_griffin_root_section_component : EvidenceSource {
-        attribute role : EvidenceSourceRole = "VisualAsset";
-        attribute locator : SourceLocator = "twin:/components/lander/griffin_ramp_root_section_visual.usda";
-    }
-    part evidence_grs_001 : RequirementEvidence {
-        ref targetRequirement = GriffinRampRootSectionRequirements::grs001;
-        ref sources = (source_griffin_root_section_study,
-            source_griffin_root_section_component,
-            source_www_astrobotic_com_griffin_lander);
-    }
-
-    part evidence_grr_020 : RequirementEvidence {
-        ref targetRequirement = GriffinRampRequirements::grr020;
-        ref sources = (source_www_nasa_gov_astrobotics_griffin_1,
-            source_astrobotic_griffin_1_requirements_griffin_ramp_requirements_sysml,
-            source_astrobotic_griffin_1_research_griffin_1_assumptions_md);
-    }
-
     part evidence_gr_001 : RequirementEvidence {
         ref targetRequirement = GriffinFunctionalRequirements::gr001;
         ref sources = (source_www_astrobotic_com_griffin_lander);
@@ -865,11 +729,6 @@ package GriffinRequirementSources {
     part evidence_gr_002 : RequirementEvidence {
         ref targetRequirement = GriffinFunctionalRequirements::gr002;
         ref sources = (source_www_astrolab_space_flip);
-    }
-
-    part evidence_gr_003 : RequirementEvidence {
-        ref targetRequirement = GriffinFunctionalRequirements::gr003;
-        ref sources = (source_www_astrobotic_com_griffin_lander);
     }
 
     part evidence_gr_004 : RequirementEvidence {
@@ -907,11 +766,6 @@ package GriffinRequirementSources {
         ref sources = (source_www_astrobotic_com_griffin_lander);
     }
 
-    part evidence_gr_011 : RequirementEvidence {
-        ref targetRequirement = GriffinMechanicalRequirements::gr011;
-        ref sources = (source_www_astrobotic_com_griffin_lander);
-    }
-
     part evidence_gr_012 : RequirementEvidence {
         ref targetRequirement = GriffinMechanicalRequirements::gr012;
         ref sources = (source_project_part_contracts, source_project_verification_boundary);
@@ -935,11 +789,6 @@ package GriffinRequirementSources {
     part evidence_gr_016 : RequirementEvidence {
         ref targetRequirement = GriffinVisualRequirements::gr016;
         ref sources = (source_astrobotic_griffin_1_integration_photo_2026_06_15, source_linkedin_astrobotic_griffin_solar_setup);
-    }
-
-    part evidence_gr_017 : RequirementEvidence {
-        ref targetRequirement = GriffinMechanicalRequirements::gr017;
-        ref sources = (source_astrobotic_griffin_1_requirements_griffin_ramp_requirements_sysml);
     }
 
     part evidence_gr_018 : RequirementEvidence {
@@ -970,11 +819,6 @@ package GriffinRequirementSources {
     part evidence_gr_023 : RequirementEvidence {
         ref targetRequirement = GriffinSimulationAccuracyRequirements::gr023;
         ref sources = (source_project_verification_boundary, source_project_check_catalog);
-    }
-
-    part evidence_gr_024 : RequirementEvidence {
-        ref targetRequirement = GriffinMechanicalRequirements::gr024;
-        ref sources = (source_astrobotic_griffin_1_requirements_griffin_ramp_requirements_sysml, source_project_part_contracts);
     }
 
     part evidence_gr_025 : RequirementEvidence {
@@ -1024,7 +868,7 @@ package GriffinRequirementSources {
 
     part evidence_gr_034 : RequirementEvidence {
         ref targetRequirement = GriffinFunctionalRequirements::gr034;
-        ref sources = (source_www_astrobotic_com_griffin_lander, source_astrobotic_griffin_1_requirements_griffin_ramp_requirements_sysml, source_astrobotic_griffin_1_requirements_griffin_requirements_sysml);
+        ref sources = (source_www_astrobotic_com_griffin_lander, source_astrobotic_griffin_1_requirements_griffin_requirements_sysml);
     }
 
     part evidence_gr_035 : RequirementEvidence {
@@ -1225,11 +1069,6 @@ package GriffinRequirementSources {
     part evidence_gvc_008 : RequirementEvidence {
         ref targetRequirement = GriffinVisualConfigurationRequirements::gvc008;
         ref sources = (source_astrobotic_griffin_propulsion_pug_2022, source_www_astrobotic_com_griffin_lander, source_astrobotic_griffin_1_requirements_griffin_visual_configuration_sysml);
-    }
-
-    part evidence_gvc_009 : RequirementEvidence {
-        ref targetRequirement = GriffinVisualConfigurationRequirements::gvc009;
-        ref sources = (source_www_astrobotic_com_griffin_lander, source_astrobotic_griffin_1_requirements_griffin_visual_configuration_sysml);
     }
 
     part evidence_gvc_010 : RequirementEvidence {
@@ -1537,39 +1376,6 @@ package GriffinRequirementSources {
         ref targetRequirement = GriffinPowerThermalRequirements::gep006;
         ref sources = (source_griffin_power_thermal_contract, source_griffin_power_thermal_study, source_image_solar_thermal_reference, source_nist_stefan_boltzmann);
     }
-    part source_griffin_ramp_middle_component : EvidenceSource {
-        doc /* Detached shorter-middle reconstruction, not supplier CAD or an installed mechanism. */
-        attribute role : EvidenceSourceRole = "VisualAsset";
-        attribute locator : SourceLocator = "twin:/components/lander/griffin_ramp_middle_section_visual.usda";
-    }
-    part evidence_griffin_ramp_middle_component : RequirementEvidence {
-        ref targetRequirement = GriffinRampMiddleSectionRequirements::gms001;
-        ref sources = (source_griffin_ramp_middle_component, source_griffin_root_section_study, source_www_astrobotic_com_griffin_lander);
-    }
-    part source_griffin_ramp_toe_component : EvidenceSource {
-        doc /* Detached lower-axis toe reconstruction; not supplier CAD or an installed mechanism. */
-        attribute role : EvidenceSourceRole = "VisualAsset";
-        attribute locator : SourceLocator = "twin:/components/lander/griffin_ramp_toe_visual.usda";
-    }
-    part evidence_griffin_ramp_toe_component : RequirementEvidence {
-        ref targetRequirement = GriffinRampToeSectionRequirements::gts001;
-        ref sources = (source_griffin_ramp_toe_component, source_griffin_root_section_study, source_www_astrobotic_com_griffin_lander);
-    }
-    part source_griffin_ramp_packaging_study : EvidenceSource {
-        doc /* Native reconstruction study and its explicit coverage boundaries; not flight CAD. */
-        attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin:/contracts/griffin-ramp-packaging-study-2026-10-23.md";
-    }
-    part evidence_griffin_ramp_payload_packaging : RequirementEvidence {
-        ref targetRequirement = GriffinVehicleAssemblyRequirements::gva001;
-        ref sources = (source_griffin_ramp_packaging_study, source_griffin_root_section_component,
-            source_griffin_ramp_middle_component, source_griffin_ramp_toe_component,
-            source_www_astrobotic_com_griffin_lander);
-    }
-    part source_root_bearing_reconstruction : EvidenceSource {
-        attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin:/contracts/griffin-root-bearing-2026-10-23.md";
-    }
     part source_venturi_wheel_2023 : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
         attribute locator : SourceLocator = "https://venturi.space/en/article/world-premiere-venturi-hyper-deformable-lunar-wheel/";
@@ -1595,11 +1401,6 @@ package GriffinRequirementSources {
         ref targetRequirement = FlipAirlessWheelRequirements::faw003;
         ref sources = (source_project_authoring_policy, source_flip_airless_wheel_study);
     }
-    part root_bearing_evidence : RequirementEvidence {
-        ref targetRequirement = GriffinRampRootBearingRequirements::grb001;
-        ref sources = (source_root_bearing_reconstruction);
-    }
-
     part source_griffin_tether_study : EvidenceSource {
         doc /* Project-owned reduced rigging and deployment assumptions;
          * this source does not establish flight hardware or qualification. */

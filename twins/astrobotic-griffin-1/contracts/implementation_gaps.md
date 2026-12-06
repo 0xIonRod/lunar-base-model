@@ -344,44 +344,6 @@ also reported five Avian joint-start seating residuals (angular residuals of
 90° or 180° and translation residuals of 1.963 m), which need separate
 physical investigation.
 
-### Ramp flight-stow and rail-clearance status
-
-The physical ramp sections fold for descent with the middle hinges at the
-source-owned +90° target and toe hinges at -90°. After confirmed touchdown, the
-mission waits for **U** / **UNWIND RAMP**, commands all four intermediate hinge
-angles to the level target, waits 3 s, and then commands the deck hinges to
-lower the ramps. The two root deck hinges now have angular drives as well as
-limits; they previously had limits but no drives. After a 4 s settle interval,
-**G** / **RELEASE ROVER** detaches FLIP from the deck. These angles and drive
-values are explicit study assumptions pending the supplier mechanism ICD.
-
-The new `Verify_GriffinRampFlightStow` scene passed all 61 checks at source
-revision `1134567362502136608`. It verifies the authored section transforms
-and drive targets, section rail placement, and source-linked constraint
-results. A composed-world geometry query measured all 12 rail shapes and 40
-landing-leg shapes: the lowest stowed rail point is Y=5.19 m, the highest leg
-point is Y=2.44 m, and vertical clearance is 2.75 m. Rail bottoms remain at
-the track walking face in each section's local frame.
-
-A separate surface-operations run advanced 2,000 ticks (33.3 simulated
-seconds) after powered descent began but emitted no touchdown event. The
-unfold and deck-deployment commands were therefore not reached. Startup still
-reported two 180° Avian joint-seating residuals; the transition/landing
-physics investigation and a touchdown verdict remain open. Do not treat the
-static fold/clearance pass as dynamic articulation or landing acceptance.
-
-The leg-frame hypothesis was rechecked against the Avian seating equation
-`r1_target = r0 * localRot0 * inverse(localRot1)` and USD's `(w, x, y, z)`
-quaternion order. The downward `localRot0` is a 180° Z rotation, so it must be
-included when solving for each `localRot1`; the original PZ/NZ values satisfy
-that relation for the authored ±90° Y body rotations. A temporary sign swap
-that omitted `localRot0` has been removed. The earlier two runtime residuals
-therefore remain unexplained and must be captured with the exact joint paths
-and authored/runtime frame values on the next run. GLL-009 now has a formal
-angular-error constraint and a Rhai observer that compares each composed
-spring frame with its composed leg pose, retaining USD generation provenance;
-that scene check has not yet been executed.
-
 ### Landing-leg contact geometry status
 
 Read-only composed-USD checks on the loaded `griffin_1_editor.usda` scene
@@ -847,33 +809,6 @@ become Griffin's permanent source semantics.
 7. Add mass, inertia, propulsion, thermal, power, contact, and landing cases
    only when their inputs have real source provenance or are explicitly marked
    replaceable study assumptions. Do not call surrogate data flight accuracy.
-
-### Ramp fold and touchdown evidence (2026-09-27)
-
-The physical ramp rails now sit on the walking-surface upper face and remain
-folded above the legs during descent. The composed flight-stow check passes
-61/61 checks: the lowest rail point is Y=5.19 m, the highest leg geometry is
-Y=2.44 m, and vertical clearance is 2.75 m. A focused GRR-010 check passes
-6/6 checks for both ramp toe edges at the terrain plane using the 0.44 m
-vehicle-reference touchdown datum and 27.833532 degree deployment angle.
-These values are explicit Twin study assumptions.
-
-The post-touchdown mission now waits for **U** / **UNWIND RAMP**, levels the
-four intermediate hinges, deploys the deck hinges, and enables **G** /
-**RELEASE ROVER** only after the ramps settle. The HUD buttons use the generic
-typed Rhai hook path. `physical_ramp_hinge_report()` exposes the composed
-minimum and maximum of all six hinges in degrees and radians plus live
-angle-port records; `set_physical_ramp_hinge_angle(name, radians)` validates
-each request against those limits. A fixed-clock descent diagnostic ran for
-650 seconds wall time (390 simulated seconds) without touchdown. It recorded
-intermittent leg-contact flags, including one sample with all four flags set
-at body-reference Y=-1.39 m, followed by a sample at Y=9.12 m and +6.57 m/s
-vertical speed. The rails were still at least 3.8 m above the terrain at the
-deep-contact sample. This rules out the folded rails touching the ground at
-that event; it does not identify the cause of the gear bounce. The new
-drive/button sequence and full 60-second post-touchdown stability requirement
-remain unverified until touchdown and the operator actions are observed in the
-production scene.
 
 ## Definition of a proper first Griffin slice
 

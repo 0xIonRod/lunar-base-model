@@ -73,15 +73,25 @@ fn strip_mode(ops,root,name,x,y,z,width,thickness,material,smooth) {
     ops.push(#{SetApiSchemas:#{edit_target:"@root@",path:path,schemas:["MaterialBindingAPI"]}});
     ops.push(surface::attr(path,"purpose","token","\"render\""));ops.push(finish::binding(path,material));ops
 }
+fn preview_material(ops,parent,name,color,metallic,roughness) {
+    let p=parent+"/"+name;
+    ops.push(surface::add(parent,name,"Material"));ops.push(surface::add(p,"Surface","Shader"));
+    ops.push(surface::attr(p+"/Surface","info:id","token","\"UsdPreviewSurface\""));
+    ops.push(surface::attr(p+"/Surface","outputs:surface","token","\"\""));
+    ops.push(surface::attr(p+"/Surface","inputs:diffuseColor","color3f",surface::text_color(color)));
+    ops.push(surface::attr(p+"/Surface","inputs:metallic","float",metallic.to_string()));
+    ops.push(surface::attr(p+"/Surface","inputs:roughness","float",roughness.to_string()));
+    ops.push(#{SetConnection:#{edit_target:"@root@",path:p,name:"outputs:surface",type_name:"token",sources:[p+"/Surface.outputs:surface"]}});
+    ops
+}
 fn track_plan(doc,index) {
     let root="/World";let name=if index==0 {"TrackPort"}else{"TrackStarboard"};let path=root+"/"+name;
     let q=query("InspectUsdDocument",#{doc_id:doc,path:root});if !q.prim.exists {throw("Component root missing");}
     let ops=[];
     if index==0 && !query("InspectUsdDocument",#{doc_id:doc,path:root+"/Looks"}).prim.exists {
         ops=reference(ops,root,"Looks",(),"","Scope");
-        let asset="twin:/components/lander/griffin_ramp_root_section_visual.usda";
-        ops=reference(ops,root+"/Looks","Structure",asset,"/RampSection/Looks/RampStructure","Material");
-        ops=reference(ops,root+"/Looks","Walking",asset,"/RampSection/Looks/RampWalkingPlate","Material");
+        ops=preview_material(ops,root+"/Looks","Structure",[0.55,0.58,0.62],0.75,0.42);
+        ops=preview_material(ops,root+"/Looks","Walking",[0.025,0.028,0.033],0.1,0.68);
     }
     ops=reference(ops,root,name,(),"","Xform");
     let x=datum("stationsXM");let y=datum("heightsYM");let z=datum("trackCentersZM")[index];
@@ -131,32 +141,10 @@ fn webbing_finish_plan(doc) {
     #{doc_id:doc,generation:q.generation,ops:ops}
 }
 fn install_plan(doc) {
-    let root="/Griffin1";let q=query("InspectUsdDocument",#{doc_id:doc,path:root});let ops=[];let retired=[];
-    for path in q.prim.children {
-        let name=path.split("/");name=name[name.len()-1];
-        if name.starts_with("EgressRamp") || name.starts_with("RampHinge") || name.starts_with("RampSectionHinge") || name.starts_with("RampFlightLatch") || name.starts_with("RampTransitionJoint") || name.starts_with("TransitionPlate") || name.starts_with("RampMount") {
-            ops.push(#{SetActive:#{edit_target:"@root@",path:path,active:false}});retired.push(path);
-        }
-    }
-    if retired.len()<30 {throw("Expected the complete legacy articulated installation");}
-    for op in retired_bus_hardware_plan(doc).ops {ops.push(op);}
+    let root="/Griffin1";let q=query("InspectUsdDocument",#{doc_id:doc,path:root});let ops=[];
     ops=reference(ops,root,"CompactEgress","twin:/components/lander/griffin_flip_egress_visual.usda","/World","Xform");
     ops=append(ops,builder::place_plan("@root@",root+"/CompactEgress",[0.0,0.0,0.0],[0.0,datum("installationYawDeg"),0.0],[1.0,1.0,1.0]));
     ops.push(surface::attr(root,"lunco:egress","string","\"Compact steep FLIP tracks; fabric tether rest routing; restrained descent not yet qualified\""));
-    #{doc_id:doc,generation:q.generation,ops:ops,retired:retired}
-}
-fn retired_bus_hardware_plan(doc) {
-    let root="/Griffin1/Bus";
-    let q=query("InspectUsdDocument",#{doc_id:doc,path:root});
-    if !q.prim.exists {throw("Open the canonical Griffin vehicle");}
-    let ops=[];
-    // The previous folding banks also owned shafts nested under Bus. Retire
-    // those with their banks; they are not compact-track mounting hardware.
-    for name in ["RampSharedShaftPort","RampSharedShaftStarboard"] {
-        let p=root+"/"+name;
-        if query("QueryUsdPrim",#{doc_id:doc,path:p,attrs:[]}).type_name!="Cylinder" {throw("Missing legacy shaft: "+p);}
-        ops.push(#{SetActive:#{edit_target:"@root@",path:p,active:false}});
-    }
     #{doc_id:doc,generation:q.generation,ops:ops}
 }
 fn check_track(doc,index) {

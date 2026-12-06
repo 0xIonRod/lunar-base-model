@@ -79,10 +79,8 @@ fn requirement_quality_audit() {
 // Tool-library functions are used instead of top-level constants because the
 // production static-module binding resolves names from function scope.
 fn max_payload_kg() { griffin_spec::max_payload_kg() }
-fn max_ramp_command_rad() { griffin_spec::max_ramp_command_rad() }
 fn pi_value() { griffin_spec::pi_value() }
 fn landing_leg_count() { griffin_spec::landing_leg_count() }
-fn ramp_count() { griffin_spec::ramp_count() }
 fn solar_array_count() { griffin_spec::solar_array_count() }
 
 fn _sysml_number(report, name) {
@@ -254,10 +252,9 @@ fn sysml_contract_report(verification_name) {
             // SysML records. The verification case covers the Griffin usage
             // instances,
             // which are the stable instance-level contract for this gate.
-            // Count only Griffin's instance usages.  Other Twin packages use
-            // the same lowercase `gr...` naming convention (for example the
-            // dedicated ramp package), but they have their own verification
-            // declarations and must not inflate this Griffin count.
+            // Count only Griffin's instance usages.  Other Twin packages may use
+            // the same lowercase `gr...` naming convention, but they have their
+            // own verification declarations and must not inflate this count.
             let name = _qualified(requirement);
             for domain in ["GriffinFunctionalRequirements", "GriffinVisualRequirements",
                 "GriffinMechanicalRequirements", "GriffinSimulationAccuracyRequirements",
@@ -291,7 +288,7 @@ fn sysml_contract_report(verification_name) {
         || griffin_coverage != requirement_usages {
         missing.push("declared verification case covering all requirements");
     }
-    for name in ["rampMaxDeploymentAngleRad", "mainEngineCount", "propellantTankCount", "landingVehicleReferenceTouchdownY"] {
+    for name in ["mainEngineCount", "propellantTankCount", "landingVehicleReferenceTouchdownY"] {
         if _sysml_number(report, name) == () {
             missing.push("typed SysML attribute " + name);
         }
@@ -304,26 +301,12 @@ fn sysml_contract_report(verification_name) {
     // USD proxy. This prevents an inherited/default value from making a model
     // look Griffin-compatible when the public architecture has drifted.
     for name in ["payloadCapacityKg", "landingLegCount", "mainEngineCount",
-        "propellantTankCount", "rampCount", "solarArrayCount",
-        "flipPayloadCapacityKg", "landingVehicleReferenceTouchdownY",
-        "rampSurfaceLengthM", "rampSurfaceThicknessM",
-        "physicalRampTerrainContactToleranceM",
-        "physicalRampMassKg", "physicalRampInertiaXKgM2",
-        "physicalRampInertiaYKgM2", "physicalRampInertiaZKgM2",
-        "physicalRampDeckTransitionMassKg", "physicalRampDeckTransitionLengthM",
-        "physicalRampDeckTransitionRequiredOverlapM",
-        "physicalRampDeckTransitionInterfaceToleranceM"] {
+        "propellantTankCount", "solarArrayCount",
+        "flipPayloadCapacityKg", "landingVehicleReferenceTouchdownY"] {
         let actual = _sysml_number(report, name);
         if actual == () || actual <= 0.0 {
             missing.push("positive typed SysML fact " + name);
         }
-    }
-    let transition_length = _sysml_number(report, "physicalRampDeckTransitionLengthM");
-    let transition_overlap = _sysml_number(report,
-        "physicalRampDeckTransitionRequiredOverlapM");
-    if transition_length != () && transition_overlap != ()
-        && transition_overlap >= transition_length {
-        missing.push("required physical deck overlap must be less than the transition length");
     }
     // Instance identities cross the SysML/Rhai boundary only as typed
     // enumeration literals.  Their enum definitions live with the visual
@@ -349,10 +332,6 @@ fn sysml_contract_report(verification_name) {
     if griffin_spec::landing_leg_names().len() != griffin_spec::landing_leg_count() {
         missing.push("landing-leg identity/count mismatch in typed SysML configuration");
     }
-    if griffin_spec::ramp_names().len() != griffin_spec::ramp_hinge_names().len()
-        || griffin_spec::ramp_names().len() != griffin_spec::ramp_count() {
-        missing.push("ramp/hinge identity list/count mismatch in SysML");
-    }
     if griffin_spec::propellant_tank_names().len() != griffin_spec::propellant_tank_count() {
         missing.push("propellant-tank identity list/count mismatch in SysML");
     }
@@ -365,13 +344,6 @@ fn sysml_contract_report(verification_name) {
         || griffin_spec::rover_wheel_station_y().len() != wheel_names.len()
         || griffin_spec::rover_wheel_station_z().len() != wheel_names.len() {
         missing.push("typed FLIP wheel stations and metric datums must have matching cardinality");
-    }
-    let transition_inertia = griffin_spec::physical_ramp_deck_transition_inertia_kg_m2();
-    if transition_inertia.len() != 3 {
-        missing.push("physical deck transition inertia must have three values in SysML");
-    }
-    if griffin_spec::ramp_transition_joint_names().len() != 2 {
-        missing.push("physical deck transition joint identity is missing in SysML");
     }
     let route_names = griffin_spec::surface_route_marker_names();
     let route_limits = griffin_spec::surface_route_throttle_limits();
@@ -623,7 +595,6 @@ fn _transform_or_identity(attrs, name, identity) {
     value
 }
 
-fn _maximum_value(a, b) { if a > b { a } else { b } }
 
 fn _constraint_result_failure(result) {
     if result.ok == true { return ""; }
@@ -690,14 +661,6 @@ fn _has(values, expected) {
     false
 }
 
-fn _relationship(record, name) {
-    if !_ok(record) || record.relationships == ()
-        || record.relationships[name] == ()
-        || record.relationships[name].len() != 1 {
-        return ();
-    }
-    record.relationships[name][0]
-}
 
 fn _finding(id, path, message) {
     #{ id: id, severity: "error", path: path, message: message }
@@ -1079,70 +1042,6 @@ fn _solar_layout_report(doc_id, root) {
     findings
 }
 
-fn _ramp_layout_report(doc_id, root) {
-    let findings = [];
-    let names = griffin_spec::ramp_names();
-    let expected = ramp_count();
-    if names.len() != 2 || expected != names.len() {
-        findings.push(_layout_finding("GR-017", root,
-            "SysML ramp identity list must contain exactly two names"));
-        return findings;
-    }
-    let port_path = root + "/" + names[0];
-    let starboard_path = root + "/" + names[1];
-    let port = _layout_query(doc_id, port_path,
-        ["xformOp:translate", "xformOp:rotateXYZ"], true);
-    let starboard = _layout_query(doc_id, starboard_path,
-        ["xformOp:translate", "xformOp:rotateXYZ"], true);
-    if !_ok(port) || !_ok(starboard) {
-        return findings;
-    }
-    _pair_mirror_check(findings, "GR-017", port_path, port,
-        starboard_path, starboard, "X", "egress ramps");
-    let port_pos = _authored_position(port);
-    let starboard_pos = _authored_position(starboard);
-    if port_pos == () || starboard_pos == ()
-        || port_pos.len() != 3 || starboard_pos.len() != 3 {
-        findings.push(_layout_finding("GR-017", root,
-            "ramp world placement is unavailable in the composed stage"));
-        return findings;
-    }
-    if port_pos[0] <= 0.0 || starboard_pos[0] >= 0.0
-        || !_near(port_pos[2], 0.0, 0.02)
-        || !_near(starboard_pos[2], 0.0, 0.02) {
-        findings.push(_layout_finding("GR-017", root,
-            "port/starboard ramps must be opposite side ramps on the X axis"));
-    }
-    let rotations = [port.attrs["xformOp:rotateXYZ"],
-        starboard.attrs["xformOp:rotateXYZ"]];
-    let stowed = [griffin_spec::physical_ramp_port_root_stowed_angle_rad(),
-        -griffin_spec::physical_ramp_starboard_root_stowed_angle_rad()];
-    for i in 0..2 {
-        let rotation = rotations[i];
-        if rotation == () || rotation.len() != 3 || stowed[i] == ()
-            || !_near(rotation[0], 0.0, 0.02)
-            || !_near(rotation[1], if i == 0 { 0.0 } else { 180.0 }, 0.02)
-            || !_near(rotation[2] * pi_value() / 180.0, stowed[i], 0.002) {
-            findings.push(_layout_finding("GR-017", root + "/" + names[i],
-                "installed ramp stow rotation disagrees with the SysML joint-frame datum"));
-        }
-        let sections = griffin_spec::ramp_section_paths(root + "/" + names[i]);
-        if sections == () {
-            findings.push(_layout_finding("GR-017", root,
-                "articulated ramp section identities are incomplete in SysML"));
-            continue;
-        }
-        for section in sections {
-            let body = _layout_query(doc_id, section, [], true);
-            if !_ok(body) || !_has(body.children, section + "/RampTrackPort")
-                || !_has(body.children, section + "/RampTrackStarboard") {
-                findings.push(_layout_finding("GR-017", section,
-                    "each articulated section must contain both source-aligned FLIP wheel tracks"));
-            }
-        }
-    }
-    findings
-}
 
 fn _body_collider_observation(doc_id, root) {
     let body_path = root + "/GriffinBody/BodyCollisionProxy";
@@ -1455,7 +1354,6 @@ fn layout_report(doc_id, root) {
     let body = _body_shape_report(doc_id, root);
     for finding in body.findings { findings.push(finding); }
     for result in [_solar_layout_report(doc_id, root),
-                   _ramp_layout_report(doc_id, root),
                    _leg_layout_report(doc_id, root),
                    _tank_layout_report(doc_id, root),
                    _engine_layout_report(doc_id, root),
@@ -1635,36 +1533,6 @@ fn part_manifest(root) {
         });
     }
 
-    let ramps = [];
-    for name in griffin_spec::ramp_names() {
-        let ramp_path = root + "/" + name;
-        let sections = griffin_spec::ramp_section_paths(ramp_path);
-        let required_children = [];
-        let geometry_children = [];
-        if sections != () {
-            for section in sections {
-                required_children.push(section);
-                for child in ["RampTrackPort", "RampTrackStarboard"] {
-                    let path = section + "/" + child;
-                    required_children.push(path);
-                    geometry_children.push(#{label: child, path: path,
-                        geometry: true, visible: true, collider: true});
-                }
-                for guide in griffin_spec::ramp_guide_stations() {
-                    let path = section + "/" + guide.name;
-                    required_children.push(path);
-                    geometry_children.push(#{label: guide.name, path: path,
-                        geometry: true, visible: true, collider: true});
-                }
-            }
-        }
-        ramps.push(#{id: "egress_ramp_" + name, label: "egress ramp " + name,
-            rule: "GR-003", path: ramp_path, attrs: ["visibility", "physics:mass"],
-            expected_type: "Xform", visible: true,
-            required_children: required_children, geometry_children: geometry_children,
-            parameters: [#{name: "ramp mass", attr: "physics:mass", positive: true}]});
-    }
-
     let tanks = [];
     for name in griffin_spec::propellant_tank_names() {
         let path = root + "/" + name;
@@ -1791,7 +1659,7 @@ fn part_manifest(root) {
                 griffin_spec::main_engine_names()),
             geometry_children: [],
         },
-    ] + solar_arrays + tanks + legs + ramps
+    ] + solar_arrays + tanks + legs
 }
 
 fn _part_report(doc_id, spec) {
@@ -1986,14 +1854,6 @@ fn _payload_requirement_source() {
         ["Griffin1Requirements::Verify_GriffinRequirements"])
 }
 
-/// Runtime command acceptance uses the source-defined SysML constraint. USD
-/// transform conversion remains at the authoring boundary.
-fn _ramp_requirement_source() {
-    sysml_requirements::source_with_selection([
-        "GriffinRampRequirements::GriffinEgressRamp::rampMaxDeploymentAngleRad"
-    ], ["GriffinRampRequirements::grr005"],
-        ["GriffinRampRequirements::Verify_GriffinRampRequirements"])
-}
 
 fn _landing_leg_requirement_source() {
     let assembly = "GriffinLandingLegRequirements::GriffinLandingLegAssembly::";
@@ -2016,19 +1876,6 @@ fn _landing_leg_requirement_source() {
        ["GriffinLandingLegRequirements::Verify_GriffinLandingLegRequirements"])
 }
 
-fn _physical_ramp_geometry_source() {
-    sysml_requirements::source_with_selection([
-        "GriffinRampRequirements::GriffinEgressRamp::rampSectionLengthM",
-        "GriffinRampRequirements::GriffinEgressRamp::rampSurfaceThicknessM",
-        "GriffinRampRequirements::GriffinEgressRamp::rampSurfaceCenterYM",
-        "GriffinRampRequirements::GriffinEgressRamp::assemblyTrackWidthM",
-        "GriffinRampRequirements::GriffinEgressRamp::contactTrackGeometryToleranceM",
-        "GriffinRampRequirements::GriffinEgressRamp::rampWheelClearanceM",
-        "FlipRequirements::FlipRover::wheelStationZ",
-        "FlipRequirements::FlipRover::wheelWidthM"
-    ], ["GriffinRampRequirements::grr006"],
-       ["GriffinRampRequirements::Verify_GriffinRampRequirements"])
-}
 
 fn landing_pad_constraint_report(doc_id, root) {
     let source = _landing_leg_requirement_source();
@@ -2164,118 +2011,7 @@ fn _landing_pad_requirement_findings(doc_id, root) {
     findings
 }
 
-fn _ramp_track_requirement_findings(child, child_path, child_name,
-    ramp_source, ramp_length, ramp_thickness, ramp_center_y, track_width,
-    ramp_clearance, wheel_width, track_tolerance, wheel_stations_z, half_track) {
-    let findings = [];
-    if !_ok(child) || child.attrs == () {
-        findings.push(_finding("GR-006", child_path,
-            "composed physical contact track is unavailable"));
-        return findings;
-    }
-    let translation = child.attrs["xformOp:translate"];
-    let collision = child.collision_geometry;
-    let collision_bounds = child.collision_bounds;
-    let source_missing = ramp_source.ok != true || ramp_length == ()
-        || ramp_thickness == () || ramp_center_y == () || track_width == ()
-        || ramp_clearance == () || wheel_width == () || track_tolerance == ()
-        || wheel_stations_z == () || wheel_stations_z.len() != 4 || half_track == ();
-    let geometry_missing = translation == () || translation.len() != 3
-        || child.type_name != "Mesh" || collision == ()
-        || collision.frame != "canonical_stage"
-        || collision.shape != "convex_hull"
-        || collision.vertices == () || collision.vertices.len() < 4
-        || collision_bounds == () || collision_bounds.fidelity != "exact"
-        || collision_bounds.half_extents == ()
-        || !_has(child.api_schemas, "PhysicsCollisionAPI")
-        || !_has(child.api_schemas, "PhysicsMeshCollisionAPI");
-    if source_missing {
-        findings.push(_finding("GR-006", child_path,
-            "physical contact track needs complete SysML source measurements"));
-        return findings;
-    }
-    if geometry_missing {
-        findings.push(_finding("GR-006", child_path,
-            "physical contact track needs cooked convex-hull geometry, exact collision bounds, and applied mesh collision APIs"));
-        return findings;
-    }
-    // The geometry query returns the same cooked hull used by Avian. Keep the
-    // standard USD approximation token check as an authored-schema check.
-    if child.attrs["physics:approximation"] != "convexHull" {
-        findings.push(_finding("GR-006", child_path,
-            "dynamic contact track collider must use the authored convexHull approximation"));
-        return findings;
-    }
-    let expected_z = if child_name == "RampTrackPort" { half_track } else { -half_track };
-    let expected_x = 0.0;
-    let half_extents = collision_bounds.half_extents;
-    let measured_length = 2.0 * half_extents[0];
-    let measured_thickness = 2.0 * half_extents[1];
-    let measured_width = 2.0 * half_extents[2];
-    let dimension_deviation = _maximum_value(
-        (measured_length - ramp_length).abs(),
-        _maximum_value((measured_thickness - ramp_thickness).abs(),
-            (measured_width - track_width).abs()));
-    let placement_deviation = _vector_max_deviation(translation,
-        [expected_x, ramp_center_y, expected_z]);
-    let clearance_constraint =
-        "GriffinRampRequirements::GRC016_ContactTrackClearsTire";
-    let geometry_constraint =
-        "GriffinRampRequirements::GRC017_ComposedContactTrackMatchesSource";
-    let model = sysml_requirements::model();
-    let requirement_usage = model.requirement("GriffinRampRequirements::grr006");
-    let checks = [
-        sysml_requirements::required_constraint_check(
-            "GR-006-tire-clearance-" + child_name, "lander", "grr006",
-            "Verify_GriffinRampRequirements",
-            clearance_constraint,
-            sysml_requirements::required_constraint_input_observations(model,
-                requirement_usage, clearance_constraint, [
-                // GRC016 binds the design width in SysML; GRC017 below
-                // checks the cooked mesh against that same width and the
-                // source-owned geometry tolerance.
-                ["trackWidthM", _source_value(track_width, ramp_source)],
-                ["wheelWidthM", _source_value(wheel_width, ramp_source)],
-                ["wheelClearanceM", _source_value(ramp_clearance, ramp_source)]]), "typed", 0.0),
-        sysml_requirements::required_constraint_check(
-            "GR-006-composed-geometry-" + child_name, "lander", "grr006",
-            "Verify_GriffinRampRequirements",
-            geometry_constraint,
-            sysml_requirements::required_constraint_input_observations(model,
-                requirement_usage, geometry_constraint, [
-                ["maximumDimensionDeviationM", _usd_snapshot_value(dimension_deviation, child)],
-                ["maximumPlacementDeviationM", _usd_snapshot_value(placement_deviation, child)],
-                ["toleranceM", _source_value(track_tolerance, ramp_source)]]), "typed", 0.0)
-    ];
-    let evaluation = sysml_requirements::evaluate(ramp_source, checks);
-    if evaluation.results == () || evaluation.results.len() != checks.len() {
-        findings.push(_finding("GR-006", child_path,
-            _evaluation_failure(evaluation,
-                "SysML ramp geometry constraints produced no results")));
-        return findings;
-    }
-    for result in evaluation.results {
-        let failure = _constraint_result_failure(result);
-        if failure != "" { findings.push(_finding("GR-006", child_path, failure)); }
-    }
-    findings
-}
 
-fn ramp_command_check(angle_rad) {
-    let source = _ramp_requirement_source();
-    let model = sysml_requirements::model();
-    let requirement_usage = model.requirement("GriffinRampRequirements::grr005");
-    let limit = sysml_requirements::number(source,
-        "GriffinRampRequirements::GriffinEgressRamp::rampMaxDeploymentAngleRad");
-    let result = _evaluate_source_constraint(source, "GRR-005-deployment-command",
-        "grr005", "GriffinRampRequirements::Verify_GriffinRampRequirements", requirement_usage,
-        "GriffinRampRequirements::GRC005_DeploymentCommandWithinLimit",
-        [["commandRad", _external_value(angle_rad)],
-         ["limitRad", _source_value(limit, source)]]);
-    result.angle_rad = angle_rad;
-    result.limit_rad = limit;
-    result
-}
 
 /// Lint the composed Griffin contract. `root` is an absolute composed USD
 /// path, such as `/Griffin1` in the isolated Editor preview or
@@ -2361,201 +2097,6 @@ fn lint_with_audits(doc_id, root, part_contract, layout_contract) {
 
     for finding in _landing_pad_requirement_findings(doc_id, root) { findings.push(finding); }
 
-    let ramp_source = _physical_ramp_geometry_source();
-    // Engineering datums come from the revision-pinned typed model; the
-    // selected source projection supplies requirement provenance only.
-    let ramp_length = griffin_spec::_typed_model_number(
-        "GriffinRampRequirements::GriffinEgressRamp::rampSectionLengthM");
-    let ramp_thickness = griffin_spec::_typed_model_number(
-        "GriffinRampRequirements::GriffinEgressRamp::rampSurfaceThicknessM");
-    let ramp_center_y = griffin_spec::_typed_model_number(
-        "GriffinRampRequirements::GriffinEgressRamp::rampSurfaceCenterYM");
-    let track_width = griffin_spec::_typed_model_number(
-        "GriffinRampRequirements::GriffinEgressRamp::assemblyTrackWidthM");
-    let ramp_clearance = griffin_spec::_typed_model_number(
-        "GriffinRampRequirements::GriffinEgressRamp::rampWheelClearanceM");
-    // FlipDirectionalWheelAssembly::tireWidthM is a ref to this attribute.
-    let wheel_width = griffin_spec::_typed_model_number(
-        "FlipRequirements::FlipRover::wheelWidthM");
-    let track_tolerance = griffin_spec::_typed_model_number(
-        "GriffinRampRequirements::GriffinEgressRamp::contactTrackGeometryToleranceM");
-    let wheel_stations_z = griffin_spec::_typed_model_number_list(
-        "FlipRequirements::FlipRover::wheelStationZ");
-    let half_track = ();
-    if wheel_stations_z != () && wheel_stations_z.len() == 4 {
-        for station in wheel_stations_z {
-            if half_track == () || station.abs() > half_track { half_track = station.abs(); }
-        }
-    }
-    if half_track == () || half_track <= 0.0 {
-        findings.push(_finding("GR-006", root,
-            "FLIP wheel stations must contain four finite values with a positive half-track"));
-        half_track = ();
-    }
-    let ramp_names = griffin_spec::ramp_names();
-    let hinge_names = griffin_spec::ramp_hinge_names();
-    for i in 0..ramp_names.len() {
-        let ramp_path = root + "/" + ramp_names[i];
-        let ramp = _query_schemas(doc_id, ramp_path,
-            ["physics:mass", "lunco:deployment_angle_rad"], (), true);
-        if !_ok(ramp) {
-            findings.push(_finding("GR-003", ramp_path, "egress ramp body is missing"));
-        } else {
-            if ramp.type_name != "Xform" {
-                findings.push(_finding("GR-003", ramp_path,
-                    "egress ramp must be an Xform rigid-body assembly"));
-            }
-            if ramp.attrs["physics:mass"] == () || ramp.attrs["physics:mass"] <= 0.0 {
-                findings.push(_finding("GR-012", ramp_path,
-                    "egress ramp needs a positive mass"));
-            }
-            for schema in ["PhysicsRigidBodyAPI", "PhysicsMassAPI"] {
-                if !_has(ramp.api_schemas, schema) {
-                    findings.push(_finding("GR-003", ramp_path,
-                        "egress ramp body is missing " + schema));
-                }
-            }
-            let physical_children = ["RampTrackPort", "RampTrackStarboard"];
-            for guide in griffin_spec::ramp_guide_stations() { physical_children.push(guide.name); }
-            let sections = griffin_spec::ramp_section_paths(ramp_path);
-            if sections == () {
-                findings.push(_finding("GR-003", ramp_path,
-                    "articulated section identity collection is unavailable"));
-            }
-            let side = if i == 0 { "port" } else { "starboard" };
-            let transition_name = griffin_spec::physical_ramp_transition_body_name(side);
-            if transition_name != () && transition_name != "" {
-                // TransitionPlate is a rigid-body frame; its ContactSurface
-                // child owns the collision geometry. Keep that boundary
-                // explicit instead of making a scaled gprim itself a body.
-                let contact_name = griffin_spec::physical_ramp_transition_contact_child_name();
-                if contact_name == () || contact_name == "" {
-                    findings.push(_finding("GR-012", ramp_path,
-                        "physical deck transition contact child name is missing in SysML"));
-                }
-            }
-            if sections != () {
-                for section in sections {
-                    for child_name in physical_children {
-                        let child_path = section + "/" + child_name;
-                        let child = _query_geometry(doc_id, child_path,
-                            ["physics:collisionEnabled", "xformOp:translate", "xformOp:scale",
-                             "physics:approximation", "lunco:collider:geometrySource",
-                             "lunco:requirement"], (), true);
-                        if !_ok(child) || child.attrs["physics:collisionEnabled"] != true {
-                            findings.push(_finding("GR-003", child_path,
-                                "ramp contact geometry must have collision enabled"));
-                        }
-                        if _ok(child) && (child.attrs["lunco:collider:geometrySource"] != ()
-                            || child.attrs["lunco:requirement"] != ()) {
-                            findings.push(_finding("GR-006", child_path,
-                                "legacy string collider provenance must be removed; SysML and typed geometry own traceability"));
-                        }
-                        if child_name == "RampTrackPort" || child_name == "RampTrackStarboard" {
-                            let track_findings = _ramp_track_requirement_findings(child,
-                                child_path, child_name, ramp_source, ramp_length,
-                                ramp_thickness, ramp_center_y, track_width, ramp_clearance,
-                                wheel_width, track_tolerance, wheel_stations_z, half_track);
-                            for finding in track_findings { findings.push(finding); }
-                        }
-                    }
-                }
-            }
-            if transition_name != () && transition_name != "" {
-                let contact_name = griffin_spec::physical_ramp_transition_contact_child_name();
-                let transition_path = root + "/" + transition_name;
-                let transition = _query_schemas(doc_id, transition_path,
-                    ["physics:mass", "physics:diagonalInertia"], (), true);
-                if !_ok(transition) || transition.type_name != "Xform" {
-                    findings.push(_finding("GR-012", transition_path,
-                        "physical deck transition must be an unscaled Xform rigid-body frame"));
-                } else {
-                    // QueryUsdPrim exposes the composed applied API list as
-                    // `api_schemas`; keep this check on the shared typed
-                    // provider contract instead of duplicating a Rhai-only
-                    // projection name.
-                    let schemas = transition.api_schemas;
-                    for schema in ["PhysicsRigidBodyAPI", "PhysicsMassAPI"] {
-                        if !_has(schemas, schema) {
-                            findings.push(_finding("GR-012", transition_path,
-                                "physical deck transition is missing " + schema));
-                        }
-                    }
-                    let mass = griffin_spec::physical_ramp_deck_transition_mass_kg();
-                    if transition.attrs["physics:mass"] == () || mass == ()
-                        || (transition.attrs["physics:mass"] - mass).abs() > 0.002 {
-                        findings.push(_finding("GR-012", transition_path,
-                            "transition mass must match the SysML study datum"));
-                    }
-                    let inertia = griffin_spec::physical_ramp_deck_transition_inertia_kg_m2();
-                    let authored_inertia = transition.attrs["physics:diagonalInertia"];
-                    if inertia.len() != 3 || authored_inertia == ()
-                        || authored_inertia.len() != 3 {
-                        findings.push(_finding("GR-012", transition_path,
-                            "transition diagonal inertia must be a typed three-value datum"));
-                    } else {
-                        for index in 0..3 {
-                            if (authored_inertia[index] - inertia[index]).abs() > 0.01 {
-                                findings.push(_finding("GR-012", transition_path,
-                                    "transition diagonal inertia must match SysML"));
-                                break;
-                            }
-                        }
-                    }
-                }
-                let contact_path = transition_path + "/" + contact_name;
-                let contact = _query_schemas(doc_id, contact_path,
-                    ["physics:collisionEnabled"], (), false);
-                if !_ok(contact) || contact.type_name != "Cube"
-                    || contact.attrs["physics:collisionEnabled"] != true
-                    || !_has(contact.api_schemas, "PhysicsCollisionAPI") {
-                    findings.push(_finding("GR-012", contact_path,
-                        "transition ContactSurface must be a collision-enabled Cube"));
-                }
-                let joint_name = griffin_spec::physical_ramp_transition_joint_name(
-                    if i == 0 { "port" } else { "starboard" });
-                let joint_path = root + "/" + joint_name;
-                let joint = _query(doc_id, joint_path,
-                    ["physics:localPos0", "physics:localPos1", "physics:collisionEnabled"],
-                    ["physics:body0", "physics:body1"], false);
-                if !_ok(joint) || joint.type_name != "PhysicsFixedJoint"
-                    || _relationship(joint, "physics:body0") != root
-                    || _relationship(joint, "physics:body1") != transition_path {
-                    findings.push(_finding("GR-012", joint_path,
-                        "transition must be fixed-jointed from the Griffin root to the named plate"));
-                }
-            }
-        }
-
-        let hinge_path = root + "/" + hinge_names[i];
-        let hinge = _query(doc_id, hinge_path,
-            ["physics:axis", "physics:lowerLimit", "physics:upperLimit"],
-            ["physics:body0", "physics:body1"], false);
-        if !_ok(hinge) {
-            findings.push(_finding("GR-011", hinge_path, "ramp revolute joint is missing"));
-        } else {
-            if hinge.type_name != "PhysicsRevoluteJoint" {
-                findings.push(_finding("GR-011", hinge_path,
-                    "ramp hinge must be PhysicsRevoluteJoint"));
-            }
-            if _relationship(hinge, "physics:body0") != root
-                || _relationship(hinge, "physics:body1") != ramp_path {
-                findings.push(_finding("GR-011", hinge_path,
-                    "ramp hinge must connect the Griffin root and its ramp body"));
-            }
-            if hinge.attrs["physics:axis"] != "Z" {
-                findings.push(_finding("GR-011", hinge_path,
-                    "ramp hinge axis must be the authored Z axis"));
-            }
-            let lower = hinge.attrs["physics:lowerLimit"];
-            let upper = hinge.attrs["physics:upperLimit"];
-            if lower == () || upper == () || lower >= upper {
-                findings.push(_finding("GR-011", hinge_path,
-                    "ramp hinge needs ordered angular limits"));
-            }
-        }
-    }
-
     let deck = _query(doc_id, root + "/Bus", [], (), true);
     if !_ok(deck) || !_has(deck.children, root + "/Bus/TopDeckOctagon") {
         findings.push(_finding("GR-001", root + "/Bus",
@@ -2634,8 +2175,7 @@ fn _visual_configuration_attr(name) {
 // Render-only visual acceptance.  The physical Griffin manifest above
 // intentionally expects mass/collider/flight prims that do not belong in the
 // render document. Keep this report separate so the active Editor visual can
-// prove component topology, typed station transforms, ramp load-path children,
-// and the SysML source revision without pretending that a presentation asset
+// prove component topology, typed station transforms and the SysML source revision without pretending that a presentation asset
 // is the flight model.
 fn visual_report(doc_id, root) {
     if doc_id == () || root == () || root == "" {
@@ -2658,8 +2198,7 @@ fn visual_report(doc_id, root) {
         + _named_paths(root, griffin_spec::propellant_tank_names())
         + _named_paths(root, griffin_spec::landing_leg_names())
         + _named_paths(root, griffin_spec::solar_array_names())
-        + [root + "/Nozzle"]
-        + _named_paths(root, griffin_spec::ramp_names());
+        + [root + "/Nozzle"];
     for path in required {
         checks.push("GLR-009-" + path);
         if !_ok(_layout_query(doc_id, path, [], false)) {
@@ -2740,37 +2279,6 @@ fn visual_report(doc_id, root) {
         }
     }
 
-    let ramp_names = griffin_spec::ramp_names();
-    let ramp_children = _sysml_list(source, "childNames");
-    for ramp_name in ramp_names {
-        let path = root + "/" + ramp_name;
-        let ramp = _layout_query(doc_id, path,
-            ["xformOp:translate", "xformOp:rotateXYZ", "lunco:visual:surface_length_m",
-             "lunco:visual:surface_width_m"], false);
-        checks.push("GRR-014-" + ramp_name);
-        if !_ok(ramp) {
-            findings.push(_finding("GRR-001-ramp", path,
-                "visual egress-ramp root is missing"));
-            continue;
-        }
-        for child_name in ramp_children {
-            let child_path = path + "/" + child_name;
-            checks.push("GRR-014-" + child_path);
-            if !_ok(_layout_query(doc_id, child_path, [], false)) {
-                findings.push(_finding("GRR-014-ramp-load-path", child_path,
-                    "typed ramp load-path child is missing"));
-            }
-        }
-        if ramp.attrs["lunco:visual:surface_length_m"] == ()
-            || !_near(ramp.attrs["lunco:visual:surface_length_m"],
-                _sysml_number(source, "rampSurfaceLengthM"), 0.002)
-            || ramp.attrs["lunco:visual:surface_width_m"] == ()
-            || !_near(ramp.attrs["lunco:visual:surface_width_m"],
-                _sysml_number(source, "rampSurfaceWidthM"), 0.002) {
-            findings.push(_finding("GRR-003-ramp-envelope", path,
-                "visual ramp metadata differs from the typed SysML envelope"));
-        }
-    }
     #{ok: findings.len() == 0, doc_id: doc_id, root: root,
       source_revision: source.source_revision, checks: checks.len(),
       failures: findings.len(), findings: findings,
@@ -2828,53 +2336,6 @@ fn payload_limit_live(doc_id, root, payload_kg) {
     result
 }
 
-/// Apply one command-limited ramp deployment edit to an open Editor document.
-/// This is a live typed edit, not a file rewrite. The caller must re-run
-/// `lint_live` after the deferred projection reports the new generation.
-fn apply_ramp_deployment(doc_id, edit_target, root, ramp_path, angle_rad, parent_gen) {
-    if doc_id == () || edit_target == () || root == () || ramp_path == () {
-        return #{ ok: false, error: "live ramp edit requires doc_id, edit_target, root, and ramp_path" };
-    }
-    if ramp_path != root + "/EgressRampPort"
-        && ramp_path != root + "/EgressRampStarboard" {
-        return #{ ok: false, error: "ramp_path is not one of the two Griffin egress ramps" };
-    }
-    let limit = ramp_command_check(angle_rad);
-    if !limit.ok { return limit; }
-
-    let before = lint(doc_id, root);
-    if !before.ok {
-        return #{ ok: false, error: "refusing edit: Griffin contract already fails", report: before };
-    }
-
-    let angle_deg = angle_rad * 180.0 / pi_value();
-    let result = cmd("ApplyUsdOps", #{
-        doc_id: doc_id,
-        parent_gen: parent_gen,
-        label: "Griffin command-limited ramp deployment",
-        ops: [
-            #{ SetRotate: #{
-                edit_target: edit_target,
-                path: ramp_path,
-                value: [0.0, 0.0, angle_deg],
-            }},
-            #{ SetAttribute: #{
-                edit_target: edit_target,
-                path: ramp_path,
-                name: "lunco:deployment_angle_rad",
-                type_name: "float",
-                value: angle_rad.to_string(),
-            }},
-        ],
-    });
-    #{
-        ok: result.ok == true,
-        accepted: result.ok == true,
-        edit: result,
-        validation_pending: result.ok == true,
-        next: "after projection, call griffin_requirements::lint_live(doc_id, root)",
-    }
-}
 
 
 // Shared quaternion evidence for installed solar panels, independent of the

@@ -10,8 +10,8 @@ fn remove_fill_plan(doc,root) {
 fn hardware_plan(doc,root) {
     let q=query("InspectUsdDocument",#{doc_id:doc,path:root});
     if !q.prim.exists {throw("Missing component");}
-    let original=if root=="/RootBearing" {"Structure"} else if root=="/SolarPanel" {"PanelFrame"} else {"RampStructure"};
-    let material=root+"/Looks/"+original;
+    if root!="/SolarPanel" {throw("Hardware finish replacement applies to the solar panel component");}
+    let material=root+"/Looks/PanelFrame";
     if query("QueryUsdPrim",#{doc_id:doc,path:material,attrs:[]}).type_name!="Material" {throw("Missing existing material");}
     let ops=[];let surfaces=[];
     for path in q.prim.children {

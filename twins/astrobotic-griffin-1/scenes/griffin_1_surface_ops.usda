@@ -205,12 +205,6 @@ def Xform "Griffin1SurfaceOps" (
             float inputs:piloted.connect = </Griffin1SurfaceOps/Lander.outputs:piloted>
             custom double outputs:flight_authority_gate = 0.0
         }
-        def "RampHingePort"
-        {
-        }
-        def "RampHingeStarboard"
-        {
-        }
         over "AttitudeReference" (
             doc = "Forward solar-bank +Z faces Sun azimuth during automatic descent. IMU thrust tilt retains priority; first pilot flight input disables heading hold through the GNC authority gate."
         )

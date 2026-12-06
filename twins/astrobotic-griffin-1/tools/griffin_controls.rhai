@@ -142,8 +142,8 @@ fn compact_rover_transfer_status(config) {
     let angular_speed=vlen(physics.angular_velocity_radps);
     let wheel_count=0;
     let front_count=0;let rear_count=0;let rear_supported_count=0;let fixed_count=0;let front_sum=vec3(0.0,0.0,0.0);let front_supported=[];
-    let ramp=find_path("/Griffin1SurfaceOps/Lander/CompactEgress");
-    let origin=world_pos3(ramp);let rotation=world_rotation_quat(ramp);let inverse=quat_inverse(rotation);
+    let egress=find_path("/Griffin1SurfaceOps/Lander/CompactEgress");
+    let origin=world_pos3(egress);let rotation=world_rotation_quat(egress);let inverse=quat_inverse(rotation);
     let inboard=qrot(rotation,vec3(1.0,0.0,0.0));
     let rear_inboard=-1.0e30;
     for station in ["FL","FR","RL","RR"] {
@@ -193,14 +193,10 @@ fn compact_rover_transfer_status(config) {
 
 fn show_mounted_rover_controls() {
     if !controls_visible() {return;}
-    if griffin_compact_egress::enabled() {
-        let text=if compact_tether_installed() {
-            "FLIP ATTACHED: DEPLOY FLIP prepares the tethers and starts deployment after landing."
-        } else {"FLIP ATTACHED: DETACH ROVER releases the adapter and keeps FLIP parked; this scene has no descent restraint."};
-        hint("griffin-controls",text);
-        return;
-    }
-    hint("griffin-controls", "FLIP ATTACHED: the payload adapter locks the rover to Griffin. Use OPEN RAMPS, wait for settlement, then DETACH ROVER. U opens ramps and F detaches while controlling Griffin; on FLIP, F runs/stops the route.");
+    let text=if compact_tether_installed() {
+        "FLIP ATTACHED: DEPLOY FLIP prepares the tethers and starts deployment after landing."
+    } else {"FLIP ATTACHED: DETACH ROVER releases the adapter and keeps FLIP parked; this scene has no descent restraint."};
+    hint("griffin-controls",text);
 }
 
 fn resolve(path, label) {
@@ -254,7 +250,6 @@ fn guidance_engagement_applied(enabled) {
 fn set_surface_action_buttons_for(gnc) {
     if !controls_visible() {return #{ok:true,visible:false};}
     let result = guided_hud_actions("griffin-controls", "griffin_surface_ops", "on_hud_action", [
-        #{id: "unfold_ramps", label: if griffin_compact_egress::enabled() {"FIXED EGRESS TRACKS"}else{"OPEN RAMPS  U"}, enabled: !griffin_compact_egress::enabled()},
         #{id: "release_rover", label: if compact_tether_installed() {"DEPLOY FLIP"}else{"DETACH ROVER"}, enabled: rover_attached()},
         #{id: "disconnect_tethers", label: "DISCONNECT TETHERS", enabled: compact_tether_installed() && compact_tether_disconnect_status().ok},
         #{id: "toggle_gnc",
@@ -271,28 +266,13 @@ fn set_surface_action_buttons_for(gnc) {
 fn show_touchdown_actions() {
     if !controls_visible() {return;}
     show_briefing();
-    if griffin_compact_egress::enabled() {
-        let text=if compact_tether_installed() {
-            "TOUCHDOWN CONFIRMED: F or DEPLOY FLIP starts tethered deployment. Manual drive unlocks after ground transfer and tether release."
-        } else {"TOUCHDOWN CONFIRMED: F or DETACH ROVER releases the adapter and keeps FLIP parked."};
-        hint("griffin-controls",text);
-        return;
-    }
-    hint("griffin-controls", "TOUCHDOWN CONFIRMED: U or OPEN RAMPS to lower both ramps. F detaches FLIP immediately.");
-    set_surface_action_buttons();
+    let text=if compact_tether_installed() {
+        "TOUCHDOWN CONFIRMED: F or DEPLOY FLIP starts tethered deployment. Manual drive unlocks after ground transfer and tether release."
+    } else {"TOUCHDOWN CONFIRMED: F or DETACH ROVER releases the adapter and keeps FLIP parked."};
+    hint("griffin-controls",text);
 }
 
-fn show_ramp_unfolding_actions() {
-    if !controls_visible() {return;}
-    hint("griffin-controls", "RAMP UNFOLDING: middle sections, toes, then deck hinges. F remains available.");
-    set_surface_action_buttons();
-}
 
-fn show_rover_release_actions() {
-    if !controls_visible() {return;}
-    hint("griffin-controls", "RAMPS SETTLED: F or DETACH ROVER detaches FLIP from the top deck.");
-    set_surface_action_buttons();
-}
 
 fn show_rover_release_pending() {
     if !controls_visible() {return;}
@@ -374,25 +354,6 @@ fn release_rover_brake() {
     })
 }
 
-// FLIP's steering architecture is a SysML-selected, authored assembly fact
-// (`lunco:steeringGeometry`). The mission verifies it before route control
-// instead of mutating USD while physics runs.
-fn configure_route_steering() {
-    let mode = griffin_spec::route_steering_mode();
-    if mode == () || mode == "" {
-        return #{ ok: false, error: "SysML missionSteeringMode is unavailable" };
-    }
-    let state = query("QueryUsdPrim", #{ path: rover_path(), attrs: ["lunco:steeringGeometry"] });
-    if state == () || state.ok == false {
-        return #{ ok: false, error: "authored FLIP steering geometry is unavailable" };
-    }
-    let geometry = state.attrs["lunco:steeringGeometry"];
-    if geometry != mode {
-        return #{ ok: false, error: "authored FLIP steering geometry " + geometry
-            + " does not match SysML " + mode };
-    }
-    #{ ok: true, mode: mode }
-}
 
 fn control_lander() {
     let target = resolve(lander_path(), "Griffin lander");

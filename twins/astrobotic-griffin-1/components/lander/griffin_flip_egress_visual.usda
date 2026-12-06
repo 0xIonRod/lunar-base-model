@@ -9,15 +9,29 @@ def Xform "World"
 {
     def Scope "Looks"
     {
-        def Material "Structure" (
-            prepend references = @./griffin_ramp_root_section_visual.usda@</RampSection/Looks/RampStructure>
-        )
+        def Material "Structure"
         {
+            token outputs:surface.connect = </World/Looks/Structure/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                token outputs:surface = ""
+                color3f inputs:diffuseColor = (0.55, 0.58, 0.62)
+                float inputs:metallic = 0.75
+                float inputs:roughness = 0.42
+            }
         }
-        def Material "Walking" (
-            prepend references = @./griffin_ramp_root_section_visual.usda@</RampSection/Looks/RampWalkingPlate>
-        )
+        def Material "Walking"
         {
+            token outputs:surface.connect = </World/Looks/Walking/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                token outputs:surface = ""
+                color3f inputs:diffuseColor = (0.025, 0.028, 0.033)
+                float inputs:metallic = 0.1
+                float inputs:roughness = 0.68
+            }
         }
         def Material "Webbing"
         {

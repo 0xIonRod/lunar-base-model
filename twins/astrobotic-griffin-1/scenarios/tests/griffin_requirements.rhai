@@ -2,7 +2,7 @@
 //
 // This test deliberately has no terrain, rover mission, or descent timeline.
 // It checks the composed lander wrapper itself, then exercises the pure payload
-// and ramp limiters at both sides of their boundaries. The same linter is used
+// limiter at both sides of its boundary. The same linter is used
 // against an open Editor document through griffin_requirements::lint_live().
 
 import "lunco://scripting/tools/sysml_requirements" as sysml_requirements;
@@ -260,32 +260,6 @@ fn _finish_audit(state) {
     constraint_evidence.push(constraint_boundary_evidence("GR-009-over-capacity",
         "GriffinFunctionalRequirements::gr009", max_payload + 0.001, max_payload,
         over_capacity, "fail"));
-
-    let max_ramp = griffin_requirements::max_ramp_command_rad();
-    let at_negative_ramp_limit = griffin_requirements::ramp_command_check(-max_ramp);
-    failures.push(expected(at_negative_ramp_limit.verdict == "pass",
-        "GRR-005 ramp limiter rejected the negative SysML ramp boundary"));
-    constraint_evidence.push(constraint_boundary_evidence("GRR-005-at-negative-limit",
-        "GriffinRampRequirements::grr005", -max_ramp, max_ramp,
-        at_negative_ramp_limit, "pass"));
-    let at_ramp_limit = griffin_requirements::ramp_command_check(max_ramp);
-    failures.push(expected(at_ramp_limit.verdict == "pass",
-        "GRR-005 ramp limiter rejected the positive SysML ramp boundary"));
-    constraint_evidence.push(constraint_boundary_evidence("GRR-005-at-positive-limit",
-        "GriffinRampRequirements::grr005", max_ramp, max_ramp,
-        at_ramp_limit, "pass"));
-    let over_negative_ramp_limit = griffin_requirements::ramp_command_check(-max_ramp - 0.000001);
-    failures.push(expected(over_negative_ramp_limit.verdict == "fail",
-        "GRR-005 ramp limiter accepted a command below the SysML ramp limit"));
-    constraint_evidence.push(constraint_boundary_evidence("GRR-005-below-limit",
-        "GriffinRampRequirements::grr005", -max_ramp - 0.000001, max_ramp,
-        over_negative_ramp_limit, "fail"));
-    let over_ramp_limit = griffin_requirements::ramp_command_check(max_ramp + 0.000001);
-    failures.push(expected(over_ramp_limit.verdict == "fail",
-        "GRR-005 ramp limiter accepted a command above the SysML ramp limit"));
-    constraint_evidence.push(constraint_boundary_evidence("GRR-005-above-limit",
-        "GriffinRampRequirements::grr005", max_ramp + 0.000001, max_ramp,
-        over_ramp_limit, "fail"));
 
     print("[griffin-requirements] structural_errors=" + report.structural.errors.len()
         + " source_constraint_results=" + constraint_evidence.len()

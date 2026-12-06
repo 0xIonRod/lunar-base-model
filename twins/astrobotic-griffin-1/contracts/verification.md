@@ -1,9 +1,3 @@
-**28 October architecture correction:** compact, steep FLIP egress tracks now
-replace the long folding banks in the vehicle. The legacy component and
-unfolding receipts below retain their historical scope. The new mounted geometry
-and release hold do not qualify tether payout or restrained descent; automatic
-egress remains inhibited pending that physical model.
-
 The [source paging repair receipt](../handover/griffin-source-pagination-2026-10-23.json)
 records complete reads of all 458 requirements and 53 verification cases with
 unchanged Rhai limits. The full composite audit now produces a structured FAIL
@@ -17,77 +11,16 @@ keeps source revisions and failed cases visible.
 
 # Griffin verification boundary
 
-The [landed ramp contact gate](griffin-ramp-contact-2026-10-23.md) adds actual
-cooked toe/terrain and deck-entry tire-corridor checks to the existing hinge
-settlement dwell. Its three production replays cover normal deployment and two
-authored contact faults; the receipt records 78 focused checks. Full loaded
-traversal and clean 60 FPS real-time acceptance remain open.
-
-The earlier [size, independent-track, RCS and waypoint review](griffin-fidelity-review-2026-10-23.md) passes 199 production checks: 54 integration, 40 stow, 16 toe geometry, 43 descent/deployment/waypoint, 31 RCS and 15 panel-contact checks. Four three-span wheel tracks fit terrain independently. Windowed manual opening also reaches all twelve hinge goals. This supersedes the installed equal-span and paired-track coupling checkpoints below; their results retain their original revision scope. Complete loaded rover traversal, flight dimensions and clean 60 FPS real-time acceptance remain open.
-
 The [solar collision repair](griffin-solar-collision-2026-10-23.md) adds
 59 frame/backplane stock colliders without filling the panel openings.
 Its native contact case passes 15 checks and the existing geometry case passes
 170 checks; the disabled-surface negative fails the two expected checks.
-Full landed rover interaction and ramp deployment remain separate gates.
+Full landed rover interaction remains a separate gate.
 
 The [22 October packaging checkpoint](griffin-integrated-packaging-review.md)
 records the installed vehicle geometry and focused verification. Earlier results
 below belong to their recorded revisions. Loaded-support physics, complete
 mission acceptance and the 60 FPS real-time target remain open.
-
-The [folded-ramp inspection](griffin-ramp-interference-2026-10-22.md) confirms
-source interference between all four middle tracks and their corresponding
-fixed transitions. Passing angle, panel or leg checks cannot accept this
-mechanism. Its provisional unequal-length, opposite-toe-sweep study has only
-sampled port-side box coverage; detailed geometry, complete deployment
-clearance and native loaded egress remain unqualified.
-
-The [detached root-section checkpoint](griffin-ramp-root-section-2026-10-23.md)
-qualifies its 2.149084054 m component geometry independently. Its 119-check
-gate includes native metric bounds; a 0.8 X-scale negative fixture fails that
-constraint. The [middle/fitting continuation](griffin-ramp-middle-section-2026-10-23.md)
-passes 119 checks for each saved root/middle component, including connected
-fitting envelopes and explicit structural PBR bindings; both shortened
-fixtures each fail exactly one constraint. The installed ramp source gate passes 1,257 checks after its
-observer recovers dimensions in the native cooking frame; flight stow passes
-272. These source checks do not close the installed interference above.
-
-The [toe and revised interface checkpoint](griffin-ramp-toe-section-2026-10-23.md)
-supersedes the earlier 120 mm lower fold candidate with an 80 mm offset.
-Root/middle/toe component gates pass 119/119/131 checks. The saved
-[two-bank packaging study](griffin-ramp-packaging-study-2026-10-23.md) has a
-50.319 mm conservative payload-path gap after between-sample motion allowance,
-plus native comparison of all 558 installed reference members. GVA-001 remains
-unmapped and unaccepted as a full integration case. The production vehicle's
-old mechanism, other obstacle clearances, loaded deployment and 60 FPS remain
-open; a static study cannot replace those checks.
-
-The later [raised root interface](griffin-raised-root-interface-2026-10-23.md)
-supersedes that candidate's fixed-bridge obstruction. The revised root passes
-127 production checks and its shortened-instance negative fails as required.
-Both banks pass 22,176 payload/bridge observations with between-sample motion
-allowance; minimum payload separation is 50.1168 mm, all four nominal seams
-measure 2 mm, and all 558 source-member comparisons pass. Root, fixture,
-FLIP and study preflights have zero errors/warnings. SysML validation retains
-153 existing warnings. The installed vehicle, complete obstacle clearance,
-loaded deployment/traversal and 60 FPS remain unaccepted.
-
-The [root bearing checkpoint](griffin-root-bearing-2026-10-23.md) installs
-four inboard housings and connected stems in the review fixture. Housing/root
-production gates pass 6/128 checks, and both shortened-instance negatives fail
-exactly one constraint. A conditional native geometry certificate passes 776
-root/housing/stem comparisons over any root angle; a 1 mm misalignment is
-rejected. This does not qualify middle/toe or loaded integration. The separate
-assembled runtime attempt panics at the native island owner and is reported
-locally to optimization. Asset preflight passes; runtime acceptance remains open.
-
-The [fixed-structure sweep](griffin-ramp-fixed-structures-2026-10-23.md) covers
-11,088 section/pose observations against 480 measured targets, including
-between-sample motion and the separate root mating prerequisites. A deliberate
-track obstruction is rejected. The two unmeasured antenna members and all
-moving-to-moving interfaces remain open; this does not accept GVA-001 or loaded
-deployment.
 
 The detached [FLIP airless wheel](flip-airless-wheel-2026-10-23.md) passes 62
 production checks for its source envelope, closed mesh architecture, four
@@ -583,7 +516,7 @@ shared Rust/Rhai evaluator executes the supported scalar constraint subset.
 
 ## Current executable slice
 
-- Payload capacity, ramp deployment range, bus and tank geometric checks, and
+- Payload capacity, bus and tank geometric checks, and
   FLIP suspension rest length now use reusable SysML constraints linked to
   their owning requirements.
 - The generic evaluator resolves requirement identity and accepts only a
@@ -593,7 +526,7 @@ shared Rust/Rhai evaluator executes the supported scalar constraint subset.
 - The authored requirement-check catalog and Planned/mission/process
   groupings are implementation metadata, not a runtime invocation trace.
   Current evidence consists of the structural and layout reports, per-part
-  observations, provenance record, and explicit payload/ramp constraint
+  observations, provenance record, and explicit payload constraint
   boundary evaluations. Those checks do not cover all requirements listed by
   `Verify_GriffinRequirements`.
 - Rhai still measures composed USD mesh topology, extents, face winding,
@@ -601,43 +534,20 @@ shared Rust/Rhai evaluator executes the supported scalar constraint subset.
   These measurements are provider observations; their geometry extraction,
   frame conversion, temporal sampling, and collection reductions are not yet a
   generic Rust provider surface.
-- The ramp geometry is owned by the replaceable Twin component and its SysML
-  child inventory. FLIP remains a separately sourced and loaded component.
+- The compact egress geometry is owned by its replaceable Twin component and
+  `GriffinFlipEgressStudy`. FLIP remains a separately sourced and loaded component.
 
 ## Geometry migration status
 
 The physical top deck uses eight hidden convex beam colliders following the
 SysML octagonal profile, and the central rover platform has a separate
 geometry-derived collider. Composed Editor readback passed profile, topology,
-and source-deviation checks. The render ramp uses two FLIP-aligned
-wheel tracks with an open centre, using the same wheel stations and track-width
-datum as the physical contact geometry.
+and source-deviation checks.
 
-GRR-012 uses the shared `QueryUsdPrims` Avian-cooked collider-geometry
-observation to measure, from one composed snapshot per side, minimum adapter
-overlap at every lateral cross-section, transition length, deck top-face step,
-and hinge seam gap. Aggregate AABB intersection cannot prove overlap on the
-clipped octagonal adapter profile. SysML owns the transition length needed to retain the
-required overlap across the full adapter width; interface tolerance is a
-separate datum. The new cooked-geometry path has compile evidence only; fresh
-Editor execution and readback remain pending. GRR-006 requires each physical
-track to be a convex mesh and checks its composed collision bounds and
-upper/lower toe vertices against the same SysML length, thickness, deployment
-angle, and FLIP track-width datums. A
-shared mechanical relation derives the miter run from thickness and deployment
-angle.
-GRR-010 checks both transformed toe edges against terrain; the top face is
-12.228605 m, the track centre is 5.19 m, the adapter top is 5.28 m, and the
-touchdown COM datum is 3.98 m. These remain explicit study values, not accepted
-supplier dimensions. The source changes still need typed Editor application,
-fresh composed readback on both sides, and deployed FLIP traversal with
-wheel-contact evidence. The separate octagonal tank-support perimeter remains
+The separate octagonal tank-support perimeter remains
 distinct from the outer deck collider.
 
-GRR-011 now owns the existing 95 kg ramp-body mass and (210, 34, 210) kg m²
-diagonal-inertia study values in SysML; its composed checks only confirm the
-builder uses that source. The values are not mass-properties acceptance. GR-021
-remains planned until center of mass and inertia are sourced and frame-checked
+GR-021 remains planned until center of mass and inertia are sourced and frame-checked
 for every dynamic body.
 
 ## Remaining acceptance boundary
@@ -652,7 +562,7 @@ for every dynamic body.
    contacts, and solver state to typed provider facts. Keep unavailable or
    stale samples inconclusive.
 4. Model configuration and temporal applicability in source before treating
-   a landing, ramp, detach, or FLIP egress run as acceptance evidence.
+   a landing, detach, or FLIP egress run as acceptance evidence.
 5. Capture a source revision, composed document generation, physics run
    configuration, observation time/frame, and evidence artifact identity in a
    single result package.
@@ -862,16 +772,6 @@ paths, braking heat and wheel/ground thermal response. The maintained shared
 mechanical regression has 46 checks including contact energy conservation and
 airborne isolation; native mechanics has 13 and drivetrain parity has 20.
 Evidence: `/tmp/griffin-native-heat-20261019/route-final.log`.
-
-### Griffin ramp opening — 23 October 2026
-
-The installed unequal-section mechanism passes 30 integration, 22 flight-stow,
-10 nominal-toe and 20 production post-landing deployment checks. Both banks
-settle after root clearance, middle opening, opposite toe opening and final
-terrain-fitted root lowering. See
-[the deployment repair contract](griffin-ramp-deployment-2026-10-23.md) and its
-portable receipt for exact evidence and executable provenance. This accepts
-opening only; rover traversal and the 60 FPS target remain separate gates.
 
 ## 28 October compact-ramp shading and manual release correction
 

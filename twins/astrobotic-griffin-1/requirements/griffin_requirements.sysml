@@ -62,27 +62,14 @@ package Griffin1Requirements {
         // the selected study anchor height, not a confirmed mission site.
         attribute landingTerrainDatumY : Real = .1787641942501068;
         attribute visualReviewGroundWidthM : Real = 36.0;
-        // Operator-selected five-point surface route, 2026-10-03.
-        // The estimated deployed ramp is now 5.397 m, rooted near X=1.90 m;
-        // at 27.83 degrees its tip is approximately X=6.67 m. Exit X=8.50
-        // reserves the 1.30 m rover half-envelope and 0.30 m arrival radius.
-        // All five datums share the port ramp's horizontal frame, captured
-        // once at the first egress command after landing. Survey/base points
-        // continue away from the lander and form a shallow turn rather than
-        // reversing from a yawed exit toward static scene-frame points.
-        // Rationale/evidence: owned 49820 reached the terrain exit at tick
-        // 8397, then the old world-frame X=13 survey gate drove FLIP back onto
-        // its ramp. These are relative demo gates, not geodetic destinations.
-        // The frame stays fixed if the lander subsequently moves.
-        // Intermediate survey gates use a guidance lead of one authored
-        // wheelbase into the next segment, capped at that segment's length.
-        // Their arrival circles and order remain unchanged; the final base
-        // point remains a stop. Rationale: trial 49820 cleared the ramp and
-        // first survey gate, then stalled 1.239 m from the 1.20 m second
-        // arrival circle while point guidance tried to park and steer there.
-        // This is a replaceable demo route policy, not flight guidance data. These are simulation mission choices,
-        // not a published Griffin site plan. Source: user scene-cleanup request
-        // and the ramp/FLIP dimensions in griffin-size-evidence.md.
+        // Five-point surface route. The approach and exit datums bracket the
+        // compact egress tracks; the survey and base points continue away from
+        // the lander in a shallow turn. All datums share the lander's horizontal
+        // frame, captured once at the first egress command after landing, and
+        // stay fixed if the lander moves. Intermediate survey gates use a
+        // guidance lead of one wheelbase into the next segment, capped at that
+        // segment's length; the final base point is a stop. These are
+        // simulation mission choices, not a published Griffin site plan.
         attribute surfaceRouteMarkerNames : GriffinSurfaceRouteMarkerName[5] =
             ("RoverRampApproach", "RoverRampExit", "RoverTarget1", "RoverTarget2", "BaseSite");
         attribute surfaceRouteMarkerX : Real[5] = (2.00, 8.50, 13.00, 22.00, 31.00);
@@ -199,7 +186,6 @@ package Griffin1Requirements {
         objective {
             verify GriffinFunctionalRequirements::gr001;
             verify GriffinFunctionalRequirements::gr002;
-            verify GriffinFunctionalRequirements::gr003;
             verify GriffinFunctionalRequirements::gr004;
             verify GriffinAssuranceRequirements::gr005;
             verify GriffinFunctionalRequirements::gr006;
@@ -207,20 +193,17 @@ package Griffin1Requirements {
             verify GriffinSimulationAccuracyRequirements::gr008;
             verify GriffinFunctionalRequirements::gr009;
             verify GriffinMechanicalRequirements::gr010;
-            verify GriffinMechanicalRequirements::gr011;
             verify GriffinMechanicalRequirements::gr012;
             verify GriffinAssuranceRequirements::gr013;
             verify GriffinAssuranceRequirements::gr014;
             verify GriffinVisualRequirements::gr015;
             verify GriffinVisualRequirements::gr016;
-            verify GriffinMechanicalRequirements::gr017;
             verify GriffinMechanicalRequirements::gr018;
             verify GriffinMechanicalRequirements::gr019;
             verify GriffinVisualRequirements::gr020;
             verify GriffinSimulationAccuracyRequirements::gr021;
             verify GriffinSimulationAccuracyRequirements::gr022;
             verify GriffinSimulationAccuracyRequirements::gr023;
-            verify GriffinMechanicalRequirements::gr024;
             verify GriffinMechanicalRequirements::gr025;
             verify GriffinFunctionalRequirements::gr026;
             verify GriffinSimulationAccuracyRequirements::gr027;

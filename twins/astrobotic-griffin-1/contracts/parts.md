@@ -6,14 +6,14 @@ reference or inherited substitute does not satisfy the contract when the
 canonical wrapper is hidden, empty, or mounted on the wrong datum.
 
 `../requirements/griffin_vehicle_assembly.sysml` now composes the bus, propulsion,
-seven engine visuals, four study tanks, four legs, three arrays, optional ramp
-assemblies, and the adapter interface. FLIP is a reference part that stays in
+seven engine visuals, four study tanks, four legs, three arrays, the compact
+egress tracks, and the adapter interface. FLIP is a reference part that stays in
 `vehicles/flip.usda`; its assembly is not nested into the Griffin asset. The
 graph still needs canonical identity migration and generated realization links.
 
 | Part | Required topology | Required geometry / physics | Known study requirement |
 |---|---|---|---|
-| `Griffin1` | component-owned octagonal bus, payload adapter, seven-engine propulsion, four-leg landing system, three Griffin-1 solar arrays, optional two ramps | Xform root with capacity, collision, status, and provenance metadata | Three panel instances occupy the forward face and both forward chamfers; their stations and support dimensions are visual-study values. Four visual tank assemblies are also a Twin study assumption |
+| `Griffin1` | component-owned octagonal bus, payload adapter, seven-engine propulsion, four-leg landing system, three Griffin-1 solar arrays, compact egress tracks | Xform root with capacity, collision, status, and provenance metadata | Three panel instances occupy the forward face and both forward chamfers; their stations and support dimensions are visual-study values. Four visual tank assemblies are also a Twin study assumption |
 | `GriffinBusComponent` | open octagonal frame, octagonal payload deck, lower service skirt, avionics, and a separate octagonal central tank-support perimeter | referenced component owns render geometry; the descent lander owns flight collision and mass | `GriffinVisualConfiguration` owns dimensions, stations, and appearance; the support perimeter has eight sides |
 | `GriffinBody` | `BodyCollisionProxy` and four side collision proxies | Hidden flight-body colliders; visible structure comes from `Bus` | Flight collider geometry remains a simulator study envelope |
 | `TopDeckBeamCollider0..7` | Eight hidden convex beams following the eight source-owned octagon edges | Enabled perimeter colliders; no hull closes the tank-support opening | Editor readback checks beam count, profile-derived dimensions, and collider state; dimensions remain a simulator study envelope |
@@ -25,9 +25,6 @@ graph still needs canonical identity migration and generated realization links.
 | `Nozzle` | `MainEngineCluster/Engine01..07`, each with a bell, throat, outer plume, hot core, local plume light and force actuator | Seven non-colliding bells; each applies its own engine's thrust at its station and shows its own plume | Seven main engines are public; bell contour and spacing remain study geometry |
 | `SolarPanelForward`, `SolarPanelFrontStarboard`, `SolarPanelFrontPort` | Each root references `components/lander/griffin_solar_panel_visual.usda`, with `Cells`, `Frame`, dividers, hinge, brackets, and links | Three independently oriented panels use paired bus rails; each installed width derives from its rail span and shared edge clearance | The lower clearance cutout, as-built outline, installation datums, mechanism limits, and electrical behavior require the controlled panel and interface definitions |
 | `LegPX/NX/PZ/NZ` | `Strut` and matching `PadPX/NX/PZ/NZ` | Positive mass body, visible strut, enabled pad collider | Four functional legs; dimensions and damping TBD |
-| `EgressRampPort/Starboard` | Three rigid ramp sections from the upper deck; each section has two source-aligned wheel tracks, an open centre, and two upper edge-rail segments | Positive-mass rigid sections; both geometry-derived track colliders enabled | Track stations follow FLIP wheel datums; dimensions and ramp kinematics remain study values |
-| `RampHingePort/Starboard` | Upper-deck hinge connects the lander body to the first ramp section | `PhysicsRevoluteJoint`, Z axis, angular drive; port limits −50°..+125°, starboard −125°..+50° | One source-owned 120° stow magnitude produces joint targets +120° port / −120° starboard, leaning 30° inward from vertical. The starboard mount also mirrors about Y. Nominal deployment targets are source-derived (approximately −28.31° / +28.31°); terrain fitting uses measured frames. |
-| `RampSectionHingePort/Starboard01/12` | Two serial inter-section pivots per ramp; track surfaces, rail segments, and hinge fittings remain aligned at each joint | Native driven `PhysicsRevoluteJoint` between adjacent rigid section bodies, ±180° limits | Both intermediate physical folds are 180° in transport and 0° when level; the −90° child-frame offset makes native targets +90° and −90° respectively. This shared unfolding sense remains unqualified |
 
 ## Canonical frame
 
@@ -36,9 +33,8 @@ The three solar-array instances occupy the forward face and both forward
 chamfers. Integration imagery informs appearance; this station assignment is
 the selected study layout. Their authored
 stations, dimensions, and support geometry are visual-study values, not a
-released flight installation. The optional egress ramps
-occupy opposite signed X sides. FLIP's nominal public path is direct top-deck
-egress; the ramp path is an alternate study branch. The four leg attachments occupy the broad signed X/Z faces, with each local +X
+released flight installation. The compact egress tracks lead off one deck edge.
+The four leg attachments occupy the broad signed X/Z faces, with each local +X
 axis rotated radially outward. The front leg aligns with the lower solar-panel
 opening; see the [packaging correction](griffin-integrated-packaging-review.md). Pads are below and farther outboard than their
 upper attachments; PX/NX/PZ/NZ remain stable instance IDs, not axial stations.
@@ -46,7 +42,7 @@ upper attachments; PX/NX/PZ/NZ remain stable instance IDs, not axial stations.
 ## Presentation component contracts
 
 The integrated Griffin vehicle composes Twin-local USDA assets so a bus, leg,
-panel, tank, ramp, engine bell, wheel, mast, or chassis can be replaced
+panel, tank, egress track, engine bell, wheel, mast, or chassis can be replaced
 independently through the runtime authoring tools.
 
 | Component asset | Stable child geometry | Policy |
@@ -57,11 +53,6 @@ independently through the runtime authoring tools.
 | `components/lander/griffin_tank_visual.usda` | MLI tank and three bands | horizontal gold tank study; render-only |
 | `components/lander/griffin_solar_panel_visual.usda` | frame, cells, dividers, hinge, paired brackets, paired support links | shared render-only component referenced by the three independently placed panel roots |
 | `components/lander/griffin_engine_bell_visual.usda` | bell, throat, expanding-volume outer plume and hot core, and a per-nozzle point light | referenced by each of the seven engines; gas field, metric observation bounds, and light output are connected to the shared Modelica photometry result; all geometry is render-only |
-| `components/lander/griffin_ramp_visual.usda` | three visual ramp sections, each with paired wheel tracks, upper rail segments and joint pins, deck-to-rail posts, underside beams, hinge barrel, and per-track treads | standalone preview asset; the integrated vehicle renders its articulated physical sections and does not mount a static duplicate |
-| `components/lander/griffin_ramp_section_visual.usda` | reusable full section with geometry-derived track collision, upper edge rails, rail pivot pins, supports, treads, beams, and hinge barrel | shared source section referenced by visual and physical ramp assemblies |
-| `components/lander/griffin_ramp_root_section_visual.usda` | detached 2.149084054 m root with regenerated paired tracks, rising trusses, beams, treads and named hinge datums | component-tested reconstruction prototype; not mounted in the vehicle; see [checkpoint](griffin-ramp-root-section-2026-10-23.md) |
-| `components/lander/griffin_ramp_middle_section_visual.usda` | detached 1.449084054 m middle with full-height lattice, root-fold tongue and lower toe-fold fork | independent 119-check gate; unmounted reconstruction; see [checkpoint](griffin-ramp-middle-section-2026-10-23.md) |
-| `components/lander/griffin_ramp_toe_section_visual.usda` | final section with the deployment-angle-derived toe bevel | inherits shared geometry and collision from the section source |
 | `components/rover/flip_chassis_visual.usda` | lower frame, equipment box, bumper, payload deck, service panel | four structural shapes provide visible chassis geometry and wheel-filtered rigid-body collision; the decorative service panel explicitly disables collision |
 | Shared `lunco://components/mobility/wheel.usda` and selected tire | wheel cylinder, tire material and dynamics | one geometry source per station; the simulator transfers its mesh to a physics-driven runtime render child |
 | `components/rover/flip_sensor_mast_visual.usda` | mast post, sensor head, antenna | front sensor silhouette; render-only |

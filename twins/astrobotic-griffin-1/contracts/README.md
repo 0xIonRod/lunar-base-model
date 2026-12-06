@@ -27,7 +27,6 @@ runtime discovers `tools/*.rhai` at the top level only.
 | `tools/griffin_propulsion_builder.rhai` | Twin authors | Executable main/RCS feed topology, propellant mass properties, force-actuator installation, and guidance authority. |
 | `tools/griffin_power_builder.rhai` | Twin authors | Electrical/thermal network assembly and source-owned Griffin/FLIP electrical ratings. |
 | `tools/griffin_assembly_support.rhai` | Twin authors | Shared composed-document reads, authoring identities, and typed plan diagnostics. |
-| `tools/griffin_surface_ramp_ops.rhai` | Twin authors | Source-targeted physical hinge command batches; mission sequencing and settlement remain in one scenario. |
 | `tools/griffin_surface_mission_report.rhai` | Twin authors | Bounded mission evidence and verdict construction from explicitly passed mission state. |
 | `components/**/*.usda` | Twin authors | Reusable component assets with explicit presentation or physical roles; no flight CAD/B-rep. |
 | composed USD | Editor / typed USD command bus | Own authored geometry, transforms, schemas, relationships, and metadata. |
@@ -83,7 +82,7 @@ Run the runtime suite through the task's owned production session using
 Session identity, scene revision, and the resulting verdict belong to the run.
 The authored check catalog and Planned/mission/process groupings are status
 metadata, not execution receipts. A green result covers only the structural,
-layout, part, provenance, and explicit payload/ramp boundary observations
+layout, part, provenance, and explicit payload boundary observations
 emitted by that run; it does not imply that all requirements in the aggregate
 verification objective passed.
 

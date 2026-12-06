@@ -15,13 +15,6 @@ The current structural visual gate passes all **134 checks** after updating
 the review layer to the source-selected native WESL terrain shader. This
 checks authored geometry and topology; it does not qualify ramp appearance.
 
-The user rejected the ramp appearance. The [ramp analysis](griffin-ramp-visual-analysis-2026-10-22.md)
-confirms that the current root sections flare outward, while the supplied
-photograph shows inward stowage. Their approximately 6.36 m outer-end span
-makes the 3.60 m bus look small. Body resizing is not established by that
-reference. Ramp visual acceptance remains open; component conformance passes
-below do not override this finding. No ramp geometry was changed in that analysis.
-
 ## Current Griffin authoring checkpoint
 
 The physics errors are handed to the optimization worktree in

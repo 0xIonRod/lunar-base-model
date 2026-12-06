@@ -88,7 +88,7 @@ and rear-wheel bridles; the disconnect command removes their view. The visual
 adapter reads the six Modelica routing coordinates for each visual refresh.
 The scenario prepares the authored anchor and guide points in local coordinates
 at startup. The solver and ribbon view share their projection through the live
-lander, ramp and wheel poses. While waiting for deployment, it reuses the two
+lander, compact-track and wheel poses. While waiting for deployment, it reuses the two
 published ribbons when all four poses, all six routing coordinates and both
 applied curve revisions match. Clearing a ribbon or moving the mechanism
 causes the view to publish again. In the landed tracking view, run the
@@ -158,10 +158,10 @@ aimed at the rover. See the [CAD acceptance receipt](contracts/flip-cad-runtime-
 for motion, braking, panel/EPS, reload and avatar movement checks.
 
 While FLIP is mounted on Griffin, the payload adapter prevents independent
-driving. The compact tracks are fixed: there is no long-ramp unfolding action.
+driving. The compact egress tracks are fixed.
 Use F / DETACH ROVER for manual adapter release. Tether restraint is not simulated.
 Standalone driving remains available in `scenes/flip_cad_drive.usda` using W/S,
-A/D and Space. Older folding-ramp fixtures retain their historical controls.
+A/D and Space.
 
 The FLIP solar-panel card provides **OPEN SOLAR PANEL** and **STOW SOLAR PANEL**
 in View. Both use the existing Modelica deployment controller and native hinge;
@@ -180,7 +180,7 @@ The Griffin deck datum is 2.119999885559082 m. The CAD payload root is 0.70 m
 above it; its adapter anchor is `(0, -0.7, 0)`. The mission retains the
 172.483-degree lander heading. Mounted FLIP is yawed 90 degrees relative to it
 (82.483 degrees) so its -Z forward points along the port egress rails; the
-payload joint has the matching attachment rotation. Full landing, release and ramp traversal
+payload joint has the matching attachment rotation. Full landing, release and track traversal
 remain a separate mission acceptance gate; subsystem passes do not qualify it.
 
 ## Griffin model correctness
@@ -196,57 +196,28 @@ See [the 2026-10-21 Griffin audit](contracts/griffin-model-audit-2026-10-21.md)
 for the reference comparison, production checks and remaining fidelity gaps.
 The [earlier 22 October checkpoint](contracts/griffin-model-audit-2026-10-22.md)
 records the original 35-case registry cohort (31 passes), subsequent focused
-checks, and the physics, ramp-appearance and performance findings at that revision.
-The current native ramp drive-control interface is available in
-[LunCoSim USD commit d389c12f1](https://github.com/LunCoSim/lunco-sim/commit/d389c12f1).
-The [ramp visual analysis](contracts/griffin-ramp-visual-analysis-2026-10-22.md)
-records the original outward-stow mismatch against the supplied reference.
+checks, and the physics, appearance and performance findings at that revision.
 The later [integrated packaging correction](contracts/griffin-integrated-packaging-review.md)
-widens the bus to an estimated 4.50 m, reconstructs a compact FLIP, folds the
-ramps 30° inward from vertical and aligns the legs with the solar openings.
+widens the bus to an estimated 4.50 m, reconstructs a compact FLIP and aligns
+the legs with the solar openings.
 Its screenshot and native static-clearance receipts document this bounded
 visual checkpoint; loaded deployment, flight dynamics and 60 FPS real-time
 acceptance remain open.
 The [interface and internal battery review](contracts/griffin-interface-validation-2026-10-22.md)
 records the subsequent correction of the protruding battery case, explicit
 visual collision roles, and clean mounted USD preflight. It preserves the
-wider bus, inward ramps and leg/panel alignment from the packaging checkpoint.
+wider bus and leg/panel alignment from the packaging checkpoint.
 The [FLIP chassis finish review](contracts/griffin-chassis-finish-2026-10-22.md)
 adds source-owned pale and silver PBR finishes, a 42-check component gate,
 and a bounded rendering diagnostic. Wheel and panel fidelity remain open.
 That review also records the integrated optimization IMU repair: the original
-267-check acceleration gate passes at its unchanged norm limit. Loaded landing,
-ramp deployment and clean full-mission performance remain open.
-The [folded-ramp inspection](contracts/griffin-ramp-interference-2026-10-22.md)
-confirms that the saved middle tracks intersect their fixed transitions.
-Its unequal-length, opposite-toe-sweep candidate is a design study awaiting
-complete clearance/runtime verification. The first [detached root section](contracts/griffin-ramp-root-section-2026-10-23.md)
-is now authored and component-tested at 2.149084054 m. It is not mounted in
-the vehicle; the installed mechanism still has the recorded interference. The
-[shorter middle and connected hinge fittings](contracts/griffin-ramp-middle-section-2026-10-23.md)
-now pass their separate component gates. The [toe and revised lower fold](contracts/griffin-ramp-toe-section-2026-10-23.md)
-also pass their component gates. The saved [two-bank packaging fixture](contracts/griffin-ramp-packaging-study-2026-10-23.md)
-assembles all three unequal sections and visible fixed bridges. The
-[raised root interface](contracts/griffin-raised-root-interface-2026-10-23.md)
-now passes 22,176 payload/bridge observations through the full sampled path,
-including between-sample motion allowance. The nominal walking seam measures
-2 mm; minimum certified payload separation is 50.1168 mm. The revised root
-passes 128 production checks. Open `tests/griffin_ramp_packaging.usda` for
-this saved static review.
-The later [root bearing checkpoint](contracts/griffin-root-bearing-2026-10-23.md)
-installs four bored inboard housings and connected stems, with 776 conservative
-root mating comparisons and a passing standalone housing gate.
-The [fixed-structure sweep](contracts/griffin-ramp-fixed-structures-2026-10-23.md)
-extends the path study to 480 measured fixed-pose targets across 11,088
-observations, with explicit between-sample allowance and obstruction rejection.
-The dish, feed arm and moving-to-moving interfaces remain outside that result.
-The production vehicle still contains the earlier mechanism. Full obstacle
-clearance, native loaded deployment and clean 60 FPS remain open.
+267-check acceleration gate passes at its unchanged norm limit. Loaded landing
+and clean full-mission performance remain open.
 The detached [airless wheel component](contracts/flip-airless-wheel-2026-10-23.md)
 now reconstructs Venturi's cable/spring wheel architecture and passes 62
 production checks. Its four installed render roots now pass 129 authored
 wheel checks, with mechanical fields and wiring preserved. Native roll,
-windowed appearance and the enlarged ramp payload study remain unaccepted;
+windowed appearance remain unaccepted;
 the [installation checkpoint](contracts/flip-wheel-install-2026-10-23.md)
 records an Editor projection defect separately.
 The seven-engine/four-leg configuration is source-backed; current metric
@@ -347,9 +318,9 @@ Sources:
 | scenes/griffin_1_editor.usda | Clean derived headful Editor scene containing only the Griffin lander reference |
 | vehicles/griffin_1.usda | Canonical integrated Griffin study lander composing the LunCoSim descent model and Griffin components |
 | vehicles/flip.usda | Canonical FLIP study vehicle with mobility, chassis collision geometry, referenced visual components, EPS, and thermal networks |
-| components/lander/ | Griffin bus, landing-leg visuals and dynamics, body collision geometry, tanks, panels, bells, and ramps |
+| components/lander/ | Griffin bus, landing-leg visuals and dynamics, body collision geometry, tanks, panels, bells, and compact egress tracks |
 | components/rover/ | Twin-local visual components for chassis, wheels, mast, and solar array |
-| behaviors/griffin_1_flip_patrol.btxml | Griffin-local route tree targeting the deck approach, ramp exit, waypoints, and base site |
+| behaviors/griffin_1_flip_patrol.btxml | Griffin-local route tree targeting the deck approach, egress exit, waypoints, and base site |
 | environments/south_pole_surrogate.usda | DEM-backed NOBILE03 South-Pole environment |
 | .cache/terrain/nobile03/ | Generated artifact bundle, reproduced by the native manifest recipe |
 | docs/terrain-assets.md | Native manifest recipe, cache verification, and source provenance |
@@ -393,19 +364,17 @@ Sources:
 | requirements/flip_chassis_requirements.sysml | Chassis-owned SysML v2 requirements and verification case |
 | requirements/flip_wheel_requirements.sysml | Wheel-owned SysML v2 requirements and verification case |
 | requirements/flip_sensor_power_requirements.sysml | Sensor/power-owned SysML v2 requirements and verification case |
-| requirements/griffin_ramp_requirements.sysml | Requirements of the retired twelve-hinge ramp installation; the general requirements lint still reads its dimensions and constraints |
 | twin.toml `[verification]` | Single registry binding each qualified SysML verification to its Twin scene, Rhai observer, and verdict channel |
 | contracts/ | Part contracts, verification boundary, standards/gap audit, and typed authoring procedure |
 | contracts/implementation_gaps.md | SysML standards alignment, workaround inventory, Rust/Editor feature gaps, and Griffin migration order |
 | contracts/verification.md | Active verification boundary, current constraint slice, and open physical-interface evidence gap |
 | tools/griffin_spec.rhai | Rhai compatibility projection of limits read from the SysML source |
-| tools/griffin_requirements.rhai | Stable public contract API, visual-only and physical part/layout audits, payload/ramp gates, and typed live-edit gate |
+| tools/griffin_requirements.rhai | Stable public contract API, visual-only and physical part/layout audits, payload gates, and typed live-edit gate |
 | tools/check_landing_determinism.sh | Twin-local two-process harness comparing the Rhai landing trial at a fixed SI clock |
 | tools/griffin_propulsion_builder.rhai | Main-engine and RCS assembly, feed topology, propellant mass properties and actuator plans |
 | tools/griffin_power_builder.rhai | Electrical and thermal network assembly and source-derived ratings |
 | tools/griffin_visual_builder.rhai | Presentation geometry, materials, collision proxies and exhaust rendering |
 | tools/griffin_controls.rhai | Twin-local possession, handoff, and control briefing helpers |
-| tools/griffin_surface_ramp_ops.rhai | SysML-targeted atomic ramp hinge command batches |
 | tools/griffin_surface_mission_report.rhai | Bounded mission event trace, phase failure evidence, and final verdict |
 | assets/models/LunCo/Actuation/SignedTorqueAllocator.mo | Reusable signed X/Y/Z RCS torque-to-valve allocator selected through the Griffin USD source-asset contract |
 | ../../requirements/griffin-lander.md | Human-readable requirement IDs, provenance, and executable-check traceability |
@@ -492,8 +461,8 @@ focused visual check, and one Rhai/SysML gate before moving on. The Twin
 `griffin_visual_builder` library is a dry-plan and typed-apply facade; use its
 component-scoped entry points for the current task rather than applying a whole
 vehicle recipe. Each operation is journaled and saved through the Editor; never
-rewrite scene or component USDA text by hand. Ramp geometry and FLIP wheel-path
-verification remain tied to their shared SysML interface datums.
+rewrite scene or component USDA text by hand. FLIP wheel-path verification
+remains tied to its shared SysML interface datums.
 
 The combined `scenes/griffin_flip_visual.usda` review scene uses a visible,
 non-colliding square `Ground/FlatReviewSurface` Plane at the local zero datum.
@@ -528,7 +497,7 @@ The PATH change is process-local and does not change the repository.
 
 ### Parse/lint the Twin files
 
-    .\target\debug\luncosim.exe --validate twins\astrobotic-griffin-1\requirements\griffin_requirements.sysml twins\astrobotic-griffin-1\requirements\griffin_lander_requirements.sysml twins\astrobotic-griffin-1\requirements\flip_requirements.sysml twins\astrobotic-griffin-1\requirements\griffin_ramp_requirements.sysml twins\astrobotic-griffin-1\requirements\moonbase_project_requirements.sysml twins\astrobotic-griffin-1\vehicles\griffin_1.usda twins\astrobotic-griffin-1\vehicles\flip.usda twins\astrobotic-griffin-1\environments\south_pole_surrogate.usda twins\astrobotic-griffin-1\scenarios\griffin_1_surface_ops.rhai twins\astrobotic-griffin-1\scenarios\tests\griffin_lander_requirements.rhai twins\astrobotic-griffin-1\scenarios\tests\flip_requirements.rhai twins\astrobotic-griffin-1\scenarios\tests\griffin_ramp_requirements.rhai twins\astrobotic-griffin-1\tools\griffin_controls.rhai
+    .\target\debug\luncosim.exe --validate twins\astrobotic-griffin-1\requirements\griffin_requirements.sysml twins\astrobotic-griffin-1\requirements\griffin_lander_requirements.sysml twins\astrobotic-griffin-1\requirements\flip_requirements.sysml twins\astrobotic-griffin-1\requirements\moonbase_project_requirements.sysml twins\astrobotic-griffin-1\vehicles\griffin_1.usda twins\astrobotic-griffin-1\vehicles\flip.usda twins\astrobotic-griffin-1\environments\south_pole_surrogate.usda twins\astrobotic-griffin-1\scenarios\griffin_1_surface_ops.rhai twins\astrobotic-griffin-1\scenarios\tests\griffin_lander_requirements.rhai twins\astrobotic-griffin-1\scenarios\tests\flip_requirements.rhai twins\astrobotic-griffin-1\tools\griffin_controls.rhai
 
 All supported source files listed above must report OK; `.btxml` is intentionally
 omitted because the current generic validator does not yet support that
@@ -585,8 +554,7 @@ ownership, so an inherited substitute cannot hide a hidden Griffin wrapper. Use
 `griffin_requirements::layout_report_live(doc_id, "/Griffin1")` for exact
 inventory, signed-side placement, symmetry, body-shape, leg-attachment, and
 legacy-proxy checks. Use
-`payload_limit_live` before accepting a payload load and
-`apply_ramp_deployment` for a command-limited typed ramp edit. The full
+`payload_limit_live` before accepting a payload load. The full
 active/planned requirement matrix is in `contracts/checks.md`; planned checks
 are intentionally not represented as passing. Re-run
 `lint_live` after the projection advances; do not close or reload the document
@@ -609,7 +577,7 @@ The fixtures deliberately load one vehicle at a time, while each registered
 observer scopes its checks to one component. A component gate is not replaced
 by the combined visual gate: it is the evidence that a bus, leg set, engine
 cluster, tank set, solar array, chassis, wheel set, sensor/power assembly,
-lander, rover, or ramp can be reviewed and diagnosed independently.
+lander or rover can be reviewed and diagnosed independently.
 
 ### Check landing divergence
 
@@ -667,7 +635,7 @@ FLIP wheel stations and their component visuals live in `vehicles/flip.usda`;
 the typed station identities and dimensions come from FlipRover SysML.
 
 Assembly identities are read from typed SysML enumerations (`landingLegInstances`,
-`tankInstances`, `rampInstances`, `solarArrayInstances`, and
+`tankInstances`, `solarArrayInstances`, and
 `mainEngineInstances`) at test time. FLIP's own wheel identities remain owned
 by its source model.
 This keeps the component decomposition and the requirement source aligned
@@ -679,7 +647,7 @@ and frame.
 For the render-only Editor document, use
 `griffin_requirements::visual_report_live(doc_id, "/Griffin1")`. It reports the
 authored document generation, Edit perspective, SysML source revision,
-component roots, leg/panel station transforms, and ramp load-path children.
+component roots and leg/panel station transforms.
 The physical `lint_live`/`layout_report_live` functions remain intentionally
 separate because the render document does not own flight mass or colliders.
 
@@ -689,11 +657,11 @@ That report validates the Twin SysML source set and checks for the selected
 SysML constraint subset; Rhai binds composed observations and still owns
 structural predicates whose generic USD-provider migration remains open.
 The report distinguishes the authored requirement-check catalog from results
-actually measured in this run. Payload and ramp boundary rows use their
+actually measured in this run. Payload boundary rows use their
 focused SysML verification cases. The current suite checks every registered manifest component
 individually, verifies the relational layout report, executes the Moon Base SI
 metric/metres/Y-up contract, validates the metres/Y-up policy catalog, and
-exercises both sides of the payload and ramp limiter boundaries. These results
+exercises both sides of the payload limiter boundary. These results
 do not imply that every requirement in the catalog was verified. Run it
 through the already-running headful session with
 the `RunScenario`/`RunRhai` API path; do not launch a second simulator just to
@@ -753,12 +721,8 @@ The current stable boundary demonstrates:
    panel component. Their installed widths derive from ordered bus-rail pairs;
    stations and supports remain visual-study values. The four-tank set is
    also a Twin study assumption, not published flight configuration data.
-   The wrapper includes a top-deck adapter and two optional ramps with paired
-   rails. Six standard fixed joints lock the ramp sections in their transport
-   pose. The authored deployment sequence releases each source-paired middle,
-   toe and root latch immediately before commanding that section; a full
-   scene reload restores them. Missing latch topology ends deployment with
-   a diagnostic. Geometry, mass properties, and mechanism details remain non-flight
+   The wrapper includes a top-deck adapter and the fixed compact egress
+   tracks. Geometry, mass properties, and mechanism details remain non-flight
    surrogates.
 6. The canonical FLIP vehicle uses the public four-wheel skid-steer
    architecture (fixed-axis wheels, independent left/right drive) with chassis
@@ -770,21 +734,14 @@ The current stable boundary demonstrates:
    resistance.
 7. The surface environment uses a typed `LunCoTerrainAPI`/DEM layer wired to
    the processed LROC NOBILE03 crop; the old flat `Ground` fixture is inactive.
-8. The Rhai task tree expresses descent event waits, the selected direct-deck or
-   optional-ramp egress path, adapter-joint release, and a post-release
-   surface-transit → base-site route.
-   The close-spaced transit and base-arc route targets are authored to keep the
-   current four-wheel proxy on a feasible turn path. Ramp approach and ramp
-   exit remain authored route actions, but are not used as pre-release mission
-   gates because an attached payload can own those sensors.
+8. The Rhai task tree expresses descent event waits, adapter-joint release on
+   an explicit operator request, and the tethered compact-track egress before
+   manual drive.
 
-The active scene now keeps FLIP on a scene-level fixed top-deck adapter joint
-during descent, confirms the authored egress path, then removes the live
-adapter joint before the rover route begins.
-Fixed-joint cargo is prevented from consuming route sensors before that
-release. The ramps span the deck datum to the terrain plane and carry paired
-edge rails. Astrolab's public material describes direct top-deck egress, so the
-ramp branch is an optional Griffin study assumption rather than a FLIP ICD.
+The active scene keeps FLIP on a scene-level fixed top-deck adapter joint
+during descent and removes the live adapter joint on the explicit release
+request. Fixed-joint cargo is prevented from consuming route sensors before that
+release.
 Both the review composition and test fixtures reference the canonical
 `vehicles/flip.usda` vehicle.
 The generic joint regression and the isolated FLIP adapter release now pass:
@@ -808,7 +765,7 @@ The mission scenarios also declare exact event subscriptions, so high-rate
 collision pulses are not repeatedly entered into their Rhai `on_event` hooks.
 
 The former compound-child contact limitation is superseded by the saved native
-landing, articulated-ramp and solar-stock contact results. The current
+landing and solar-stock contact results. The current
 [reconstruction basis](../../research/griffin_1_vehicle_spec.md) separates public
 hardware evidence from study parameters and historical configurations. The
 [complete review](contracts/griffin-complete-review-2026-10-23.md) records current
@@ -868,8 +825,8 @@ delivers native window events and releases every test key before returning.
 fresh scene reload while mission guidance is still active after detachment.
 Open the exact scene document and add a transient waypoint through the route
 editor. Attach the observer to `CameraTrack` with the waypoint's absolute
-`point_path` as a launch parameter, then request normal ramp unfolding and
-rover release after touchdown. It checks HUD start/stop, 120 ticks of disabled
+`point_path` as a launch parameter, then request rover release after
+touchdown. It checks HUD start/stop, 120 ticks of disabled
 guidance, and native W press/release without another possession.
 
 The controls are a study interface, not a claim about the flight command
@@ -923,17 +880,6 @@ to 50 mm, estimates spring stiffness and damping from the linkage's 3.27427
 nominal leverage, and rejects plans that reach the triangle-closure limit.
 The analytical basis and uncertainty are recorded in the landing-leg SysML
 and `requirements/griffin-size-evidence.md`.
-
-The owned fixed-clock diagnostic with these estimates detected touchdown at
-155.216667 s and guidance handoff at 155.316667 s. Middle-ramp unfolding began
-about two seconds later, followed by a physics escape and failed middle-section
-settlement. The 200 s run ended NO-VERDICT on the stability channel: its original
-observer missed the short touchdown pulse between ten-tick samples. The observer
-now latches the source-scoped qualified touchdown event as well as sampled state.
-Neither the revised observer's full horizon nor deployed-ramp stability/egress
-is accepted. Next investigation must inspect the measured unfolding sweep and
-collision pairs; disabling collision or weakening settlement limits would not
-resolve the mechanism fault.
 
 Landing gear collision geometry is derived from its composed Cube/Cylinder
 members by `griffin_visual_builder::landing_gear_collision_plan`. Moving braces,

@@ -118,38 +118,6 @@ def Xform "GriffinFlipVisual" (
         {
             bool physics:rigidBodyEnabled = false
         }
-        def "EgressRampPort"
-        {
-            bool physics:rigidBodyEnabled = false
-            def "MiddleSection"
-            {
-                bool physics:rigidBodyEnabled = false
-                def "ToeSection"
-                {
-                    bool physics:rigidBodyEnabled = false
-                }
-            }
-        }
-        def "TransitionPlatePort"
-        {
-            bool physics:rigidBodyEnabled = false
-        }
-        def "EgressRampStarboard"
-        {
-            bool physics:rigidBodyEnabled = false
-            def "MiddleSection"
-            {
-                bool physics:rigidBodyEnabled = false
-                def "ToeSection"
-                {
-                    bool physics:rigidBodyEnabled = false
-                }
-            }
-        }
-        def "TransitionPlateStarboard"
-        {
-            bool physics:rigidBodyEnabled = false
-        }
         def "LegPX_Spring"
         {
             bool physics:jointEnabled = false
@@ -163,62 +131,6 @@ def Xform "GriffinFlipVisual" (
             bool physics:jointEnabled = false
         }
         def "LegNZ_Spring"
-        {
-            bool physics:jointEnabled = false
-        }
-        def "RampHingePort"
-        {
-            bool physics:jointEnabled = false
-        }
-        def "RampHingeStarboard"
-        {
-            bool physics:jointEnabled = false
-        }
-        def "RampSectionHingePort01"
-        {
-            bool physics:jointEnabled = false
-        }
-        def "RampSectionHingePort12"
-        {
-            bool physics:jointEnabled = false
-        }
-        def "RampSectionHingeStarboard01"
-        {
-            bool physics:jointEnabled = false
-        }
-        def "RampSectionHingeStarboard12"
-        {
-            bool physics:jointEnabled = false
-        }
-        def "RampTransitionJointPort"
-        {
-            bool physics:jointEnabled = false
-        }
-        def "RampTransitionJointStarboard"
-        {
-            bool physics:jointEnabled = false
-        }
-        def PhysicsFixedJoint "RampFlightLatchPortRoot"
-        {
-            bool physics:jointEnabled = false
-        }
-        def PhysicsFixedJoint "RampFlightLatchStarboardRoot"
-        {
-            bool physics:jointEnabled = false
-        }
-        def PhysicsFixedJoint "RampFlightLatchPortMiddle"
-        {
-            bool physics:jointEnabled = false
-        }
-        def PhysicsFixedJoint "RampFlightLatchPortToe"
-        {
-            bool physics:jointEnabled = false
-        }
-        def PhysicsFixedJoint "RampFlightLatchStarboardMiddle"
-        {
-            bool physics:jointEnabled = false
-        }
-        def PhysicsFixedJoint "RampFlightLatchStarboardToe"
         {
             bool physics:jointEnabled = false
         }

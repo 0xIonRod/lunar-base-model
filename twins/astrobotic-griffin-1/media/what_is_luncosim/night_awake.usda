@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    defaultPrim = "NightMeasure"
+    upAxis = "Y"
+    metersPerUnit = 1.0
+    doc = "What-is-LunCoSim film, awake case (night load 50 W). Measurement stage for the night graphs: only the FlipNightFilm Modelica program, no terrain, rover or lights, so the native graph HUD can be stepped and captured quickly."
+)
+
+def Xform "NightMeasure"
+{
+    def Xform "FilmNight" (
+        prepend apiSchemas = ["LunCoProgramAPI"]
+    )
+    {
+        uniform token info:implementationSource = "sourceAsset"
+        uniform asset info:sourceAsset = @twin:/media/flip_first_night/FlipNightFilm.mo@
+        uniform token info:sourceAsset:subIdentifier = "FlipNightFilm.Parked"
+        double inputs:run = 1.0
+        double inputs:sleepLoad = 50.0
+        double outputs:charge_percent = 75.35
+        double outputs:day = 1.0
+        double outputs:heater_w = 0.0
+        double outputs:energy_wh = 4686.0
+        double outputs:outside_k = 189.4
+        double outputs:pack_k = 284.2
+    }
+}

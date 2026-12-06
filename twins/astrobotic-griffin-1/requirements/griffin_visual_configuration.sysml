@@ -4,6 +4,7 @@ package GriffinVisualConfigurationRequirements {
     private import ScalarValues::Boolean;
     private import VectorValues::CartesianThreeVectorValue;
     private import VectorValues::CartesianVectorValue;
+    private import FlipRequirements::FlipRover;
 
     /* Semantic aliases over the standard SysML Cartesian three-vector type.
      * The names distinguish point, unit-direction, and size roles while the
@@ -23,10 +24,6 @@ package GriffinVisualConfigurationRequirements {
     }
     enum def GriffinBodyProfile {
         OctagonalOpenFrame;
-    }
-    enum def GriffinRampReviewState {
-        Stowed;
-        Deployed;
     }
     enum def GriffinFrameRailNode {
         FrameRailFrontPort;
@@ -56,8 +53,6 @@ package GriffinVisualConfigurationRequirements {
         PayloadSupportRear;
         PayloadCrossmemberAcrossX;
         PayloadCrossmemberAcrossZ;
-        RampSharedShaftPort;
-        RampSharedShaftStarboard;
     }
     enum def GriffinTankInstanceName {
         TankPX;
@@ -76,14 +71,6 @@ package GriffinVisualConfigurationRequirements {
         SolarPanelFrontStarboard;
         SolarPanelFrontPort;
     }
-    enum def GriffinRampInstanceName {
-        EgressRampPort;
-        EgressRampStarboard;
-    }
-    enum def GriffinRampHingeInstanceName {
-        RampHingePort;
-        RampHingeStarboard;
-    }
     enum def GriffinReviewCameraName { VisualCamera; }
     enum def GriffinReviewLanderName { Griffin1; }
     enum def UsdGeomPurpose { Render; Proxy; Guide; }
@@ -100,7 +87,12 @@ package GriffinVisualConfigurationRequirements {
     part def GriffinVisualConfiguration {
         attribute configuration : GriffinReviewConfiguration = "LandedPolarSideArrays";
         attribute bodyProfile : GriffinBodyProfile = "OctagonalOpenFrame";
-        attribute rampState : GriffinRampReviewState = "Stowed";
+
+        /* Payload-deck wheel tracks: FLIP's wheel width plus a 0.15 m clearance
+         * on each side. Derived from the source width rather than rounded, since
+         * .28 + 2*.15 can differ from a literal .58 in f64 arithmetic. */
+        attribute payloadDeckWheelClearanceM : Real = 0.15;
+        attribute payloadDeckTrackWidthM : Real = FlipRover::wheelWidthM + 2.0 * payloadDeckWheelClearanceM;
 
         /* Canonical assembly frame: SI metres, Y-up, right-handed. */
         attribute origin : Position = (0.0, 0.0, 0.0);
@@ -135,11 +127,9 @@ package GriffinVisualConfigurationRequirements {
          * requirements/griffin-size-evidence.md. NASA MSS 2024, slide 8
          * (https://ntrs.nasa.gov/citations/20240004236) labels the older
          * VIPER-configured vehicle envelope 4.5 m by 2.0 m, not its bus.
-         * The former 80% reduction to 3.6 m crowded FLIP and left the diagonal
-         * array faces roughly 0.55 m outside the frame. The 2026-10-22 visual
-         * reconstruction uses a 4.5 m bus span and correspondingly outboard
-         * ramp bearings. This is a packaging estimate selected with the
-         * operator, not a reinterpretation of the historical overall label as
+         * The visual reconstruction uses a 4.5 m bus span, which keeps FLIP and
+         * the diagonal array faces inside the frame. This is a packaging
+         * estimate selected with the operator, not a reinterpretation of the historical overall label as
          * a measured current bus dimension.
          * Current hardware photo https://www.astrobotic.com/griffin-1-lunar-lander-unveiled-ahead-of-environmental-testing/
          * supplies a relative peripheral-array silhouette, not a calibrated bus
@@ -157,7 +147,7 @@ package GriffinVisualConfigurationRequirements {
         attribute bodySkinDisplayColor : Real[3] = (.76, .79, .82);
         /* Standard UsdPreviewSurface presentation parameters. ESA/Astrobotic
          * reference renderings show pale exterior panels
-         * and silver ramp/leg members. These linear RGB colors, metallic and
+         * and silver leg members. These linear RGB colors, metallic and
          * roughness values are artistic estimates; they are not measured
          * optical properties, alloy definitions or a released blanket stack.
          * Source: https://www.esa.int/ESA_Multimedia/Images/2022/09/Griffin_lander
@@ -263,8 +253,8 @@ package GriffinVisualConfigurationRequirements {
         // Vehicle-owned fixed shafts remain with the bus while the four
         // wheel tracks rotate independently. Keep them in its exact installed
         // inventory; they are not extra moving cross-track couplings.
-        attribute busStructureInstances : GriffinBusStructureNode[19] =
-            ("PerimeterFrame", "AvionicsDeck", "AvionicsPod", "TopDeckOctagon", "LowerServiceSkirtOctagon", "TankSupportPlate", "UpperCentralBucket", "LowerCentralBucket", "RoverPayloadDeck", "Looks", "MediumGainAntenna", "PayloadSupportPort", "PayloadSupportStarboard", "PayloadSupportForward", "PayloadSupportRear", "PayloadCrossmemberAcrossX", "PayloadCrossmemberAcrossZ", "RampSharedShaftPort", "RampSharedShaftStarboard");
+        attribute busStructureInstances : GriffinBusStructureNode[17] =
+            ("PerimeterFrame", "AvionicsDeck", "AvionicsPod", "TopDeckOctagon", "LowerServiceSkirtOctagon", "TankSupportPlate", "UpperCentralBucket", "LowerCentralBucket", "RoverPayloadDeck", "Looks", "MediumGainAntenna", "PayloadSupportPort", "PayloadSupportStarboard", "PayloadSupportForward", "PayloadSupportRear", "PayloadCrossmemberAcrossX", "PayloadCrossmemberAcrossZ");
         attribute frameRails : GriffinFrameRailNode[8] =
             ("FrameRailFrontPort", "FrameRailFrontStarboard",
              "FrameRailStarboardFront", "FrameRailStarboardRear",
@@ -278,10 +268,6 @@ package GriffinVisualConfigurationRequirements {
             ("SolarPanelForward", "SolarPanelFrontStarboard", "SolarPanelFrontPort");
         attribute mainEngineInstances : GriffinMainEngineInstanceName[7] =
             ("Engine01", "Engine02", "Engine03", "Engine04", "Engine05", "Engine06", "Engine07");
-        attribute rampInstances : GriffinRampInstanceName[2] =
-            ("EgressRampPort", "EgressRampStarboard");
-        attribute rampHingeInstances : GriffinRampHingeInstanceName[2] =
-            ("RampHingePort", "RampHingeStarboard");
         attribute railStations : Position[8] =
             ((-1.27115656965, 0.0, 2.170), (1.27115656965, 0.0, 2.170),
              (2.170, 0.0, 1.27115656965), (2.170, 0.0, -1.27115656965),
@@ -396,8 +382,8 @@ package GriffinVisualConfigurationRequirements {
         // Unit tangent components of the fixed 45-degree chamfer: 1/sqrt(2).
         attribute solarBankDiagonalFactor : Real = 0.7071067811865476;
         attribute solarBankPanelWidthM : Real = GriffinSolarRequirements::GriffinSolarArrayAssembly::frameWidthM;
-        // Reconstructed bank offset clears both the wider bus diagonal frame
-        // and the ramp channels. Verify composed envelopes independently;
+        // Reconstructed bank offset clears the wider bus diagonal frame.
+        // Verify composed envelopes independently;
         // this is not a supplier installation dimension.
         attribute solarBankFrontZM : Real = 2.87;
         attribute solarBankSideXM : Real = solarBankPanelWidthM / 2.0
@@ -405,7 +391,7 @@ package GriffinVisualConfigurationRequirements {
         attribute solarBankSideZM : Real = solarBankFrontZM
             - solarBankPanelWidthM / 2.0 * solarBankDiagonalFactor;
         // Photo 1348 shows the shock barrel inside the lower notch. Lower the
-        // complete bank together while keeping the fitted plan clearance at the ramps.
+        // complete bank together while keeping the fitted plan clearance.
         attribute solarBeltDatumYM : Real = .84;
         attribute solarStations : Position[3] =
             ((0.0, solarBeltDatumYM, solarBankFrontZM),
@@ -466,7 +452,7 @@ package GriffinVisualConfigurationRequirements {
     }
 
     requirement def GVC001_ConfigurationSelection {
-        doc /* GVC-001 [configuration] the review model shall identify the landed polar side-array configuration and stowed ramp state with SysML enumerations, keeping optional deployed egress geometry out of the primary silhouette. Include the bus-edge high-gain antenna identified in Astrobotic Payload User Guide August 2021 v5.02 page 30, using the reusable parked mechanism and source-owned study sizing. Its placement derives from the upper deck datum and shall keep the rover tracks clear. The elevated payload mast in the ESA illustration does not establish a Griffin mast size. Antenna operation and Earth pointing are separate future evidence. Source: https://www.astrobotic.com/wp-content/uploads/2022/01/PUGLanders_011222.pdf. */
+        doc /* GVC-001 [configuration] the review model shall identify the landed polar side-array configuration with a SysML enumeration. Include the bus-edge high-gain antenna identified in Astrobotic Payload User Guide August 2021 v5.02 page 30, using the reusable parked mechanism and source-owned study sizing. Its placement derives from the upper deck datum and shall keep the rover tracks clear. The elevated payload mast in the ESA illustration does not establish a Griffin mast size. Antenna operation and Earth pointing are separate future evidence. Source: https://www.astrobotic.com/wp-content/uploads/2022/01/PUGLanders_011222.pdf. */
     }
     requirement def GVC002_FrameAndOrigin {
         doc /* GVC-002 [datum] every component station shall use the declared native Position/Direction assembly frame and origin; this shared frame makes mirror, clearance, and Editor readback checks meaningful. Rationale: the prior diagonal/axis mismatch let the builder and verifier accept different layouts. */
@@ -475,7 +461,7 @@ package GriffinVisualConfigurationRequirements {
         doc /* GVC-003 [geometry] the primary airframe shall use an open eight-sided clipped-square perimeter with eight posts and upper/lower perimeter beams. Its envelope and member dimensions shall resolve from the typed GriffinVisualConfiguration values; they are low-confidence presentation estimates documented in griffin-size-evidence.md, not supplier dimensions. Separate skirt, payload ring and central supports retain their own geometry. */
     }
     requirement def GVC004_OctagonalPayloadDeck {
-        doc /* GVC-004 [interface] the upper bus datum shall expose a source-sized octagonal perimeter deck ring with four tank through-openings; it shall not be a solid plate across the COPV cluster. A raised open payload support frame is supported by four cardinal columns and two crossmembers, with the central upper shell meeting their underside and shall carry the linked FLIP review asset with all four tire bottoms resting on its two wheel-track rails. The perimeter uses the adapter thickness as square-stock section; rails follow FlipRover::wheelStationZ and reuse GriffinEgressRamp::assemblyTrackWidthM as the wheel-width-plus-clearance datum. Rails are clipped to the source octagonal footprint. This is an explicit FLIP packaging estimate; the overall footprint and top elevation stay at the study datums. Astrobotic Payload User Guide (August 2021 v5.02), page 25, shows a central upper cone and large surrounding openings and says the illustrated payload interface is VIPER-specific: https://www.astrobotic.com/wp-content/uploads/2022/01/PUGLanders_011222.pdf. That drawing motivates an open surrounding structure, but does not specify these FLIP rails. The contact realization uses a convex-envelope proxy for this frame, which fills internal gaps; it supports wheel-track contact but is not exact gap-contact geometry. The lander and rover review stations, adapter footprint, and member stock are replaceable study assumptions, not released supplier CAD. */
+        doc /* GVC-004 [interface] the upper bus datum shall expose a source-sized octagonal perimeter deck ring with four tank through-openings; it shall not be a solid plate across the COPV cluster. A raised open payload support frame is supported by four cardinal columns and two crossmembers, with the central upper shell meeting their underside and shall carry the linked FLIP review asset with all four tire bottoms resting on its two wheel-track rails. The perimeter uses the adapter thickness as square-stock section; rails follow FlipRover::wheelStationZ and use payloadDeckTrackWidthM as the wheel-width-plus-clearance datum. Rails are clipped to the source octagonal footprint. This is an explicit FLIP packaging estimate; the overall footprint and top elevation stay at the study datums. Astrobotic Payload User Guide (August 2021 v5.02), page 25, shows a central upper cone and large surrounding openings and says the illustrated payload interface is VIPER-specific: https://www.astrobotic.com/wp-content/uploads/2022/01/PUGLanders_011222.pdf. That drawing motivates an open surrounding structure, but does not specify these FLIP rails. The contact realization uses a convex-envelope proxy for this frame, which fills internal gaps; it supports wheel-track contact but is not exact gap-contact geometry. The lander and rover review stations, adapter footprint, and member stock are replaceable study assumptions, not released supplier CAD. */
     }
     requirement def GVC005_LegStations {
         doc /* GVC-005 [layout] four leg roots shall match the ordered typed leg stations and radial rotations. Their pad envelope shall satisfy the source-owned body-to-ground clearance. Exact station and pad geometry remains a replaceable study assumption because the supplier ICD is not public. */
@@ -489,11 +475,8 @@ package GriffinVisualConfigurationRequirements {
     requirement def GVC008_EngineAndSkirtDatum {
         doc /* GVC-008 [interface] the seven-engine cluster shall remain visibly below the lower flared bucket and bus; the nozzle axis is a typed downward Direction and must not duplicate flight thrust ownership. Source: https://www.astrobotic.com/lunar-delivery/landers/griffin-lander/ specifies seven engines. Center-plus-six layout, dimensions and mount heights are explicit packaging estimates; no current supplier mounting drawing is available. The earlier PUG five-engine configuration is historical. */
     }
-    requirement def GVC009_RampState {
-        doc /* GVC-009 [configuration] the visual review shall use the typed Stowed ramp state while the physical mission scene may command the deployed state after touchdown. Rationale: optional egress ramps are payload interfaces, not the primary landed silhouette. */
-    }
     requirement def GVC010_ClearanceAndSymmetry {
-        doc /* GVC-010 [verification] body, deck, panels, legs, tanks, engines, and ramps shall be checked for signed symmetry, positive clearances, and no primary-silhouette collision. Rationale: isolated part checks cannot catch cross-component contradictions. */
+        doc /* GVC-010 [verification] body, deck, panels, legs, tanks and engines shall be checked for signed symmetry, positive clearances, and no primary-silhouette collision. Rationale: isolated part checks cannot catch cross-component contradictions. */
     }
     requirement def GVC011_Traceability {
         doc /* GVC-011 [evidence] selected configuration assumptions and their reasons/sources shall be available from the separate SysML provenance catalog; geometry itself is verified from typed source values and composed shape, not scene-side text tags. */
@@ -519,7 +502,6 @@ package GriffinVisualConfigurationRequirements {
     requirement <'GVC-006'> gvc006 : GVC006_SolarStations { subject configuration : GriffinVisualConfiguration; }
     requirement <'GVC-007'> gvc007 : GVC007_TankPlacement { subject configuration : GriffinVisualConfiguration; }
     requirement <'GVC-008'> gvc008 : GVC008_EngineAndSkirtDatum { subject configuration : GriffinVisualConfiguration; }
-    requirement <'GVC-009'> gvc009 : GVC009_RampState { subject configuration : GriffinVisualConfiguration; }
     requirement <'GVC-010'> gvc010 : GVC010_ClearanceAndSymmetry { subject configuration : GriffinVisualConfiguration; }
     requirement <'GVC-011'> gvc011 : GVC011_Traceability { subject configuration : GriffinVisualConfiguration; }
     requirement <'GVC-012'> gvc012 : GVC012_FrameRails { subject configuration : GriffinVisualConfiguration; }
@@ -538,7 +520,6 @@ package GriffinVisualConfigurationRequirements {
             verify gvc006;
             verify gvc007;
             verify gvc008;
-            verify gvc009;
             verify gvc010;
             verify gvc011;
             verify gvc012;

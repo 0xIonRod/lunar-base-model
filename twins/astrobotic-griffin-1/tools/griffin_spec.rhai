@@ -131,69 +131,6 @@ fn _qualified_attribute(name) {
     if name == "propellantTankCount" { return "GriffinLanderRequirements::GriffinLanderComponent::tankCount"; }
     if name == "mainEngineCount" { return "GriffinLanderRequirements::GriffinLanderComponent::engineCount"; }
     if name == "solarArrayCount" { return "GriffinLanderRequirements::GriffinLanderComponent::solarArrayCount"; }
-    let ramp = [
-        "rampCount", "rampSurfaceLengthM", "rampSurfaceWidthM",
-        "sectionAsset", "sectionInstances", "rootJointInstances", "intermediateJointInstances",
-        "rootFlightLatchInstances", "intermediateFlightLatchInstances", "physicalRootInstances",
-        "treadInstances", "railJointPinInstances", "transitionBody", "transitionContact", "transitionJoints",
-        "rampSectionCount", "rampSectionLengthM", "rampSectionGeometryToleranceM",
-        "rampWheelClearanceM", "rampSurfaceThicknessM", "rampRailHeightM",
-        "rampRailWidthM", "rampRailOffsetZM", "rampCenterRailOffsetZM", "rampRailJointPinRadiusM",
-        "rampRailJointPinLengthM", "rampPivotLugWidthM", "rampPivotLugThicknessM", "rampSurfaceCenterYM", "rampRailCenterYM",
-        "rampMaxDeploymentAngleRad",
-        "rampPortMountX", "rampStarboardMountX", "rampMountY", "rampMountZ",
-        "rampHingeOffsetX", "rampHingeOffsetY", "rampHingeOffsetZ",
-        "assemblyTreadCount", "assemblyTreadCountPerSection",
-        "assemblyTreadWidthM", "assemblyTreadHeightM", "assemblyTrackWidthM",
-        "assemblyTreadFirstCenterXM", "assemblyTreadPitchM",
-        "assemblyUnderBeamWidthM", "assemblyUnderBeamHeightM",
-        "assemblyUnderBeamCenterYM", "assemblyUnderBeamCenterOffsetZM",
-        "assemblySidePostCountPerSectionPerSide", "assemblySidePostWidthM",
-        "assemblySidePostDepthM", "assemblySidePostEmbeddedDepthM",
-        "assemblySidePostFirstCenterXM",
-        "assemblySidePostPitchM", "assemblySideTrussChordHeightM",
-        "assemblySideTrussLowerChordCenterYM",
-        "assemblySideTrussBraceThicknessM", "assemblySideTrussBraceCountPerSide",
-        "rampSectionHingeBarrelRadiusM",
-        "rampSectionHingeBarrelLengthM", "rampSectionHingeBarrelCenterYM",
-        "rampSocketX", "rampSocketY", "rampSocketZ",
-        "rampPortDeploymentAngleRad", "rampStarboardDeploymentAngleRad",
-        "hingeAxis", "rampStowedScale",
-        "rampStowedRotationZDeg", "rampStowedStarboardRotationYDeg",
-        "physicalRampDeckTransitionRequiredOverlapM",
-        "physicalRampDeckTransitionLengthM",
-        "physicalRampDeckTransitionInterfaceToleranceM",
-        "physicalRampDeckTransitionOutboardX",
-        "physicalRampDeckTransitionCenterY",
-        "physicalRampTerrainContactToleranceM",
-        "physicalRampPortMountX",
-        "physicalRampStarboardMountX", "physicalRampMountY",
-        "physicalRampMountZ", "physicalRampPortDeploymentAngleRad",
-        "physicalRampStarboardDeploymentAngleRad",
-        "physicalRampMassKg", "physicalRampSectionMassKg",
-        "physicalRampSectionInertiaXKgM2", "physicalRampSectionInertiaYKgM2",
-        "physicalRampSectionInertiaZKgM2", "physicalRampSectionJointLimitRad",
-        "physicalRampPortRootJointStowLimitRad", "physicalRampRootStowedAngleRad",
-        "physicalRampStarboardRootJointStowLimitRad",
-        "physicalRampSectionStowedRelativeAngleRad", "physicalRampSectionJointFrameOffsetRad",
-        "physicalRampSectionDeploymentRelativeAngleRad",
-        "physicalRampSectionUnfoldWaypointRelativeAngleRad",
-        "physicalRampHingeSettleAngleToleranceRad",
-        "physicalRampHingeSettleSpeedToleranceRadPerS",
-        "physicalRampTraversalSettleDwellS", "physicalRampTraversalInterfaceToleranceM",
-        "physicalRampUnfoldQuarterTurnDurationS",
-        "physicalRampSectionMassPartitionToleranceKg",
-        "physicalRampJointDriveStiffnessNmPerDeg",
-        "physicalRampRootJointDriveDampingNmPerDegPerSec",
-        "physicalRampSectionJointDriveDampingNmPerDegPerSec",
-        "physicalRampJointDriveMaxTorqueNm",
-        "physicalRampSectionMassPropertiesToleranceKgM2",
-        "physicalRampDeckTransitionMassKg",
-        "physicalRampDeckTransitionInertiaKgM2",
-    ];
-    if ramp.contains(name) {
-        return "GriffinRampRequirements::GriffinEgressRamp::" + name;
-    }
     let rover = [
         "flipMassStudyKg", "flipPayloadCapacityKg", "batteryNominalVoltageV",
         "egressMode", "solarArrayMode", "mobilityStatus",
@@ -227,7 +164,7 @@ fn _qualified_attribute(name) {
         return "GriffinLanderRequirements::GriffinLanderComponent::" + name;
     }
     let visual_configuration = [
-        "configuration", "bodyProfile", "rampState", "origin", "axisUp", "axisPort", "axisForward",
+        "configuration", "bodyProfile", "origin", "axisUp", "axisPort", "axisForward",
         "reviewCameraName", "reviewLanderName",
         "verificationToleranceM", "geometryVerificationToleranceM",
         "appearanceVerificationTolerance", "doubleSidedFacesMust",
@@ -242,7 +179,7 @@ fn _qualified_attribute(name) {
         "tankSupportDisplayColor", "tankCollarDisplayColor",
         "frameRingCenterY", "frameRingSectionM",
         "frameRails", "tankInstances", "landingLegInstances", "solarArrayInstances",
-        "mainEngineInstances", "rampInstances", "rampHingeInstances",
+        "mainEngineInstances",
         "railStations", "railDimensions",
         "tankSupportPerimeterRadiusM",
         "tankSupportPerimeterSectionM", "tankSupportPlanes",
@@ -328,11 +265,6 @@ fn _sysml_native(name) {
     sysml_requirements::native_value(source, qualified)
 }
 
-fn _sysml_enum_name(name) {
-    let value = _sysml_native(name);
-    if sysml_enum_is(value) { return value.literal; }
-    ()
-}
 
 fn _sysml_native_list(name) {
     let value = _sysml_model_value(name);
@@ -373,15 +305,10 @@ fn _dimensions_component(name, axis) {
 // One canonical payload datum lives on Griffin1Lander.  Requirement GR-009
 // consumes that datum instead of declaring a second 625 kg literal.
 fn max_payload_kg() { _sysml_attribute("payloadCapacityKg") }
-// Mission helpers read the dedicated ramp requirement package's limit without
-// duplicating its numeric datum in the Griffin package.
-fn max_ramp_command_rad() { _sysml_attribute("rampMaxDeploymentAngleRad") }
 fn main_engine_count() { _sysml_integer("mainEngineCount") }
 fn propellant_tank_count() { _sysml_integer("propellantTankCount") }
 fn landing_leg_count() { _sysml_integer("landingLegCount") }
-fn ramp_count() { _sysml_integer("rampCount") }
 fn solar_array_count() { _sysml_integer("solarArrayCount") }
-fn route_steering_mode() { _sysml_text("missionSteeringMode") }
 fn landing_stability_horizon_s() { _sysml_attribute("landingStabilityHorizonS") }
 fn guidance_assembly_mass_tolerance_kg() { _sysml_attribute("guidanceAssemblyMassToleranceKg") }
 fn landing_stability_sample_every_n_ticks() {
@@ -396,11 +323,9 @@ fn landing_replay_tolerance_upright() { _sysml_attribute("landingReplayTolerance
 fn landing_replay_tolerance_speed_mps() { _sysml_attribute("landingReplayToleranceSpeedMps") }
 fn landing_replay_tolerance_time_s() { _sysml_attribute("landingReplayToleranceTimeS") }
 fn landing_phase_timeout_s() { _sysml_attribute("landingPhaseTimeoutS") }
-fn rover_settle_timeout_s() { _sysml_attribute("roverSettleTimeoutS") }
 fn rover_settle_height_limit_m() { _sysml_attribute("roverSettleHeightLimitM") }
 fn rover_settle_speed_limit_mps() { _sysml_attribute("roverSettleSpeedLimitMps") }
 fn surface_route_timeout_s() { _sysml_attribute("surfaceRouteTimeoutS") }
-fn surface_route_stall_timeout_s() { _sysml_attribute("surfaceRouteStallTimeoutS") }
 fn surface_route_marker_names() { _sysml_list("surfaceRouteMarkerNames") }
 fn surface_route_marker_x() { _sysml_number_list("surfaceRouteMarkerX") }
 fn surface_route_marker_y() { _sysml_number_list("surfaceRouteMarkerY") }
@@ -427,7 +352,6 @@ fn rover_battery_capacity_ah() {
 fn rover_solar_peak_power_w() { _sysml_attribute("solarArrayPeakPowerW") }
 fn rover_wheel_station_names() { _sysml_list("wheelStations") }
 fn component_bus_mount() { _sysml_native("bodyMount") }
-fn component_bus_mount_y() { component_bus_mount().y }
 fn component_tank_stations() { _sysml_native_list("tankStations") }
 fn component_tank_station_rotation_y_deg() { _sysml_number_list("tankStationRotationYDeg") }
 fn component_tank_scale() { _sysml_number_list("tankScale") }
@@ -571,23 +495,6 @@ fn solar_installed_visible_members(index, members) {
 }
 
 fn component_engine_stations() { _sysml_native_list("engineStations") }
-fn visual_ramp_mount_x() { [
-    _sysml_attribute("rampPortMountX"),
-    _sysml_attribute("rampStarboardMountX")
-] }
-fn visual_ramp_mount_y() { _sysml_attribute("rampMountY") }
-fn visual_ramp_mount_z() { _sysml_attribute("rampMountZ") }
-fn visual_ramp_stowed_scale() { _sysml_attribute("rampStowedScale") }
-fn visual_ramp_state() { _sysml_native("rampState") }
-fn visual_ramp_child_names() { _sysml_enum_names("sectionInstances") }
-fn visual_ramp_stowed_rotation(side) {
-    if side == "port" {
-        [0.0, 0.0, _sysml_attribute("rampStowedRotationZDeg")]
-    } else {
-        [0.0, _sysml_attribute("rampStowedStarboardRotationYDeg"),
-            _sysml_attribute("rampStowedRotationZDeg")]
-    }
-}
 fn visual_body_profile() { _sysml_native("bodyProfile") }
 fn visual_outer_body_profile_coordinates() { _sysml_native_list("outerBodyProfileCoordinates") }
 fn visual_body_dimensions() { _sysml_native("bodyDimensions") }
@@ -687,10 +594,6 @@ fn visual_component_transform_plan() {
     let solar_rot_x = component_solar_station_rotation_x_deg();
     let solar_rot_z = component_solar_station_rotation_z_deg();
     let engine_stations = component_engine_stations();
-    let ramp_x = visual_ramp_mount_x();
-    let ramp_y = visual_ramp_mount_y();
-    let ramp_z = visual_ramp_mount_z();
-    let ramp_scale = visual_ramp_stowed_scale();
     let wheel_names = rover_wheel_station_names();
     let wheel_x = rover_wheel_station_x();
     let wheel_y = rover_wheel_station_y();
@@ -718,12 +621,11 @@ fn visual_component_transform_plan() {
     let bad_engines = engine_count == () || engine_count <= 0
         || !_native_positions_match(engine_stations, engine_count)
         || engine_names.len() != engine_count || engine_skirt_y == ();
-    let bad_ramps = ramp_x.len() != 2 || ramp_y == () || ramp_z == () || ramp_scale == ();
     let bad_rover = wheel_names.len() != 4 || !_visual_plan_lengths_match(wheel_x, 4)
         || !_visual_plan_lengths_match(wheel_y, 4) || !_visual_plan_lengths_match(wheel_z, 4);
     let bus_mount = component_bus_mount();
     let bad_core = bus_mount == () || !vec3_is_native(bus_mount);
-    if bad_core || bad_tanks || bad_legs || bad_solar || bad_engines || bad_ramps || bad_rover {
+    if bad_core || bad_tanks || bad_legs || bad_solar || bad_engines || bad_rover {
         return [];
     }
 
@@ -754,12 +656,6 @@ fn visual_component_transform_plan() {
         asset.replace("components/", "");
         plan.push(_visual_pose_record(solar_names[index], "lander", asset, pose, false));
     }
-    plan.push(_visual_transform_record("EgressRampPort", "lander",
-        "lander/griffin_ramp_visual.usda", ramp_x[0], ramp_y, ramp_z, 0.0, 0.0, 0.0,
-        ramp_scale));
-    plan.push(_visual_transform_record("EgressRampStarboard", "lander",
-        "lander/griffin_ramp_visual.usda", ramp_x[1], ramp_y, ramp_z, 0.0, 180.0, 0.0,
-        ramp_scale));
 
     for index in 0..engine_names.len() {
         let pose = transform(engine_stations[index], quat_identity(), vec3(1.0, 1.0, 1.0));
@@ -794,89 +690,6 @@ fn visual_rail_station_plan() {
 fn rover_wheel_station_x() { _sysml_number_list("wheelStationX") }
 fn rover_wheel_station_y() { _sysml_number_list("wheelStationY") }
 fn rover_wheel_station_z() { _sysml_number_list("wheelStationZ") }
-fn physical_ramp_deck_transition_length_m() { _sysml_attribute("physicalRampDeckTransitionLengthM") }
-fn physical_ramp_deck_transition_required_overlap_m() {
-    _sysml_attribute("physicalRampDeckTransitionRequiredOverlapM")
-}
-fn physical_ramp_deck_transition_interface_tolerance_m() {
-    _sysml_attribute("physicalRampDeckTransitionInterfaceToleranceM")
-}
-fn physical_ramp_transition_child_name() { _sysml_enum_name("transitionBody") }
-fn physical_ramp_transition_body_name(side) {
-    let base = physical_ramp_transition_child_name();
-    let suffix = if side == "port" { "Port" }
-        else if side == "starboard" { "Starboard" } else { return (); };
-    if base == () || base == "" { return (); }
-    base + suffix
-}
-fn physical_ramp_transition_contact_child_name() {
-    _sysml_enum_name("transitionContact")
-}
-fn physical_ramp_deck_transition_mass_kg() { _sysml_attribute("physicalRampDeckTransitionMassKg") }
-fn physical_ramp_deck_transition_inertia_kg_m2() {
-    _sysml_number_list("physicalRampDeckTransitionInertiaKgM2")
-}
-fn physical_ramp_transition_joint_name(side) {
-    let names = ramp_transition_joint_names();
-    let index = if side == "port" { 0 } else if side == "starboard" { 1 } else { -1 };
-    if index < 0 || names.len() != 2 { return (); }
-    names[index]
-}
-fn physical_ramp_port_deployment_angle_rad() { _sysml_attribute("physicalRampPortDeploymentAngleRad") }
-fn physical_ramp_terrain_contact_tolerance_m() { _sysml_attribute("physicalRampTerrainContactToleranceM") }
-fn ramp_section_geometry_tolerance_m() { _sysml_attribute("rampSectionGeometryToleranceM") }
-fn ramp_surface_thickness_m() { _sysml_attribute("rampSurfaceThicknessM") }
-fn physical_ramp_starboard_deployment_angle_rad() { _sysml_attribute("physicalRampStarboardDeploymentAngleRad") }
-fn physical_ramp_port_root_stowed_angle_rad() { _sysml_attribute("physicalRampRootStowedAngleRad") }
-fn physical_ramp_starboard_root_stowed_angle_rad() { _sysml_attribute("physicalRampRootStowedAngleRad") }
-fn physical_ramp_port_root_stow_limit_rad() { _sysml_attribute("physicalRampPortRootJointStowLimitRad") }
-fn physical_ramp_starboard_root_stow_limit_rad() { _sysml_attribute("physicalRampStarboardRootJointStowLimitRad") }
-fn physical_ramp_section_stowed_relative_angle_rad() {
-    _sysml_attribute("physicalRampSectionStowedRelativeAngleRad")
-}
-fn physical_ramp_section_deployment_relative_angle_rad() {
-    _sysml_attribute("physicalRampSectionDeploymentRelativeAngleRad")
-}
-fn physical_ramp_section_sweep_sign(stage) {
-    if stage=="middle" {1.0} else if stage=="toe" {-1.0}
-    else {throw("Ramp fold stage must select middle or toe");}
-}
-fn physical_ramp_section_joint_frame_offset_rad(stage) {
-    physical_ramp_section_sweep_sign(stage)*_sysml_attribute("physicalRampSectionJointFrameOffsetRad")
-}
-fn physical_ramp_section_joint_coordinate_angle(stage, relative_angle_rad) {
-    let offset = physical_ramp_section_joint_frame_offset_rad(stage);
-    if relative_angle_rad == () || offset == ()
-        || !relative_angle_rad.is_finite() || !offset.is_finite() {
-        return ();
-    }
-    relative_angle_rad + offset
-}
-fn physical_ramp_section_stowed_joint_angle_rad(stage) {
-    physical_ramp_section_joint_coordinate_angle(stage,
-        physical_ramp_section_sweep_sign(stage)*physical_ramp_section_stowed_relative_angle_rad())
-}
-fn physical_ramp_hinge_settle_angle_tolerance_rad() {
-    _sysml_attribute("physicalRampHingeSettleAngleToleranceRad")
-}
-fn physical_ramp_hinge_settle_speed_tolerance_rad_per_s() {
-    _sysml_attribute("physicalRampHingeSettleSpeedToleranceRadPerS")
-}
-fn physical_ramp_traversal_interface_tolerance_m() { _sysml_attribute("physicalRampTraversalInterfaceToleranceM") }
-fn physical_ramp_traversal_settle_dwell_s() {
-    _sysml_attribute("physicalRampTraversalSettleDwellS")
-}
-fn physical_ramp_unfold_quarter_turn_duration_s() {
-    _sysml_attribute("physicalRampUnfoldQuarterTurnDurationS")
-}
-fn physical_ramp_section_unfold_waypoint_joint_angle_rad(stage) {
-    physical_ramp_section_joint_coordinate_angle(stage,
-        physical_ramp_section_sweep_sign(stage)*_sysml_attribute("physicalRampSectionUnfoldWaypointRelativeAngleRad"))
-}
-fn physical_ramp_section_deployment_joint_angle_rad(stage) {
-    physical_ramp_section_joint_coordinate_angle(stage,
-        physical_ramp_section_sweep_sign(stage)*physical_ramp_section_deployment_relative_angle_rad())
-}
 fn suspension_strut_scale() { _sysml_number_list("suspensionStrutScale") }
 fn suspension_strut_offset() { _sysml_number_list("suspensionStrutOffset") }
 fn suspension_arm_scale() { _sysml_number_list("suspensionArmScale") }
@@ -918,89 +731,6 @@ fn frame() {
 
 fn solar_array_names() { _sysml_enum_names("solarArrayInstances") }
 fn landing_leg_names() { _sysml_enum_names("landingLegInstances") }
-fn ramp_names() { _sysml_list("rampInstances") }
-fn ramp_hinge_names() { _sysml_list("rampHingeInstances") }
-fn ramp_tread_count() { _sysml_integer("assemblyTreadCount") }
-fn ramp_tread_width_m() { _sysml_attribute("assemblyTreadWidthM") }
-fn ramp_tread_height_m() { _sysml_attribute("assemblyTreadHeightM") }
-fn ramp_contact_track_width_m() { _sysml_attribute("assemblyTrackWidthM") }
-fn ramp_under_beam_width_m() { _sysml_attribute("assemblyUnderBeamWidthM") }
-fn ramp_under_beam_height_m() { _sysml_attribute("assemblyUnderBeamHeightM") }
-fn ramp_under_beam_center_y_m() { _sysml_attribute("assemblyUnderBeamCenterYM") }
-fn ramp_under_beam_center_offset_z_m() { _sysml_attribute("assemblyUnderBeamCenterOffsetZM") }
-fn ramp_section_count() { _sysml_integer("rampSectionCount") }
-fn ramp_section_length_m() { _sysml_attribute("rampSectionLengthM") }
-fn ramp_section_names() { _sysml_enum_names("sectionInstances") }
-// The first visual section belongs to the root body. Subsequent sections
-// are nested rigid bodies in the authored articulated assembly.
-fn ramp_section_paths(root) {
-    let names = ramp_section_names();
-    if names.len() != ramp_section_count() || names.len() != 3 { return (); }
-    [root + "/" + names[0], root + "/" + names[1],
-        root + "/" + names[1] + "/" + names[2]]
-}
-fn ramp_root_joint_names() { _sysml_enum_names("rootJointInstances") }
-fn ramp_intermediate_joint_names() { _sysml_enum_names("intermediateJointInstances") }
-fn ramp_flight_latch_bindings() {
-    let bindings = [];
-    for pair in [
-        #{hinges:ramp_root_joint_names(), latches:_sysml_enum_names("rootFlightLatchInstances"), count:4},
-        #{hinges:ramp_intermediate_joint_names(), latches:_sysml_enum_names("intermediateFlightLatchInstances"), count:8}
-    ] {
-        if pair.hinges.len()!=pair.count || pair.latches.len()!=pair.count {
-            throw("ramp flight latches require all twelve sourced hinge/latch identity pairs");
-        }
-        for index in 0..pair.count {
-            bindings.push(#{hinge:pair.hinges[index], latch:pair.latches[index]});
-        }
-    }
-    bindings
-}
-fn ramp_tread_names() { _sysml_enum_names("treadInstances") }
-fn ramp_rail_joint_pin_names() { _sysml_enum_names("railJointPinInstances") }
-// Stable guide identities pair each inherited rail with its coaxial fitting.
-fn ramp_guide_stations() {
-    let pins=ramp_rail_joint_pin_names();
-    if pins.len()!=4 {throw("ramp guide stations require four sourced pin identities");}
-    let outer=_sysml_attribute("rampRailOffsetZM");
-    let inner=_sysml_attribute("rampCenterRailOffsetZM");
-    [#{name:"OuterRail",side:"Port",pin:pins[0],z:outer},
-     #{name:"InnerRail",side:"Starboard",pin:pins[1],z:-outer},
-     #{name:"CenterRailPort",side:"PortCenter",pin:pins[2],z:inner},
-     #{name:"CenterRailStarboard",side:"StarboardCenter",pin:pins[3],z:-inner}]
-}
-// The root guide rises from track level, clearing the horizontal-deck
-// breakover. Middle/toe guides retain the full-height fold datum.
-fn ramp_guide_center_y_m(section_index, x_m, section_length_m) {
-    let full=_sysml_attribute("rampRailCenterYM");
-    if section_index!=0 {return full;}
-    let entry=_sysml_attribute("rampSurfaceCenterYM")
-        +_sysml_attribute("rampSurfaceThicknessM")/2.0
-        +_sysml_attribute("rampRailHeightM")/2.0;
-    entry+(full-entry)*x_m/section_length_m
-}
-fn ramp_transition_joint_names() { _sysml_enum_names("transitionJoints") }
-fn ramp_tread_count_per_section() { _sysml_integer("assemblyTreadCountPerSection") }
-fn ramp_side_post_count_per_section_per_side() { _sysml_integer("assemblySidePostCountPerSectionPerSide") }
-fn ramp_side_post_width_m() { _sysml_attribute("assemblySidePostWidthM") }
-fn ramp_side_post_depth_m() { _sysml_attribute("assemblySidePostDepthM") }
-fn ramp_side_post_embedded_depth_m() { _sysml_attribute("assemblySidePostEmbeddedDepthM") }
-fn ramp_side_post_first_center_x_m() { _sysml_attribute("assemblySidePostFirstCenterXM") }
-fn ramp_side_truss_chord_height_m() { _sysml_attribute("assemblySideTrussChordHeightM") }
-fn ramp_side_truss_lower_chord_center_y_m() { _sysml_attribute("assemblySideTrussLowerChordCenterYM") }
-fn ramp_side_truss_brace_thickness_m() { _sysml_attribute("assemblySideTrussBraceThicknessM") }
-fn ramp_side_truss_brace_count_per_side() { _sysml_integer("assemblySideTrussBraceCountPerSide") }
-fn ramp_section_hinge_barrel_radius_m() { _sysml_attribute("rampSectionHingeBarrelRadiusM") }
-fn ramp_section_hinge_barrel_length_m() { _sysml_attribute("rampSectionHingeBarrelLengthM") }
-fn ramp_section_hinge_barrel_center_y_m() { _sysml_attribute("rampSectionHingeBarrelCenterYM") }
-fn ramp_section_hinge_axis_y_m(index) {
-    if index==0 {return ramp_section_hinge_barrel_center_y_m();}
-    if index==1 {return _sysml_attribute("rampRailCenterYM")+_sysml_attribute("rampRailHeightM")/2.0;}
-    if index==2 {return -_sysml_attribute("rampSurfaceThicknessM")/2.0;}
-    throw("ramp section index is outside the three-section assembly");
-}
-fn ramp_rail_joint_pin_radius_m() { _sysml_attribute("rampRailJointPinRadiusM") }
-fn ramp_rail_joint_pin_length_m() { _sysml_attribute("rampRailJointPinLengthM") }
 fn propellant_tank_names() { _sysml_enum_names("tankInstances") }
 fn main_engine_names() { _sysml_enum_names("mainEngineInstances") }
 // Each main engine publishes `<engine>_<port>` on the MainPropulsion network
@@ -1023,11 +753,3 @@ fn lander_camera_focus_height_m() {
     visual_payload_adapter_center_y_m() + dimensions.y / 2.0
 }
 
-fn ramp_physical_root_names(){_sysml_enum_names("physicalRootInstances")}
-fn ramp_track_bindings(){
-    let bodies=ramp_physical_root_names();let roots=ramp_root_joint_names();let sections=ramp_intermediate_joint_names();
-    if bodies.len()!=4 || roots.len()!=4 || sections.len()!=8{throw("Four independent three-span tracks required");}
-    let result=[];let station=abs(rover_wheel_station_z()[0]);
-    for i in 0..4{result.push(#{index:i,bank:if i<2{0}else{1},track:i%2,side:if i<2{"Port"}else{"Starboard"},
-        station:if i%2==0{station}else{-station},body:bodies[i],root:roots[i],middle:sections[i*2],toe:sections[i*2+1]});}result
-}

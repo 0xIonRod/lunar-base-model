@@ -81,7 +81,6 @@ fn run_visual_review(batch_index) {
     let source = sysml_requirements::source_with_selection([
         griffin_spec::qualified_attribute_name("landingLegInstances"),
         griffin_spec::qualified_attribute_name("mainEngineInstances"),
-        griffin_spec::qualified_attribute_name("rampInstances"),
         griffin_spec::qualified_attribute_name("solarArrayInstances"),
         griffin_spec::qualified_attribute_name("wheelStations"),
         griffin_spec::qualified_attribute_name("wheelRadiusM"),
@@ -92,8 +91,7 @@ fn run_visual_review(batch_index) {
         griffin_spec::qualified_attribute_name("visualReviewLegVelocityMps"),
         griffin_spec::qualified_attribute_name("deckDimensions"),
         griffin_spec::qualified_attribute_name("visualReviewPadHalfExtentM"),
-        griffin_spec::qualified_attribute_name("visualReviewGroundWidthM"),
-        "GriffinRampRequirements::GriffinEgressRamp::assemblyTreadCountPerSection"
+        griffin_spec::qualified_attribute_name("visualReviewGroundWidthM")
     ], [
         "GriffinVisualRequirements::gv001",
         "GriffinVisualRequirements::gv002",
@@ -217,42 +215,6 @@ fn run_visual_review(batch_index) {
     checks.push(#{id: "GV-002-legacy-adapter-disc-removed", component: "lander_deck",
         requirement: "gv002", verification: "Verify_GriffinVisualRequirements",
         kind: "not_exists", path: root + "/Griffin1/PayloadAdapter/AdapterRing"});
-    let ramp_names = _sysml_list(source, "rampInstances");
-    let ramp_paths = [];
-    for name in ramp_names { ramp_paths.push(root + "/Griffin1/" + name); }
-    checks.push(visual_children_check("GV-002-ramps", "egress_ramps", "gv002",
-        root + "/Griffin1", ramp_paths));
-    for name in ramp_names {
-        let ramp = root + "/Griffin1/" + name;
-        checks.push(visual_children_check("GV-002-" + name + "-sections", "egress_ramps",
-            "gv002", ramp,
-            [ramp + "/DeckSection", ramp + "/MiddleSection"]));
-        let tread_count = sysml_requirements::number(source,
-            "GriffinRampRequirements::GriffinEgressRamp::assemblyTreadCountPerSection");
-        if tread_count == () || tread_count <= 0.0 { throw("Ramp tread count source unavailable"); }
-        for segment in ["DeckSection", "MiddleSection", "MiddleSection/ToeSection"] {
-            let section = ramp + "/" + segment;
-            let paths = [section + "/OuterRail", section + "/InnerRail"];
-            for track in ["Port", "Starboard"] {
-                for tread in 1..(tread_count.to_int() + 1) {
-                    paths.push(section + "/Tread" + track + tread);
-                }
-                // One track mesh owns both contact and the visible plate;
-                // sparse traction bars cannot substitute for that surface.
-                let contact = visual_exists_check("GV-002-" + name + "-" + segment + "-contact-" + track,
-                    "egress_ramps", "gv002", "exists", section + "/RampTrack" + track);
-                contact.expected_type = "Mesh";
-                contact.visible = true;
-                checks.push(contact);
-            }
-            checks.push(visual_children_check("GV-002-" + name + "-" + segment,
-                "egress_ramps", "gv002", section, paths));
-        }
-    }
-    checks.push(visual_children_check("GV-002-ramp-transition-plates", "egress_ramps",
-        "gv002", root + "/Griffin1",
-        [root + "/Griffin1/" + griffin_spec::physical_ramp_transition_body_name("port"),
-         root + "/Griffin1/" + griffin_spec::physical_ramp_transition_body_name("starboard")]));
     let solar_names = _sysml_list(source, "solarArrayInstances");
     let solar_member_names = sysml_requirement_checks::source_enum_identifiers(source,
         "GriffinSolarRequirements::GriffinSolarArrayAssembly::childNames");
@@ -300,37 +262,6 @@ fn run_visual_review(batch_index) {
         kind: "attribute_equals", path: root + "/FLIP", attr: "lunco:steeringGeometry",
         expected_attr: griffin_spec::qualified_attribute_name("missionSteeringMode") };
     checks.push(steering_mode);
-    // The assembly-authored socket/frame relationships are the durable
-    // placement contract behind the numeric transforms.
-    let port_socket = root + "/Griffin1/Bus/RampSocketPort";
-    let starboard_socket = root + "/Griffin1/Bus/RampSocketStarboard";
-    checks.push(#{ id: "GV-007-ramp-sockets", component: "egress_ramps",
-        requirement: "gv007",
-        verification: "Verify_GriffinVisualRequirements",
-        kind: "relationship", path: root + "/Griffin1/Bus",
-        rel: "lunco:mount:sockets", targets: [port_socket, starboard_socket] });
-    checks.push(#{ id: "GV-007-port-frame", component: "egress_ramps",
-        requirement: "gv007",
-        verification: "Verify_GriffinVisualRequirements",
-        kind: "relationship", path: root + "/Griffin1/EgressRampPort",
-        rel: "lunco:mount:frame",
-        targets: [root + "/Griffin1/EgressRampPort/MountFrame"] });
-    checks.push(#{ id: "GV-007-starboard-frame", component: "egress_ramps",
-        requirement: "gv007",
-        verification: "Verify_GriffinVisualRequirements",
-        kind: "relationship", path: root + "/Griffin1/EgressRampStarboard",
-        rel: "lunco:mount:frame",
-        targets: [root + "/Griffin1/EgressRampStarboard/MountFrame"] });
-    checks.push(#{ id: "GV-007-port-occupancy", component: "egress_ramps",
-        requirement: "gv007",
-        verification: "Verify_GriffinVisualRequirements",
-        kind: "relationship", path: port_socket, rel: "lunco:mount:part",
-        targets: [root + "/Griffin1/EgressRampPort"] });
-    checks.push(#{ id: "GV-007-starboard-occupancy", component: "egress_ramps",
-        requirement: "gv007",
-        verification: "Verify_GriffinVisualRequirements",
-        kind: "relationship", path: starboard_socket, rel: "lunco:mount:part",
-        targets: [root + "/Griffin1/EgressRampStarboard"] });
     checks.push(visual_exists_check("GV-004-deck-width", "lander_deck", "gv004", "bounds_component", root + "/Griffin1/Bus/TopDeckOctagon"));
     checks[checks.len() - 1].index = 0;
     checks[checks.len() - 1].multiplier = 2.0;

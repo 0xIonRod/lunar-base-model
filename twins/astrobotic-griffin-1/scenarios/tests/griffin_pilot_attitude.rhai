@@ -130,14 +130,8 @@ fn _retire_isolation_joints(paths, types, bodies, category) {
 fn _hull_cut_paths() {
     let root="/Griffin1SurfaceOps/Lander";
     let paths=_leg_joint_paths();
-    let roots=griffin_spec::ramp_root_joint_names();
-    for name in roots {paths.push(root+"/"+name);}
-    for binding in griffin_spec::ramp_flight_latch_bindings() {
-        if roots.contains(binding.hinge) {paths.push(root+"/"+binding.latch);}
-    }
-    for name in griffin_spec::ramp_transition_joint_names() {paths.push(root+"/"+name);}
     paths.push("/Griffin1SurfaceOps/FLIPPayloadAdapterJoint");
-    if paths.len()!=11 {throw("hull isolation source root-cut cardinality invalid");}
+    if paths.len()!=5 {throw("hull isolation source root-cut cardinality invalid");}
     paths
 }
 
@@ -145,21 +139,8 @@ fn _hull_source_body_paths() {
     let root="/Griffin1SurfaceOps/Lander";
     let bodies=[];
     for name in griffin_spec::landing_leg_names() {bodies.push(root+"/"+name);}
-    for name in griffin_spec::ramp_names() {
-        let path=root+"/"+name;
-        let sections=griffin_spec::ramp_section_paths(path);
-        if sections==() || sections.len()!=3 {throw("hull isolation sourced ramp body paths unavailable");}
-        bodies.push(path);
-        bodies.push(sections[1]);
-        bodies.push(sections[2]);
-    }
-    for side in ["port","starboard"] {
-        let name=griffin_spec::physical_ramp_transition_body_name(side);
-        if name==() || name=="" {throw("hull isolation sourced transition body unavailable");}
-        bodies.push(root+"/"+name);
-    }
     bodies.push("/Griffin1SurfaceOps/FLIP");
-    if bodies.len()!=13 {throw("hull isolation sourced body cardinality invalid");}
+    if bodies.len()!=5 {throw("hull isolation sourced body cardinality invalid");}
     bodies
 }
 
@@ -172,29 +153,14 @@ fn _hull_isolation_plan() {
     for name in griffin_spec::landing_leg_names() {
         endpoints.push(root+"/"+name);types.push("PhysicsPrismaticJoint");
     }
-    let ramps=griffin_spec::ramp_names();
-    let hinges=griffin_spec::ramp_root_joint_names();
-    if ramps.len()!=2 || hinges.len()!=2 {throw("hull root ramp identity cardinality invalid");}
-    for name in ramps {endpoints.push(root+"/"+name);types.push("PhysicsRevoluteJoint");}
-    for binding in griffin_spec::ramp_flight_latch_bindings() {
-        for index in 0..hinges.len() {
-            if binding.hinge==hinges[index] {
-                endpoints.push(root+"/"+ramps[index]);types.push("PhysicsFixedJoint");
-            }
-        }
-    }
-    for side in ["port","starboard"] {
-        endpoints.push(root+"/"+griffin_spec::physical_ramp_transition_body_name(side));
-        types.push("PhysicsFixedJoint");
-    }
     endpoints.push("/Griffin1SurfaceOps/FLIP");types.push("PhysicsFixedJoint");
-    if endpoints.len()!=11 || types.len()!=11 {throw("hull root endpoint cardinality invalid");}
+    if endpoints.len()!=5 || types.len()!=5 {throw("hull root endpoint cardinality invalid");}
     let snapshot=query("QueryUsdPrims",#{paths:paths,attrs:[],rels:["physics:body0","physics:body1"]});
-    if snapshot==() || snapshot.error!=() || snapshot.records==() || snapshot.records.len()!=11 {
+    if snapshot==() || snapshot.error!=() || snapshot.records==() || snapshot.records.len()!=5 {
         throw("hull root-cut authored endpoint snapshot unavailable");
     }
     let cut=[];
-    for index in 0..11 {
+    for index in 0..5 {
         let record=snapshot.records[index];
         if record.path!=paths[index] || record.active!=true || record.type_name!=types[index]
             || record.relationships==() || record.relationships["physics:body0"]!=[root]
@@ -342,31 +308,15 @@ fn _values(target, names) {
     values
 }
 
-// The compact egress vehicle authors the folding ramps inactive. A vehicle with
-// only some of the twelve sourced hinges is neither configuration.
-fn _ramps_present() {
-    let names=griffin_spec::ramp_root_joint_names()+griffin_spec::ramp_intermediate_joint_names();
-    let found=0;
-    for name in names {
-        let id=find_path("/Griffin1SurfaceOps/Lander/"+name);
-        if id!=() && id>=0 {found+=1;}
-    }
-    if found!=0 && found!=names.len() {throw("pilot vehicle has an incomplete ramp hinge set: "+found);}
-    found>0
-}
 
 fn _diagnostic(lander, hull_isolated, clearance_verified) {
-    let hinges_observed=!hull_isolated && _ramps_present();
     let physics = query("QueryPhysicsState", #{id: lander});
     let rover = query("QueryPhysicsState", #{id: find_path("/Griffin1SurfaceOps/FLIP")});
-    let hinges = ();
-    if hinges_observed {hinges=griffin_surface_ops::physical_ramp_hinge_report();}
     if physics == () || physics.physics_state_ready != true
         || physics.angular_velocity_radps == () || physics.mass_kg==()
-        || !physics.mass_kg.is_finite() || physics.mass_kg<=0.0
-        || (hinges_observed && (hinges == () || hinges.ok != true)) {
-        return #{ok: false, error: "pilot attitude physical or hinge observation unavailable",
-            physics: physics, hinges: hinges};
+        || !physics.mass_kg.is_finite() || physics.mass_kg<=0.0 {
+        return #{ok: false, error: "pilot attitude physical observation unavailable",
+            physics: physics};
     }
     if rover==() || rover.ok==false || rover.wheel_contacts==() {
         return #{ok:false,error:"pilot FLIP native wheel observation unavailable",rover:rover};
@@ -384,13 +334,6 @@ fn _diagnostic(lander, hull_isolated, clearance_verified) {
             excluded_entity_count:wheel.raycast_filter_excluded_entity_count,
             sample_tick:wheel.sample_tick});
     }
-    let hinge_observations=[];
-    if hinges_observed {for hinge in hinges.hinges {
-        hinge_observations.push(#{name:hinge.name,
-            drive_target_rad:hinge.drive_target_rad,
-            measured_angle_rad:hinge.measured_angle_rad,
-            measured_angular_speed_rad_per_s:hinge.measured_angular_speed_rad_per_s});
-    }}
     let rcs = find_path("/Griffin1SurfaceOps/Lander/AttitudePropulsion");
     let observation = #{ok: true, sim_tick: sim_tick(),
         rotation_xyzw: world_rotation(lander),
@@ -415,9 +358,7 @@ fn _diagnostic(lander, hull_isolated, clearance_verified) {
         leg_rate_mps: _values(lander, ["leg_velocity_px", "leg_velocity_nx",
             "leg_velocity_pz", "leg_velocity_nz"]),
         rover:#{physics_state_ready:rover.physics_state_ready,
-            angular_velocity_radps:rover.angular_velocity_radps,wheel_contacts:wheel_observations},
-        hinges:if !hinges_observed {()} else {#{ok:true,sim_tick:hinges.sim_tick,hinges:hinge_observations}},
-        hinge_observation_state:if hull_isolated {"root_hinge_checks_excluded_for_isolation"} else if !hinges_observed {"ramps_inactive_in_vehicle"} else {"measured"}};
+            angular_velocity_radps:rover.angular_velocity_radps,wheel_contacts:wheel_observations}};
     for name in ["gyro_body_rad_s", "error_body", "requested_torque_nm",
         "commanded_tilt_rad", "pilot_inputs", "pitch_rcs_thrust_n", "leg_rate_mps",
         "roll_yaw_rcs_thrust_n","main_engine_thrust_n","controller_inertia_kgm2",
@@ -447,12 +388,6 @@ fn on_start(me, ctx) {
     if hull!=() && type_of(hull)!="bool" {throw("isolate_hull must be a boolean");}
     if (isolate==true && adapter==true) || (hull==true && (isolate==true || adapter==true)) {
         throw("pilot isolation trial selects one attachment group");
-    }
-    this.ramps_present=_ramps_present();
-    if this.ramps_present {
-        for name in griffin_spec::ramp_root_joint_names() + griffin_spec::ramp_intermediate_joint_names() {
-            track_entity_read(find_path("/Griffin1SurfaceOps/Lander/" + name));
-        }
     }
     if ctx["isolate_leg_joints"] == true {
         for path in _leg_joint_paths() {
@@ -496,8 +431,6 @@ fn on_start(me, ctx) {
     this.maximum_lift = 0.0;
     this.maximum_tap_tilt = 0.0;
     this.pitch_released = false;
-    this.ramp_peak_error_rad = 0.0;
-    this.ramp_peak_rate_rad_s = 0.0;
     this.horizon_s = _study("pilotAttitudeRecoveryDurationS");
     this.tap_duration_s = _study("pilotPitchTapDurationS");
 }
@@ -508,8 +441,6 @@ fn _finish(state, sample, error) {
     print("GRIFFIN_PILOT_ATTITUDE_METRICS " + #{minimum_upright_y: state.minimum_up,
         maximum_rate_rad_s: state.maximum_rate, maximum_lift_m: state.maximum_lift,
         maximum_tap_tilt_rad: state.maximum_tap_tilt,
-        ramp_peak_error_rad:if state.isolate_hull {()} else {state.ramp_peak_error_rad},
-        ramp_peak_rate_rad_s:if state.isolate_hull {()} else {state.ramp_peak_rate_rad_s},
         final_sample: sample, terminal_error: error});
     let checks=[
         t_true(error == "", error),
@@ -525,13 +456,6 @@ fn _finish(state, sample, error) {
     ];
     if state.isolate_hull {
         checks.push(t_true(state.isolation_clearance_verified,"hull isolation did not retire and clear the attachment branches"));
-    } else if !state.ramps_present {
-        checks.push(t_true(!_ramps_present(),"inactive ramps appeared during the pilot trial"));
-    } else {
-        checks.push(t_true(state.ramp_peak_error_rad <= griffin_spec::physical_ramp_hinge_settle_angle_tolerance_rad(),
-            "flight latch allowed ramp stow angle drift: " + state.ramp_peak_error_rad));
-        checks.push(t_true(state.ramp_peak_rate_rad_s <= griffin_spec::physical_ramp_hinge_settle_speed_tolerance_rad_per_s(),
-            "flight latch allowed ramp relative motion: " + state.ramp_peak_rate_rad_s));
     }
     if state.isolate_leg_joints || state.isolate_payload_adapter {
         checks.push(t_true(state.isolation_clearance_verified,"attachment isolation did not retire and clear its bodies"));
@@ -653,12 +577,6 @@ fn on_tick(me, ctx) {
         for tilt in observation.commanded_tilt_rad {
             this.maximum_tap_tilt = max(this.maximum_tap_tilt, tilt.abs());
         }
-        if this.ramps_present && !this.hull_isolated {for hinge in observation.hinges.hinges {
-            this.ramp_peak_error_rad = max(this.ramp_peak_error_rad,
-                griffin_surface_ops::_ramp_angle_error_rad(hinge.measured_angle_rad, hinge.drive_target_rad).abs());
-            this.ramp_peak_rate_rad_s = max(this.ramp_peak_rate_rad_s,
-                hinge.measured_angular_speed_rad_per_s.abs());
-        }}
         print("GRIFFIN_PILOT_ATTITUDE_SAMPLE " + #{phase: this.phase,
             physical: sample, diagnostic: observation});
     }

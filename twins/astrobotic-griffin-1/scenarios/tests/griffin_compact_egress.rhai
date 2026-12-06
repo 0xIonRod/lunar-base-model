@@ -9,9 +9,6 @@ fn on_tick(me,ctx) {
     if this.done || griffin_surface_ops::landed_status().landed!=true {return;}this.done=true;let failures=[];
     if find_path(ROOT+"/Lander/CompactEgress")<0 {failures.push("Compact egress assembly missing");}
     if find_path(ROOT+"/FLIPPayloadAdapterJoint")<0 {failures.push("Payload released without a tether restraint");}
-    for name in ["EgressRampPort","EgressRampStarboard","RampHingePort","RampHingeStarboard","RampSectionHingePort01","RampSectionHingeStarboard01"] {
-        if find_path(ROOT+"/Lander/"+name)>=0 {failures.push("Superseded folding mechanism remains active: "+name);}
-    }
     let proxies=0;
     for track in ["TrackPort","TrackStarboard"] {for i in 0..6 {
         let q=query("QueryUsdPrim",#{path:ROOT+"/Lander/CompactEgress/"+track+"/Contact"+i,attrs:["physics:collisionEnabled"]});
@@ -21,7 +18,7 @@ fn on_tick(me,ctx) {
     let topology=query("PhysicsPerformance",#{});
     if topology.pending_joints!=0 || topology.detach_requests!=0 || topology.joints!=topology.joint_graph_edges {failures.push("Joint topology is not settled");}
     report_structured_verdict(#{ok:failures.len()==0,verdict:if failures.len()==0{"pass"}else{"fail"},
-        check_count:5,pass_count:5-failures.len(),failure_count:failures.len(),failures:failures,
+        check_count:4,pass_count:4-failures.len(),failure_count:failures.len(),failures:failures,
         metrics:#{contact_proxies:proxies,joints:topology.joints,graph_edges:topology.joint_graph_edges,scope:"Measured landing and attached compact egress; tether payout unqualified"}},
         "GRIFFIN COMPACT EGRESS HOLD","GRIFFIN_COMPACT_EGRESS");
 }
