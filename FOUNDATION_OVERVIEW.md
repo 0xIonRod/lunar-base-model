@@ -107,7 +107,7 @@ The maintained LunCoSim workflow is:
    through the API. Logs are diagnostic only and are not authoritative
    telemetry.
 
-The old `sandbox` executable name is retired. The current architecture keeps
+The architecture keeps
 continuous equations in Modelica, structure and typed wiring in USD, and
 event-driven mission policy in Rhai/behavior assets. Rhai must not become a
 per-tick PID, force mixer, or wheel-physics implementation.
@@ -119,15 +119,12 @@ The NASA-side equivalents are documented in:
 - `tools/validate_repository.py`
 - `twins/astrobotic-griffin-1/README.md`
 - `twins/astrobotic-griffin-1/instructions.md`
-- `twins/astrobotic-griffin-1/handover.md`
 
 ## Existing evidence and known gaps
 
-The current Griffin handover records a staged baseline for the generic
-attached lander/rover study and a later re-qualification boundary after ramp
-and release changes. It explicitly says that the final post-change route test
-still needs a new PASS. That evidence must not be represented as a completed
-flight or mission validation result.
+The Griffin Twin's registered verification cases cover the attached
+lander/rover study, landing, release and tethered egress. Their results must not
+be represented as a completed flight or mission validation result.
 
 The repository also has a known validator boundary: `tools/validate_repository.py`
 requires Mission 001 and exactly five root-level scenario files. It passes for
@@ -146,11 +143,9 @@ The main foundation gaps are:
 3. Compose the base assets into a reusable layered scene with explicit
    terrain, habitats, rovers, power, communications, landing-pad, and ISRU
    layers.
-4. Re-qualify the active Griffin landing, ramp, physical-release, and rover
-   route chain on a clean pinned LunCoSim checkout, separately recording
-   deterministic and diagnostic runs.
-5. Update stale handover text that still describes the Griffin package as
-   absent; the package now exists in the tracked NASA repository.
+4. Qualify the Griffin landing, release, tethered egress and rover route chain
+   on a clean pinned LunCoSim checkout, separately recording deterministic and
+   diagnostic runs.
 
 ## Kickoff post draft
 

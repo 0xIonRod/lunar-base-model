@@ -1,7 +1,7 @@
 # Griffin interactive performance acceptance
 
-The user selected **60 FPS at 1280 × 720, High quality, with real-time
-physics on this laptop** on 22 October 2026. This is an interactive simulator
+The target is **60 FPS at 1280 × 720, High quality, with real-time physics on
+the reference laptop**. This is an interactive simulator
 target, independent of flight-model calibration and component conformance.
 
 Use the production executable, standard PBR materials, authored shadows and
@@ -10,8 +10,7 @@ the complete Griffin/FLIP mission model. Changing to unlit materials, reducing
 terrain quality, disabling physical systems or dropping simulation steps does
 not qualify the target.
 
-Measure the same 24-second settled window used in the earlier mission
-checkpoint in `verification.md`. Enter that window only after the mission's
+Measure a 24-second settled window of the mission. Enter that window only after the mission's
 authored verdict, ready admission, resolved connections and completed terrain
 streaming. Record the active camera and physical viewport dimensions before
 and after the window, with a rendered capture of the actual scene. An Editor
@@ -33,11 +32,5 @@ render resolution. Record executable and source hashes, GPU/driver, quality,
 camera, terrain residency, and concurrent CPU/GPU work. A contention-affected
 sample is diagnostic evidence, not clean acceptance.
 
-Status: open. The native motor/latch sequencing repair passed the 16-check
-headless mission in its recorded source cohort. The latest cleaned model
-completes ramp deployment but fails the later surface route. Landing stability
-and the shared physics repair remain open in optimization. No clean qualifying
-windowed mission performance window has been measured. Component passes and
-Editor/scene captures do not establish this target. The earlier 32.37 FPS /
-0.5658 simulation-seconds-per-wall-second checkpoint does not meet the selected
-target and remains evidence for its own source cohort.
+Status: open. No qualifying windowed mission performance window has been
+measured; component passes and Editor captures do not establish this target.

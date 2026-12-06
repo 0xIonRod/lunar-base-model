@@ -272,26 +272,6 @@ fn griffin_camera_focus_plan(doc, edit_target, root) {
         name:"lunco:cameraFollowHeight",type_name:"double",value:height.to_string()}}]}
 }
 
-fn remove_legacy_semantic_string_ops(doc, edit_target, path) {
-    let record = assembly_builder::composed_query(doc, #{path: path,
-        attrs: ["lunco:collider:geometrySource", "lunco:requirement",
-            "lunco:component_role", "lunco:mechanism",
-            "lunco:mass_properties_status"],
-        children: false});
-    let ops = [];
-    if support::query_ok(record) && record.attrs != () {
-        for name in ["lunco:collider:geometrySource", "lunco:requirement",
-            "lunco:component_role", "lunco:mechanism",
-            "lunco:mass_properties_status"] {
-            if record.attrs[name] != () {
-                ops.push(#{RemoveAttribute: #{edit_target: edit_target,
-                    path: path, name: name}});
-            }
-        }
-    }
-    ops
-}
-
 fn _sysml_number(report, name) {
     // A full Twin audit can be incomplete for unrelated requirement or source
     // registry issues while the revision-pinned SysML model still resolves
@@ -843,8 +823,7 @@ fn physical_top_deck_collider_geometry() {
 }
 
 /// Return one generation-bound Editor plan for the octagonal perimeter and
-/// rover platform. The obsolete solid convex hull is removed before any new
-/// colliders are authored through the typed Editor journal.
+/// rover platform, authored through the typed Editor journal.
 fn physical_top_deck_collider_plan(doc, edit_target, root) {
     if doc == () || edit_target == () || !support::absolute_root(root) {
         return support::plan_error("griffin_visual_component_assembly", "physical_top_deck_collider_plan requires a document, edit target, and absolute root");
@@ -863,15 +842,6 @@ fn physical_top_deck_collider_plan(doc, edit_target, root) {
         #{path: adapter_source_path, children: false});
     if !support::query_ok(adapter_source) || adapter_source.type_name != "Mesh" {
         return support::plan_error("griffin_visual_component_assembly", adapter_source_path + ": source-owned rover platform mesh is required");
-    }
-    for op in remove_legacy_semantic_string_ops(doc, edit_target,
-        root + "/PayloadAdapter") {
-        ops.push(op);
-    }
-    let legacy_path = root + "/TopDeckCollisionProxy";
-    if support::query_ok(assembly_builder::composed_query(doc,
-        #{path: legacy_path, children: false})) {
-        ops.push(#{RemovePrim: #{edit_target: edit_target, path: legacy_path}});
     }
     for beam in geometry.ring_beams {
         let path = root + "/" + beam.name;
@@ -899,12 +869,9 @@ fn physical_top_deck_collider_plan(doc, edit_target, root) {
                 value: attribute.value}});
         }
         // approximation is a PhysicsMeshCollisionAPI property. These are
-        // primitive Cube colliders, so clear any obsolete local opinion.
+        // primitive Cube colliders, so clear any local approximation opinion.
         ops.push(#{RemoveAttribute: #{edit_target: edit_target, path: path,
             name: "physics:approximation"}});
-        for op in remove_legacy_semantic_string_ops(doc, edit_target, path) {
-            ops.push(op);
-        }
         ops.push(#{SetRelationship: #{edit_target: edit_target, path: path,
             name: "lunco:collider:geometrySource",
             targets: [perimeter_source_path]}});
@@ -942,15 +909,12 @@ fn physical_top_deck_collider_plan(doc, edit_target, root) {
             name: attribute.name, type_name: attribute.type_name,
                 value: attribute.value}});
     }
-    for op in remove_legacy_semantic_string_ops(doc, edit_target, adapter_path) {
-        ops.push(op);
-    }
     ops.push(#{SetRelationship: #{edit_target: edit_target, path: adapter_path,
         name: "lunco:collider:geometrySource", targets: [adapter_source_path]}});
     ops.push(#{SetApiSchemas: #{edit_target: edit_target, path: adapter_path,
         schemas: ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]}});
     #{ok: true, kind: "griffin_physical_top_deck_collider", doc_id: doc,
-      removed_legacy_path: legacy_path, ring_beam_count: geometry.ring_beams.len(),
+      ring_beam_count: geometry.ring_beams.len(),
       adapter_path: adapter_path, profile_vertex_count: geometry.profile_vertex_count,
       ring_center_y_m: geometry.ring_center_y_m,
       ring_section_m: geometry.ring_section_m,
@@ -1058,12 +1022,11 @@ fn physical_top_deck_collider_observation(doc, root) {
     let max_transform_error = 0.0;
     let open_interior_radius = 1.0e30;
     let root_record = records[expected.ring_beams.len() + 1];
-    let old_hull_removed = root_record.type_name == "Xform"
+    let root_consistent = root_record.type_name == "Xform"
         && root_record.doc_id == doc_id
         && root_record.document_generation == document_generation
         && root_record.stage_generation == stage_generation
-        && root_record.children != ()
-        && !root_record.children.contains(root + "/TopDeckCollisionProxy");
+        && root_record.children != ();
     for index in 0..expected.ring_beams.len() {
         let beam = expected.ring_beams[index];
         let record = records[index];
@@ -1165,7 +1128,7 @@ fn physical_top_deck_collider_observation(doc, root) {
     let adapter_cooked_geometry_matches = _griffin_cooked_hull_matches_points(
         adapter.collision_geometry, expected.adapter_points, tolerance);
     let source_geometry_linked = all_beams_source_linked && adapter_source_linked;
-    let topology_matches = old_hull_removed && expected.ring_beams.len() == 8
+    let topology_matches = root_consistent && expected.ring_beams.len() == 8
         && all_beams_match && all_beam_geometry_matches && adapter_matches
         && adapter_cooked_geometry_matches && open_interior_radius > 0.0;
     let collision_enabled = all_beams_collide && adapter_collides;
@@ -1178,7 +1141,7 @@ fn physical_top_deck_collider_observation(doc, root) {
     let ok = topology_matches && collision_enabled && proxy_hidden
         && cooked_convex_geometry && source_geometry_linked;
     #{ok: true, state: if ok { "pass" } else { "fail" },
-      legacy_hull_removed: old_hull_removed, ring_beam_count: expected.ring_beams.len(),
+      ring_beam_count: expected.ring_beams.len(),
       topology_matches: topology_matches, profile_deviation_m: profile_deviation,
       source_geometry_linked: source_geometry_linked,
       ring_source_geometry_linked: all_beams_source_linked,
@@ -2564,8 +2527,8 @@ fn _component_cylinder_visual_ops(doc, edit_target, parent, name,
     let ops = [];
     let scalar_type = "double";
     if exists {
-        // UsdGeom radius/height are double; normalize retired float overrides
-        // through typed remove/set operations instead of a name-based schema map.
+        // UsdGeom radius/height are double; re-author any differently typed
+        // opinion through typed remove/set operations.
         for attr in ["radius", "height", "extent"] {
             if existing.attrs[attr] != () {
                 ops.push(#{RemoveAttribute:#{edit_target:edit_target,path:path,name:attr}});
@@ -3232,13 +3195,6 @@ fn refine_griffin_engine_skirt_plan(doc, edit_target, root) {
     if !ring.ok {return support::plan_error("griffin_visual_component_assembly", ring.error);}
     let paths=[root+"/"+name];
     let ops=[];
-    // Retire the square-frame topology through the document owner.
-    for name in ["RailFront","RailRear","RailPort","RailStarboard"] {
-        let path=root+"/"+name;
-        if support::query_ok(support::component_query(doc,path)) {
-            ops.push(#{RemovePrim:#{edit_target:edit_target,path:path}});
-        }
-    }
     let existing=support::component_query(doc,paths[0]);
     if support::query_ok(existing) && existing.type_name!="Mesh" {
         return support::plan_error("griffin_visual_component_assembly", paths[0]+": expected Mesh");
@@ -3262,8 +3218,8 @@ fn refine_griffin_engine_skirt_plan(doc, edit_target, root) {
         name:"purpose",type_name:"token",value:"\"render\""}});
     ops.push(#{SetAttribute:#{edit_target:edit_target,path:adapter_path,
         name:"physics:collisionEnabled",type_name:"bool",value:"false"}});
-    // The exhaust remains open. Outer/inner walls and real lip faces replace
-    // the former zero-thickness sheet and double-sided rendering workaround.
+    // The exhaust stays open. Outer/inner walls and real lip faces give the
+    // skirt finite thickness.
     let shell_path = root + "/EngineSkirtShell";
     let shell = support::component_query(doc, shell_path);
     if support::query_ok(shell) && shell.type_name != "Mesh" {
@@ -3565,7 +3521,7 @@ fn griffin_engine_cluster_exhaust_plan(doc, edit_target, root) {
 
 
 
-// Replace obsolete inline flight-model render primitives with references to
+// Replace inline flight-model render primitives with references to
 // the same maintained component assets used by the visual review assembly.
 // Engine and solar stations are read from GriffinVisualConfiguration; shared
 // component files remain the only owners of their shapes and dimensions.
@@ -3873,17 +3829,6 @@ fn griffin_surface_finish_plan(doc, edit_target, root) {
         ops.push(#{SetRelationship: #{edit_target: edit_target, path: path,
             name: "material:binding", targets: [material]}});
     }
-    // Retire the obsolete solid disc: Bus/RoverPayloadDeck owns the
-    // maintained platform, while AdapterPlate retains its physical interface.
-    let legacy_path = root + "/PayloadAdapter/AdapterRing";
-    let legacy = assembly_builder::composed_query(doc,
-        #{path: legacy_path, children: false, attrs: ["physics:collisionEnabled"]});
-    if support::query_ok(legacy) {
-        if legacy.type_name != "Cylinder" || legacy.attrs["physics:collisionEnabled"] != false {
-            return support::plan_error("griffin_visual_component_assembly", "Legacy adapter disc must be an identified render-only Cylinder");
-        }
-        ops.push(#{RemovePrim: #{edit_target: edit_target, path: legacy_path}});
-    }
     #{ok: true, ops: ops}
 }
 
@@ -4062,7 +4007,7 @@ fn griffin_high_gain_plan(doc, edit_target, root) {
         let reflector=assembly_builder::composed_query(doc,
             #{path:path+"/YawHead/DishGimbal/DishHead/Reflector",attrs:[],children:false});
         if existing.type_name!="Xform" || !support::query_ok(reflector) || reflector.type_name!="NurbsPatch" {
-            return support::plan_error("griffin_visual_component_assembly", "replace the obsolete antenna root before referencing the shared mechanism");
+            return support::plan_error("griffin_visual_component_assembly", "replace the inline antenna root before referencing the shared mechanism");
         }
     } else {
         ops.push(#{AddPrim:#{edit_target:edit_target,parent_path:root,name:"HighGainDish",
@@ -4178,7 +4123,8 @@ fn axial_landing_gear_plan(doc, edit_target, root) {
             ops.push(#{SetAttribute:#{edit_target:edit_target,path:path+"/Tube",name:"primvars:displayColor",type_name:"color3f[]",value:"[(0.62,0.65,0.69)]"}});
         }
         ops.push(#{SetAttribute:#{edit_target:edit_target,path:leg,name:"physics:mass",type_name:"float",value:foot_mass.to_string()}});
-        // Migrate the legacy float3 opinion to the schema's point3f type.
+        // Author centerOfMass with the schema's point3f type, replacing any
+        // differently typed opinion.
         ops.push(#{RemoveAttribute:#{edit_target:edit_target,path:leg,name:"physics:centerOfMass"}});
         ops.push(#{SetAttribute:#{edit_target:edit_target,path:leg,name:"physics:centerOfMass",type_name:"point3f",value:assembly_edit::tuple3_literal(vec3_array(foot))}});
         let spring=leg+"_Spring";

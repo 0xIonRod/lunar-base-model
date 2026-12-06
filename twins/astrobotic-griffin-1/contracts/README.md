@@ -1,11 +1,5 @@
 # Griffin contract architecture
 
-The [contact-model validity contract](griffin-contact-validity.md) records
-high-energy impact containment and its nominal-descent control against GR-040.
-The [CAD FLIP integration checkpoint](flip-cad-integration-2026-10-27.md)
-records the current rover, the upstream merge, focused acceptance and required
-simulator integration changes.
-
 This folder is the reviewable design-contract layer for the Griffin Twin. It
 does not contain USD source and it is not a second runtime loader. The
 executable contract surface remains in `../tools/`, because the current Twin
@@ -39,15 +33,15 @@ the shared journal boundary.
 Do not duplicate a numeric requirement in a scene file and a script. A value
 belongs in its domain or component SysML package; Rhai observers read that
 source through the generic SysML query and evaluator. The Markdown records the
-ownership and migration boundary. A value that is not source-backed must
+ownership boundary. A value that is not source-backed must
 remain explicitly marked as a study proxy or `TBD`.
 
 `../requirements/griffin_vehicle_assembly.sysml` defines the system-level part
 composition, subsystem multiplicities, and cross-asset FLIP payload reference.
 `GriffinVisualConfiguration` remains the owner of the assembly frame and
-ordered instance stations. Their identity arrays and legacy count aliases are
-not yet fully collapsed into the graph, and the graph does not yet provide
-automatic source-feature-to-USD or provider bindings.
+ordered instance stations. Identity arrays and count attributes sit beside the
+graph, which does not provide automatic source-feature-to-USD or provider
+bindings.
 
 ## Check execution
 
@@ -67,8 +61,8 @@ co-located SysML source and confirms the selected
 `Griffin1Requirements::Verify_GriffinRequirements` case exists. Supported
 source-defined scalar predicates execute through the generic constraint IR.
 Rhai selects providers, reads composed observations, orchestrates checks, and
-formats evidence; structural geometry predicates still need generic Rust USD
-providers before their migration is complete.
+formats evidence; structural geometry predicates are evaluated in Rhai until
+generic Rust USD providers exist for them.
 
 Live authoring must use typed `ApplyUsdOps` plans through the Editor tools. A
 check failure is evidence for the next edit; it is never repaired by hiding a
@@ -97,9 +91,31 @@ remain render-only and do not replace the dynamic tank bodies.
 
 ## Planned evolution
 
-The current monolithic engine is intentionally kept behind the stable public
-library name while the contract data and documentation are separated. Future
-suite modules may be added as additional flat `tools/*.rhai` libraries (for
+The check engine sits behind the stable public library name. Further suite modules may be added as additional flat `tools/*.rhai` libraries (for
 example `griffin_checks_geometry.rhai`) and called by the facade. A recursive
 tool directory would require a generic loader change in Rust and is not needed
 for this Twin.
+
+## Contracts
+
+| Contract | Scope |
+|---|---|
+| [system-architecture.md](system-architecture.md) | Subsystem ownership, runtime interactions, model fidelity and release qualification |
+| [parts.md](parts.md) | Part obligations and provenance |
+| [checks.md](checks.md) | Active and planned requirement checks |
+| [verification.md](verification.md) | Current verification boundary |
+| [implementation_gaps.md](implementation_gaps.md) | Open model, standards and simulator gaps |
+| [griffin-contact-validity.md](griffin-contact-validity.md) | GR-040 contact-model validity and crash handling |
+| [griffin-compact-egress.md](griffin-compact-egress.md) | Compact egress tracks and manual release |
+| [flip-controlled-egress.md](flip-controlled-egress.md) | Tethered FLIP descent study |
+| [flip-motion-runtime.md](flip-motion-runtime.md) | FLIP motion, steering and wheel-force model |
+| [flip-parameters.md](flip-parameters.md) | FLIP mission-model parameters |
+| [griffin-power-thermal.md](griffin-power-thermal.md) | Solar power and cooling |
+| [griffin-solar-geometry.md](griffin-solar-geometry.md) | Solar array geometry |
+| [griffin-solar-collision.md](griffin-solar-collision.md) | Solar panel stock colliders |
+| [griffin-engine-skirt.md](griffin-engine-skirt.md) | Engine skirt geometry |
+| [griffin-june-bus.md](griffin-june-bus.md) | Bus appearance from the June integration photograph |
+| [griffin-performance.md](griffin-performance.md) | Interactive performance target |
+| [griffin-verification-context.md](griffin-verification-context.md) | Shared environment of the powered component fixtures |
+| [science-imaging-payloads.md](science-imaging-payloads.md) | METAL and LandCam-X instruments |
+| [authoring.md](authoring.md), [declarative-assembly.md](declarative-assembly.md) | Typed authoring procedure and declarative assembly proposal |

@@ -62,9 +62,8 @@ package GriffinLandingLegRequirements {
         attribute memberEndpointToleranceM : Real = .002;
         attribute footPadRadiusM : Real = .35;
         attribute footPadHeightM : Real = .04;
-        // Remove the legacy -0.43 m whole-leg rest translation by baking that
-        // offset only into the foot/hub nominal datums. Upper anchors stay at
-        // their bus/skirt stations. At body Y=.44 the pad bottom remains Y=0;
+        // The foot/hub nominal datums carry the leg rest offset; upper anchors
+        // stay at their bus/skirt stations. At body Y=.44 the pad bottom remains Y=0;
         // radial support reach is retained. No ground mesh is moved.
         attribute footPadCenterYM : Real = -1.32;
         // Axial suspension study values. The target is zero at the nominal
@@ -75,19 +74,16 @@ package GriffinLandingLegRequirements {
         attribute springDampingNsPerM : Real = 19000.0;
         attribute springMaxForceN : Real = 12000.0;
         // Replaceable mechanics study, not flight hardware specifications.
-        /* Axial suspension proxy, 2026-10-03. Use one bus-to-foot primary
+        /* Axial suspension proxy. Use one bus-to-foot primary
          * slider; barrel geometry belongs to
-         * the bus and piston geometry to the foot. No intermediate pin bodies.
-         * This replaces the inferred hinged V-brace mechanism, whose rotating
-         * shock caused sideways pad motion in the owned runtime observation.
-         * The user requires motion along the primary connection line. Public
+         * the bus and piston geometry to the foot. No intermediate pin bodies;
+         * the user requires motion along the primary connection line. Public
          * hardware photos establish the three-member appearance, not the
          * flight joint topology or force/stroke curve. Secondary braces remain
          * a compliant appearance proxy: their foot attachment follows the
          * piston and their upper endpoints translate during compression.
          * No rigid flight-brace closure under load is claimed.
-         * Historical 2026-10-03 sizing datums, preceding the 2026-10-22
-         * broad-face packaging correction: primary length 1.4264168 m, vertical span 1.26 m,
+         * Sizing basis: primary length 1.4264168 m, vertical span 1.26 m,
          * cos(inclination)=0.883332. Reconstruction assembly mass 5510 kg,
          * lunar g=1.62 m/s2 give quarter vertical load 2231.55 N and axial
          * load 2526.3 N. k=85000 N/m gives about 0.0297 m compression,
@@ -132,7 +128,7 @@ package GriffinLandingLegRequirements {
         attribute runtimeContactToleranceM : Real = 0.005;
         attribute settledContactToleranceM : Real = 0.001;
         // Collision-bench initial poses, not vehicle dimensions. Native DEM
-        // footprint sampling on 2026-10-20 measured maxima 0.409260 m at the
+        // footprint sampling measured maxima 0.409260 m at the
         // four pads and 0.711725 m over FLIP's conservative rotated footprint.
         // Add the respective 0.44/0.50 m unloaded bottom offsets and 0.25 m
         // spawn clearance, then round heights upward to a centimetre. Gravity
@@ -259,7 +255,7 @@ package GriffinLandingLegRequirements {
         require GLLC009_SpringFrameAlignment {
             in toleranceDeg = GriffinLandingLegAssembly::physicalLegRotationToleranceDeg;
         }
-        doc /* GLL-009 [mechanical interface] each leg's visible BodyMountArm shall overlap the octagonal PerimeterFrame and its MountAxle by at least bodyMountOverlapM. The primary shock barrel geometry shall belong to the bus at its outer-frame anchor and the piston geometry to the foot hub. Only the axial spring may translate the piston and foot along the barrel connection line; the legacy skirt brace hinge shall be absent. Mount sleeves, clevises and the bus bracket belong to the bus, not the translating foot or piston. One bus-to-foot prismatic joint forms the axial mechanism per leg; both joint frames shall coincide at the nominal foot hub. No separate shock rigid bodies, upper/lower pins or brace hinge remain. The sleeve upper edge shall meet the internal frame lower edge within the endpoint tolerance, so the primary shock stays below the perimeter structure. A vertical bus-mount bracket connects that sleeve to the lower perimeter ring. Mount geometry is derived from the bus envelope, frame section, leg station, and clevis dimensions; it is not a second placement table. The explicit measurement tolerance covers floating-point bound readback only and does not reduce the physical overlap datum. */
+        doc /* GLL-009 [mechanical interface] each leg's visible BodyMountArm shall overlap the octagonal PerimeterFrame and its MountAxle by at least bodyMountOverlapM. The primary shock barrel geometry shall belong to the bus at its outer-frame anchor and the piston geometry to the foot hub. Only the axial spring may translate the piston and foot along the barrel connection line; no skirt brace hinge shall exist. Mount sleeves, clevises and the bus bracket belong to the bus, not the translating foot or piston. One bus-to-foot prismatic joint forms the axial mechanism per leg; both joint frames shall coincide at the nominal foot hub. No separate shock rigid bodies, upper/lower pins or brace hinge remain. The sleeve upper edge shall meet the internal frame lower edge within the endpoint tolerance, so the primary shock stays below the perimeter structure. A vertical bus-mount bracket connects that sleeve to the lower perimeter ring. Mount geometry is derived from the bus envelope, frame section, leg station, and clevis dimensions; it is not a second placement table. The explicit measurement tolerance covers floating-point bound readback only and does not reduce the physical overlap datum. */
     }
     constraint def GLLC010_SpringRestPoseMatchesTouchdownDatum {
         in vehicleReferenceTouchdownY : Real;

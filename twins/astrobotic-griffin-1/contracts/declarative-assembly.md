@@ -1,6 +1,6 @@
 # Minimal relationship-driven assembly
 
-Proposal only; no new loader or solver is shipped in this change.
+Status: proposal. No loader or solver implements it.
 
 Start with a small JSON list of **frame mates**. Each says which component
 interface attaches to which host interface. Component dimensions and their

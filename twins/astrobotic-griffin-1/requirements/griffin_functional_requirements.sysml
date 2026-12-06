@@ -69,8 +69,8 @@ package GriffinFunctionalRequirements {
          * reprojected LROC NOBILE03 crop; the selected touchdown anchor remains
          * a study location, not an Astrobotic site ICD. Contact observations,
          * DEM heights and sample ticks are retained at the egress-exit boundary.
-         * Source/rationale: user removal request and the artificial apron edge
-         * causing route stall in the 2026-10-04 production run. Verify through
+         * Source/rationale: user removal request; an artificial apron edge
+         * stalls the route. Verify through
          * Griffin1Requirements::Verify_GriffinSurfaceOperations.
          */
     }

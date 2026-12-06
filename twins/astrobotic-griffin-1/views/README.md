@@ -33,8 +33,8 @@ mission's native wrench bridge. They are not static USD signal connections;
 enable **Scenario access** to inspect the admitted scenario reads and writes
 as a separate dashed overlay. Counts and exact endpoints remain available when
 grouped cards aggregate repeated accesses. Access declarations authorize actions;
-they do not claim measured force-transfer provenance. The exit ramp is static.
-See `contracts/griffin-safe-egress-2026-11-13.md` for the guarded deployment and
+they do not claim measured force-transfer provenance. The egress tracks are static.
+See `contracts/flip-controlled-egress.md` for the guarded deployment and
 explicit disconnect contract.
 
 USD owns topology; these view files own grouping and placement. New composed

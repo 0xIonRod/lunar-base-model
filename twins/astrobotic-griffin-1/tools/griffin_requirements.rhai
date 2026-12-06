@@ -1106,12 +1106,12 @@ fn _body_shape_report(doc_id, root) {
         findings.push(_layout_finding("GR-018", deck_path,
             "open octagonal perimeter and rover platform colliders do not match the SysML source readback"));
     }
-    for old in ["BoxyAirframe", "IsogridDeck"] {
-        let path = root + "/" + old;
-        let obsolete = _layout_query(doc_id, path, [], false);
-        if _ok(obsolete) {
+    for inherited in ["BoxyAirframe", "IsogridDeck"] {
+        let path = root + "/" + inherited;
+        let record = _layout_query(doc_id, path, [], false);
+        if _ok(record) {
             findings.push(_layout_finding("GR-018", path,
-                "obsolete visible body/deck assembly must be removed"));
+                "inherited generic-lander body/deck assembly must be removed"));
         }
     }
     #{findings: findings, collider_observation: body}
@@ -1317,11 +1317,11 @@ fn _leg_layout_report(doc_id, root) {
     findings
 }
 
-fn _legacy_visibility_report(doc_id, root) {
+fn _inherited_geometry_report(doc_id, root) {
     let findings = [];
-    // These are obsolete source/proxy prims. They must be removed from the
-    // Griffin composition, not merely hidden, so a later consumer cannot
-    // accidentally reactivate a second body.
+    // Geometry inherited from the generic LunCoSim lander. It must be removed
+    // from the Griffin composition, not merely hidden, so a later consumer
+    // cannot accidentally reactivate a second body.
     for name in ["SolarWingPX", "SolarWingNX",
                  "Hull", "UpperDeck",
                  "LandingLegFrontPort", "LandingLegRearPort",
@@ -1334,7 +1334,7 @@ fn _legacy_visibility_report(doc_id, root) {
         let record = _layout_query(doc_id, path, ["visibility"], false);
         if _ok(record) {
             findings.push(_layout_finding("GR-020", path,
-                "obsolete comparison/proxy geometry must be deleted, not hidden"));
+                "inherited generic-lander geometry must be deleted, not hidden"));
         }
     }
     let bell = _layout_query(doc_id, root + "/Nozzle/Bell", ["visibility"], false);
@@ -1357,7 +1357,7 @@ fn layout_report(doc_id, root) {
                    _leg_layout_report(doc_id, root),
                    _tank_layout_report(doc_id, root),
                    _engine_layout_report(doc_id, root),
-                   _legacy_visibility_report(doc_id, root)] {
+                   _inherited_geometry_report(doc_id, root)] {
         for finding in result { findings.push(finding); }
     }
     #{ok: findings.len() == 0, root: root, doc_id: doc_id, findings: findings,

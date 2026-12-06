@@ -1,13 +1,11 @@
 # Griffin and FLIP material register
 
-The [30 October texture refinement](../contracts/texture-refinement-2026-10-30.md)
-adds a Twin-owned two-scale blanket shader, directional hardware grain and
-area-preserving photovoltaic electrode filtering. It supersedes the appearance
-mapping below for the bus/tank/skirt covers: those now use
-`thermal_blanket.wesl`, with the original component palettes and coarse-fold
-controls retained. Engineering identities and confidence remain unchanged.
+The bus, tank and skirt covers use the Twin-owned two-scale blanket shader
+`thermal_blanket.wesl` with their component palettes and coarse-fold controls;
+hardware uses directional grain, and photovoltaic electrodes use area-preserving
+filtering.
 
-Reviewed 29 October 2026. This register separates manufacturer statements,
+Sources reviewed 29 October 2026. This register separates manufacturer statements,
 photographic appearance and renderer assumptions. A material's appearance does
 not establish its composition or qualified mechanical/thermal properties.
 
@@ -49,38 +47,21 @@ schedule evidence.
 | FLIP tread blades | Stainless-steel/composite architecture confirmed | Existing Blade metal and dark Carrier networks distinguish roles | Exact steel and composite regions remain a reconstruction; no rubber or NiTi claim. |
 | Wheel carrier | Proprietary superelastic material confirmed | Existing dark Carrier finish | Dark dielectric appearance is a visual selection, not identification as elastomer. |
 | Cables, springs, rim and hub | Metal visually inferred; grades unknown | Existing Cable and Metal networks | Do not reuse tread stainless identity for every wheel part without evidence. |
-| Solar cells | Griffin triple-junction technology confirmed; detailed stack and FLIP chemistry unknown | `photovoltaic_finish.wesl`, dark face, filtered fine electrodes | UI now says cell-face color, avoiding an unsupported silicon identity. Pattern spacing is illustrative. |
+| Solar cells | Griffin triple-junction technology confirmed; detailed stack and FLIP chemistry unknown | `photovoltaic_finish.wesl`, dark face, filtered fine electrodes | UI says cell-face color, avoiding an unsupported silicon identity. Pattern spacing is illustrative. |
 
-## Shader changes and review boundary
+## Shader notes
 
-The new woven-webbing shader binds only the two compact rest-routing strips.
-It replaces their inherited ramp-plate appearance with a rough, nonmetallic
-fabric surface. Its analytic weave fades below pixel resolution; unresolved
-detail increases roughness slightly. Emission is zero. Existing mission Sun,
-lights, camera exposure, geometry, masses and contact materials are unchanged.
+The woven-webbing shader binds only the two compact rest-routing strips: a rough,
+nonmetallic fabric surface whose analytic weave fades below pixel resolution, with
+unresolved detail slightly increasing roughness and zero emission. Its fine weave
+appearance and moving-camera anti-aliasing are unverified.
 
-The photovoltaic shader's electrode filtering now blends the resolved line
-coverage into its area average once. Previously the line mask was attenuated
-twice during the transition. The correction retains the source pitch/width
-and avoids an unnecessary dark transition as detail becomes subpixel.
+The photovoltaic shader blends the resolved electrode line coverage into its area
+average once, keeping the source pitch and width and avoiding a dark transition as
+detail becomes subpixel.
 
-All PBR color, roughness and grain values remain visual estimates. They do not
-drive Modelica thermal behavior. The generic typed cross-domain material/finish
-binding adapter remains a tooling gap; this catalogue is a source record, not
-an automatic engineering-material resolver. The existing static review scene
-has historical review-fill settings; use the operational Twin to assess its
-authored lunar illumination.
-
-Native material readback: compact component generation 13, projected generation
-13, projection_ready true, both strips bound to the Webbing network and explicit
-SaveDocument completed. Both shader files pass WESL validation. The opened Twin
-source set includes the catalogue and resolves with no SysML errors/warnings;
-standalone catalogue validation requires that source set for its wheel references.
-RuntimeDiagnostics reports zero errors/warnings in the assembly review.
-
-The isolated Editor preview remained blank with no image rectangle after
-OpenUsdPreview renewal and a layout reset. The assembly renders, but its rest
-strips are occluded or in deep shadow from the inspected cameras. Fine weave
-appearance and a moving-camera anti-aliasing check remain unverified. This is
-a saved shader draft with typed readback, not a completed close-up visual gate.
-No light was added to make the dark-side fabric readable.
+All PBR color, roughness and grain values are visual estimates. They do not drive
+Modelica thermal behavior. The typed cross-domain material/finish binding adapter
+is a tooling gap; this catalogue is a source record, not an automatic
+engineering-material resolver. Use the operational Twin to assess the authored
+lunar illumination.

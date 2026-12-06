@@ -29,9 +29,8 @@ fn on_tick(me,ctx) {
     }
     let fuel=get(this.main,"test_fuel_mass");
     let oxidizer=get(this.main,"test_oxidizer_mass");
-    // Observe actual depletion, rather than assuming an inherited flow empties
-    // the 5 kg fixture in three seconds. A 10 s study timeout bounds a failed
-    // feed/command. Rationale: requirements/griffin-size-evidence.md.
+    // Observe actual depletion of the 5 kg fixture. A 10 s study timeout bounds
+    // a failed feed/command. Rationale: requirements/griffin-size-evidence.md.
     if fuel!=() && oxidizer!=() && fuel>0.0 && oxidizer>0.0 && this.elapsed<10.0 {return;}
     // One second lets the shared availability boundary and .08 s valve
     // response settle; this does not close the still-held command.

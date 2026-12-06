@@ -123,13 +123,13 @@ package GriffinVisualConfigurationRequirements {
         // This station is the one review-scene placement source.
         attribute visualReviewFlipStation : Position = (0.0, 3.075, 0.0);
 
-        /* SIZE ESTIMATE, 2026-09-30; rationale and uncertainties are in
+        /* SIZE ESTIMATE; rationale and uncertainties are in
          * requirements/griffin-size-evidence.md. NASA MSS 2024, slide 8
-         * (https://ntrs.nasa.gov/citations/20240004236) labels the older
+         * (https://ntrs.nasa.gov/citations/20240004236) labels the
          * VIPER-configured vehicle envelope 4.5 m by 2.0 m, not its bus.
          * The visual reconstruction uses a 4.5 m bus span, which keeps FLIP and
          * the diagonal array faces inside the frame. This is a packaging
-         * estimate selected with the operator, not a reinterpretation of the historical overall label as
+         * estimate selected with the operator, not a reinterpretation of that overall label as
          * a measured current bus dimension.
          * Current hardware photo https://www.astrobotic.com/griffin-1-lunar-lander-unveiled-ahead-of-environmental-testing/
          * supplies a relative peripheral-array silhouette, not a calibrated bus
@@ -155,9 +155,8 @@ package GriffinVisualConfigurationRequirements {
         attribute silverDisplayColor : Real[3] = (.55, .58, .62);
         attribute silverMetallic : Real = .75;
         attribute silverRoughness : Real = .42;
-        /* Photo-inspired silver-gray blankets, revised 27 October 2026.
-         * Display-only values are owned once by GriffinPresentationStudy.
-         * Supersedes the earlier requested gold presentation. */
+        /* Photo-inspired silver-gray blankets.
+         * Display-only values are owned once by GriffinPresentationStudy. */
         attribute busFoilValleyColor : Real[3] = (.24, .27, .30);
         attribute busFoilCrinkleDensity : Real = 12.0;
         attribute busFoilFacetContrast : Real = .62;
@@ -214,7 +213,7 @@ package GriffinVisualConfigurationRequirements {
 
         /* Linear scene-referred display colors are visual design parameters;
          * Rhai consumes these values but does not define a second palette. */
-        /* Exposed aluminum frame appearance, revised 2026-10-03.
+        /* Exposed aluminum frame appearance.
          * Astrobotic describes an aluminum frame:
          * https://www.astrobotic.com/lunar-delivery/landers/griffin-lander/ .
          * Silver members are visible in the hardware photograph:
@@ -288,7 +287,7 @@ package GriffinVisualConfigurationRequirements {
         attribute tankSupportOpeningSegments : Integer = 16;
         attribute tankSupportPlanes : Real[3] = (0.37, 0.0, -0.37);
 
-        /* Central eight-sided upper and lower adapter shells stay inside the tank and engine envelopes. The former 3.08 m top span crossed the four tank columns and peripheral nozzles. The revised 0.54 m upper diameter, 0.75 m lower maximum diameter and 25 mm shell thickness are packaging estimates, not supplier CAD. Source: central adapter architecture in Astrobotic Payload User Guide (August 2021 v5.02), pp.25-26, https://www.astrobotic.com/wp-content/uploads/2022/01/PUGLanders_011222.pdf. Their diameters are limited by this study tank/engine stations and clearances; no public dimensions calibrate them. The compact 0.64 m peripheral engine station radius and derived 0.189974 m bell radius leave 0.075026 m outside the lower shell, exceeding the shared 0.06 m study clearance. The central engine also retains 0.130026 m inside its bore. Upper and lower buckets bridge the central structure;
+        /* Central eight-sided upper and lower adapter shells stay inside the tank and engine envelopes. The 0.54 m upper diameter, 0.75 m lower maximum diameter and 25 mm shell thickness are packaging estimates, not supplier CAD. Source: central adapter architecture in Astrobotic Payload User Guide (August 2021 v5.02), pp.25-26, https://www.astrobotic.com/wp-content/uploads/2022/01/PUGLanders_011222.pdf. Their diameters are limited by this study tank/engine stations and clearances; no public dimensions calibrate them. The compact 0.64 m peripheral engine station radius and derived 0.189974 m bell radius leave 0.075026 m outside the lower shell, exceeding the shared 0.06 m study clearance. The central engine also retains 0.130026 m inside its bore. Upper and lower buckets bridge the central structure;
          * neither shell crosses the four COPV columns. These are replaceable
          * presentation assumptions because the supplier structural ICD is
          * not public. */
@@ -306,8 +305,8 @@ package GriffinVisualConfigurationRequirements {
         attribute lowerBucketOuterBottomRadiusM : Real = .345;
         attribute lowerBucketTopCenterYM : Real = -0.46;
         attribute lowerBucketBottomCenterYM : Real = -0.58;
-        /* The former 160 mm square-stock payload frame dominated the upper
-         * silhouette and hid tank domes. Use 80 mm stock as an explicit visual
+        /* The payload frame uses 80 mm stock, which keeps the tank domes
+         * visible in the upper silhouette, as an explicit visual
          * estimate (not load-qualified supplier sizing), informed by the slender
          * open structure in https://www.astrobotic.com/lunar-delivery/landers/griffin-lander/ .
          * Preserve the wheel contact top: center 2.08 + .08/2 = 2.12 m.
@@ -327,12 +326,10 @@ package GriffinVisualConfigurationRequirements {
          * Architecture reference: Astrobotic PUG v5.02 pp.25-26,
          * https://www.astrobotic.com/wp-content/uploads/2022/01/PUGLanders_011222.pdf . */
         attribute payloadInterfacePlateDimensions : Dimensions = (1.30, .08, 1.30);
-        /* 2026-10-05 operator correction: the rover belongs inside the open
-         * payload bay, with tall arrays on its forward side. Raising the walking
-         * plane above every array was a mistaken layout assumption, not evidence
-         * from the photographs. Restore the 2.12 m local walking top (2.08 m
-         * frame centre plus 40 mm half-stock). The added 40 mm over the old
-         * 2.08 m plane keeps the 80 mm crossmember underside at Y1.96,
+        /* The rover sits inside the open payload bay, with tall arrays on its
+         * forward side, below the array tops. The 2.12 m local walking top (2.08 m
+         * frame centre plus 40 mm half-stock) keeps the 80 mm crossmember
+         * underside at Y1.96,
          * above the approximately Y1.946 tank caps by 14 mm. This clears the reconstructed tank
          * domes while placing the wheel contact below the 2.714577 m panel top.
          * The June 2026 hardware photos establish tall peripheral arrays, not a
@@ -355,8 +352,8 @@ package GriffinVisualConfigurationRequirements {
          * local foot datums to preserve the previous terrain contact. */
         /* June 2026 hardware places the front shock behind the lower opening
          * in a broad solar face, not at the seam between array facets.
-         * Correct the former 45-degree indexing error relative to the bus,
-         * array and egress axes. Preserve the existing estimated radial foot
+         * Legs index to the broad faces of the bus, array and egress axes.
+         * Preserve the estimated radial foot
          * reach (1.90*sqrt(2)); its absolute size is not calibrated flight CAD.
          * Source: https://www.nasa.gov/image-detail/26-06-15-griffin-1-pressconference-1348-edit/ */
         attribute legStationRadiusM : Real = 2.68700576850888;
@@ -365,7 +362,7 @@ package GriffinVisualConfigurationRequirements {
              (-legStationRadiusM, .90, 0.0), (legStationRadiusM, .90, 0.0));
         /* Each local +X axis points radially outward. This gives the shared
          * leg mount interface one canonical orientation at every broad face.
-         * The legacy PX/NX/PZ/NZ instance names are retained as stable IDs,
+         * The PX/NX/PZ/NZ instance names are stable IDs,
          * rather than treated as placement directions. Rotation preserves the
          * radial support reach; it does not establish an overall flight width.
          * Primary upper anchors meet broad-face midpoints; legs splay outward. */

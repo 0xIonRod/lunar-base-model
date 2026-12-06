@@ -1,4 +1,4 @@
-// Component checkpoint, also usable against an exact inert Editor document.
+// Component gate, also usable against an exact inert Editor document.
 fn simulation_dependencies(me, ctx) {usd_geometry_inspection::dependencies()}
 fn on_start(me, ctx) {
     this.root=if ctx.bus_root==() {griffin_bus_verification::default_root_path()} else {ctx.bus_root};

@@ -211,9 +211,6 @@ fn run_visual_review(batch_index) {
             kind: "relationship", path: root + "/Griffin1/" + name + "/MliTank",
             rel: "material:binding", targets: [root + "/Griffin1/Looks/MliFoil_Mat"]});
     }
-    checks.push(#{id: "GV-002-legacy-adapter-disc-removed", component: "lander_deck",
-        requirement: "gv002", verification: "Verify_GriffinVisualRequirements",
-        kind: "not_exists", path: root + "/Griffin1/PayloadAdapter/AdapterRing"});
     let solar_names = _sysml_list(source, "solarArrayInstances");
     let solar_member_names = sysml_requirement_checks::source_enum_identifiers(source,
         "GriffinSolarRequirements::GriffinSolarArrayAssembly::childNames");

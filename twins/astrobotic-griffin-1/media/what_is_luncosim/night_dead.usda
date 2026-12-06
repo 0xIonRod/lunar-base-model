@@ -3,7 +3,7 @@
     defaultPrim = "Griffin1SurfaceOps"
     upAxis = "Y"
     metersPerUnit = 1.0
-    doc = "What-is-LunCoSim film: FLIP parked with its panel folded in the lunar night, its two front lamps switched on. The lamps are illustrative film lights (the shared skid-rover headlight component); FLIP's own vehicle keeps them off."
+    doc = "What-is-LunCoSim film: FLIP parked with its panel folded in the lunar night, with its lamps off: the rover after its battery has run out."
 )
 
 def Xform "Griffin1SurfaceOps" (

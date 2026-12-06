@@ -769,7 +769,7 @@ package GriffinRequirementSources {
     }
 
     part evidence_gsa_011 : RequirementEvidence {
-        doc /* Operator-requested descent study and its executable acceptance boundary, authored 2026-10-20. These sources define simulation behavior, not flight supplier limits. */
+        doc /* Operator-requested descent study and its executable acceptance boundary. These sources define simulation behavior, not flight supplier limits. */
         ref targetRequirement = GriffinSolarRequirements::gsa011;
         ref sources = (source_project_solar_contract, source_project_verification_boundary);
     }

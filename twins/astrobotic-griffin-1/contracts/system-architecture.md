@@ -17,7 +17,7 @@ its observer's `verification_mode`. It is the manifest-mapped
 | Grouping and diagram placement | `views/*.lunco-view.toml`; independent of executable topology |
 | Release compatibility and qualification | repository `tools/qualification.toml`, pinned runtime/assets, native validation and registered scene verdicts |
 
-The egress task samples the current lander, ramp and rear wheel poses into one
+The egress task samples the current lander, compact-track and rear wheel poses into one
 routing snapshot. Modelica's input adapter adds live rates and centre-of-mass
 facts and writes the ordered scalar ports. The tether view consumes routing
 vectors directly. During landing standby it samples them after the previous

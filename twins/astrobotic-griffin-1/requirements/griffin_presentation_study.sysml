@@ -2,7 +2,7 @@ package GriffinPresentationStudy {
     private import ScalarValues::Real;
     private import ScalarValues::Integer;
     part def EngineBayFinish {
-        doc /* 2 November 2026 operator-requested skirt refinement. STUDY PROXY:
+        doc /* Operator-requested skirt refinement. STUDY PROXY:
          * satin grey belly apron and softer outer blanket folds. Renderer
          * controls only; no flight material or thermal-property claim.
          * Aperture geometry is owned by the propulsion component; these finish
@@ -16,7 +16,7 @@ package GriffinPresentationStudy {
         attribute wallSheen : Real = 0.35;
     }
     part def EngineBayDetail {
-        doc /* 3 November 2026 presentation reconstruction. Thin metallic edge
+        doc /* Presentation reconstruction. Thin metallic edge
          * hems, panel divisions and retaining heads make the bay read as
          * assembled thermal hardware. The PGH Griffin hardware photograph and
          * NASA integration gallery support wrapping and attachment detail,
@@ -41,7 +41,7 @@ package GriffinPresentationStudy {
         attribute seamRoughness : Real = 0.82;
     }
     part def BlanketFinish {
-        doc /* 30 October 2026 visual reconstruction. Fine crinkles supplement
+        doc /* Visual reconstruction. Fine crinkles supplement
          * the existing component-owned coarse folds. Renderer controls only:
          * no measured surface profile, coating identity or thermal property.
          * Fine frequency is in inverse metres; slope is dimensionless. */
@@ -49,14 +49,14 @@ package GriffinPresentationStudy {
         attribute MicroSlope : Real = 0.045;
     }
     part def HardwareFinish {
-        doc /* Presentation reconstruction, 27 October 2026. June integration photo:
+        doc /* Presentation reconstruction. June integration photo:
          * https://www.nasa.gov/image-detail/26-06-15-griffin-1-pressconference-1348-edit/
          * Silver-gray lower blankets, metallic struts, dark dished pads and fine
          * service harnesses inform appearance only. All colors, PBR coefficients,
          * dome proportions and harness dimensions below are STUDY ASSUMPTIONS.
          * They are not measured optical/thermal properties, flight CAD or loads.
          * The mesh cover adds no mass, collision, joints or force authority. */
-        // 2026-11-04: darker satin retention hardware separates it from silver insulation.
+        // Darker satin retention hardware separates it from silver insulation.
         attribute retentionColor : Real[3] = (0.20, 0.24, 0.29);
         attribute retentionMetallic : Real = 0.85;
         attribute retentionRoughness : Real = 0.42;
@@ -92,7 +92,7 @@ package GriffinPresentationStudy {
     part def SocialFinish {
         attribute ReviewExposureStops : Real = -0.6;
         attribute ReviewFillIntensity : Real = 1000.0;
-        doc /* Social-video appearance study, 28 October 2026. Artistic renderer
+        doc /* Social-video appearance study. Artistic renderer
          * settings only; clean pre-egress baseline. No flight optical properties.
          * Brushing and cell electrodes are illustrative surface detail. */
         attribute FrameColor : Real[3] = (0.55, 0.59, 0.64);
@@ -154,7 +154,7 @@ package GriffinPresentationStudy {
     }
 
     part def GeometryDetail {
-        doc /* Visual-only geometry study, 28 October 2026. Blanket seam placement,
+        doc /* Visual-only geometry study. Blanket seam placement,
          * tape width and CAD edge caps are artistic assumptions. The June Griffin
          * integration photo informs the assembly language, not measured seam routing.
          * Existing mesh points and extents supply each mount; no physical mass,
@@ -181,12 +181,12 @@ package GriffinPresentationStudy {
     }
 
     part def PublicHardwareDetail {
-        doc /* Public-reference presentation pass, 28 October 2026.
+        doc /* Public-reference presentation.
          * NASA/JPL 2026-071 test imagery, photographed July-August 2026:
          * https://www.nasa.gov/missions/moon-base/nasa-jpl-testing-readies-voyager-technologies-lander-for-moon-mission/
          * Astrobotic public Payload User Guide, August 2021 v5.0, pp.24-31:
          * https://www.astrobotic.com/wp-content/uploads/2022/01/PUGLanders_011222.pdf
-         * The guide is historical VIPER configuration context; current photos
+         * The guide describes the VIPER configuration; current photos
          * govern visible wrapping and hardware. Every dimension below is an
          * artistic reconstruction, not a measured flight dimension. Cable routes
          * are illustrative service loops, not an electrical/pressure network.

@@ -91,7 +91,7 @@ package GriffinPowerThermalRequirements {
         attribute minimumSettledDuration : DurationValue = 300.0[SI::s];
         attribute maximumSettledTemperatureRate : ScalarQuantityValue = .001[kelvinPerSecond];
         doc /* Bounded solar/battery/cooling study. 28 V comes from the
-         * historical Astrobotic guide p.28; capacity, resistance, load power,
+         * 2021 Astrobotic guide p.28; capacity, resistance, load power,
          * initial SOC, heat capacity and cooler ratings below are explicit
          * project assumptions, not flight inventories or supplier ratings.
          * Below the selected cell reference temperature, the coefficient is held
@@ -230,7 +230,7 @@ package GriffinPowerThermalRequirements {
          * Every panel's absolute heat-flow/capacitance temperature rate shall
          * remain within maximumSettledTemperatureRate throughout at least the
          * final minimumSettledDuration sampled window. Retain the one-hour
-         * transient checkpoint as well as the actual equilibrium-study endpoint.
+         * transient sample as well as the actual equilibrium-study endpoint.
          * A failure to converge is a failing study result, not permission to
          * change heat capacity, forcing, radiation or the rate threshold. */
         require GEP005_SustainedHeatRejection;

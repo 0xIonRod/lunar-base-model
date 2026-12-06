@@ -18,9 +18,6 @@ It references the route scene and replaces its observer. Run the production gate
 "$LUNCOSIM_BIN" test --scene tests/flip_motion.usda --verification FlipMotionRequirements::Verify_FLIPMotion --max-ticks 2400 --api 4201
 ```
 
-See [CAD FLIP acceptance](../contracts/flip-cad-runtime-2026-10-26.md) for the
-rover.
-
 [Motion acceptance](../contracts/flip-motion-runtime.md) defines the current
 test boundary. Qualify its negative case with an owned authoring session and
 one free test port:
@@ -78,8 +75,8 @@ Xform below `/World/Griffin1/LegPX`, save the disposable layer under `tests/`,
 and run the same `GRIFFIN_LANDING_LEG_REQUIREMENTS` verdict channel. Require
 exactly `GLL-008-contact-ownership` to fail, all 188 other checks to pass and
 zero errors; a readiness timeout is not rejection evidence. Remove the
-trial after retaining its receipts. The 22 October qualification and source
-hashes are recorded in `contracts/griffin-model-audit-2026-10-22.md`.
+trial afterwards.
+
 ## Manual steering
 
 From the Twin directory, run the wheel-load, pivot and moving-turn requirements with the production runner.
@@ -100,9 +97,9 @@ for contact subdivision, held-out WES loads, low-speed soil response, combined-s
 cargo test -p lunco-mobility --lib soil_tire::tests
 ```
 
-## CAD FLIP v5 acceptance
+## FLIP capabilities
 
-The operator route and motion fixtures now reference `vehicles/flip.usda`.
+The operator route and motion fixtures reference `vehicles/flip.usda`.
 Use `scenes/flip_cad_drive.usda` for interactive driving: it disables the test
 observer and starts the avatar near the rover in the terrain frame.
 
@@ -112,5 +109,26 @@ It commands the native panel hinge through stow and deployment, observes solar
 generation from the moving panel's environment probe, and requires finite
 battery discharge under driving load. The 26-second gate has eight assertions.
 
-See `contracts/flip-cad-runtime-2026-10-26.md` for the CAD acceptance evidence.
-Older proxy requirements fixtures retain their original geometry assumptions.
+## Landing preflight and annotations
+
+`scenarios/tests/griffin_landing_preflight.rhai` exercises the powered-descent
+preflight on the full surface-operations scene. The preflight evaluates only
+GR-037, GR-038, GLL-009 and GLL-010 through
+`sysml_requirements::source_with_selection` and the source-owned landing and
+spring attributes, so its input stays proportional to the landing check. The four
+checks require the authored target and DEM datums, all four spring rest poses,
+rejection of an elevated target, and equal source revisions across the positive
+and negative checks. Attach it with `RunScenarioAsset` after the scene's
+participants are admitted; its verdict channel is `GRIFFIN_LANDING_PREFLIGHT`.
+
+Landing annotations follow the terrain:
+
+- Route labels offset along site up; vehicle attitude does not rotate the offset.
+- `LandingTarget` keeps its navigation position. The hidden `Dome` supplies the
+  footprint radius and material, and the `SurfaceMark` curve places the footprint
+  across terrain slopes and LOD changes.
+- `landing_target_presentation.rhai` runs on the presentation clock and refreshes
+  the footprint after target projection events. Headless runs keep navigation
+  without renderer work.
+- Griffin fits the reference route to terrain before powered descent. SysML owns
+  the 150 m label fade range.

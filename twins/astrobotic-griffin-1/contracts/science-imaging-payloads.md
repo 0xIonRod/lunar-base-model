@@ -2,7 +2,7 @@
 
 Reviewed 25 November 2026 on the production `griffin_1_surface_ops.usda` scene. The upper images show the optical faces. The lower images show how the instruments attach to the vehicles. The review uses neutral studio lighting.
 
-![METAL and LandCam-X instrument and installation views](../handover/science-imaging-payloads.jpg)
+![METAL and LandCam-X instrument and installation views](../docs/images/science-imaging-payloads.jpg)
 
 ## FLIP · METAL
 

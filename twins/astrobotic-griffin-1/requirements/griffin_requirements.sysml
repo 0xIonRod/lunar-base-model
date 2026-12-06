@@ -58,7 +58,7 @@ package Griffin1Requirements {
         // Isolated Editor review pad only; absent from the surface mission.
         attribute visualReviewPadHalfExtentM : Real = 6.0;
         // Measured from the processed NOBILE03 DEM at scene X=Z=0 using
-        // TerrainHeight, 2026-11-02 (native GeoTIFF registration). The crop datum is 5187.322 m. This is
+        // TerrainHeight with native GeoTIFF registration. The crop datum is 5187.322 m. This is
         // the selected study anchor height, not a confirmed mission site.
         attribute landingTerrainDatumY : Real = .1787641942501068;
         attribute visualReviewGroundWidthM : Real = 36.0;
@@ -74,7 +74,7 @@ package Griffin1Requirements {
             ("RoverRampApproach", "RoverRampExit", "RoverTarget1", "RoverTarget2", "BaseSite");
         attribute surfaceRouteMarkerX : Real[5] = (2.00, 8.50, 13.00, 22.00, 31.00);
         // Reference-scene elevations sampled from retained NOBILE03 through
-        // TerrainHeight, 2026-10-23, plus the clearance below.
+        // TerrainHeight, plus the clearance below.
         // After landing, horizontal route datums rotate with the frozen exit
         // frame and their terrain elevations are sampled again. These are
         // hidden navigation datums, not a flat physical support plane.

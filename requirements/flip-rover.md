@@ -13,8 +13,8 @@ These are reconstructed simulator tuning values, not supplier actuator data.
 `FlipMotionRequirements::MotionStudy` owns panel tracking-error and relative-rate
 acceptance during forward/reverse driving, braking and stopped dwell. Native
 observations must use the hinge's measured output ports and the controller's
-requested angle. See [panel holding evidence](../twins/astrobotic-griffin-1/contracts/flip-panel-hold-2026-11-04.md)
-for units, reduced-model response and the unresolved runtime test prerequisites.
+requested angle. See the [motion contract](../twins/astrobotic-griffin-1/contracts/flip-motion-runtime.md)
+for the panel drive gains, units and reduced-model response.
 
 Updated 2026-09-17. Current artifact: [FreeCAD v3](../freecad/flip_v3/README.md).
 Scope: editable reference-informed CAD study and requirements for later Twin promotion.
@@ -51,7 +51,7 @@ IDs FR-001 through FR-008 are retained with corrected intent.
 | FR-007 | The CAD shall preserve separately selectable chassis, wheel stations, solar assembly, payload deck and equipment groups. | FLIP assembly / D1 | V1 inventory; PASS CAD |
 | FR-008 | Each specification shall identify units, applicable configuration, source or estimate, and verification status. | Requirements / S1-S5,D1,L1 | V7 independent AI review and static cross-check; review record linked below |
 | FR-009 | Wheel geometry shall match the explicitly defined CAD radii, width, track and wheelbase below within 0.01 mm numerical tolerance. | Mobility / D1 | V2 direct geometry measurements; PASS CAD study, supplier values OPEN |
-| FR-010 | The requirements shall distinguish the 480 kg source constraint, unknown actual mass and legacy 450 kg runtime assumption. | Mass record / S1,L1 | V7 provenance review; PASS documentation only, mass compliance OPEN |
+| FR-010 | The requirements shall distinguish the 480 kg source constraint, unknown actual mass and the 450 kg runtime assembly assumption. | Mass record / S1,L1 | V7 provenance review; PASS documentation only, mass compliance OPEN |
 | FR-011 | The CAD shall match the chassis and panel dimensions below within 0.01 mm numerical tolerance. | Chassis, Power / D1 | V2 measurement; PASS CAD study |
 | FR-012 | Every modeled physical solid shall be valid and connected to the baseplate through its named attachment chain with gaps no larger than 0.01 mm. | Entire CAD / D1 | V4 per-solid attachment graph; PASS |
 | FR-013 | At the listed panel and wheel poses, tested geometry shall have no pair intersection exceeding 1 mm^3. | Panel versus fixed parts; wheel versus other parts; all stowed pairs / D1 | V4 sampled BRep checks; PASS, continuous clearance OPEN |
@@ -104,10 +104,10 @@ expression, not a solved dynamic revolute constraint, actuator model, latch or h
 | Payload capacity | 30 kg | Historical S4 public value; current ICD and allocation remain to be confirmed |
 | Per-wheel mass, chassis mass, panel mass | TBD | No densities or component mass properties assigned/validated |
 | Center of mass / inertia tensor | TBD | Must be established before predictive dynamics |
-| Legacy runtime mass | 450 kg | L1 historical assumption, unchanged; does not demonstrate 480 kg compliance |
-| Legacy battery | 28 V, 83.33 Ah, initial SOC 85% | L1 assumed values, not validated hardware specification |
-| Legacy solar input | 3.0 m², efficiency 30% | L1 power proxy; not the v3 backing area or measured power |
-| Legacy motor / gearbox | 0.9 N·m, 200:1, 400 N·m limit | L1 simulation assumptions, not measured torque |
+| Runtime dynamic assembly mass | 450 kg (343 kg body, four 18 kg wheels, four 5 kg carriers, 15 kg panel) | L1 study assumption; does not demonstrate 480 kg compliance |
+| Runtime battery | 28 V, 222.14 Ah (6.22 kWh), initial SOC 85% | L1 assumed voltage and charge; energy follows the S-source 6.22 kWh |
+| Runtime solar input | 0.7 m², efficiency 35%, capped at 270 W | L1 power proxy; not measured power |
+| Runtime motor / gearbox | 0.9 N·m, 200:1, 400 N·m limit | L1 simulation assumptions, not measured torque |
 | Max speed, grade, payload load cases, suspension travel, tire stiffness | TBD | Supplier/test data required |
 | Battery energy, charging limits, thermal limits, panel deployment speed/torque | TBD | CAD actuation has no time/energy/thermal model |
 | Adapter dimensions, release hardware, latch and hinge flight range | TBD | Requires rover/lander ICD and mechanism data |
@@ -129,14 +129,12 @@ All paths below are under [freecad/flip_v3](../freecad/flip_v3/).
 - V7: [independent AI SysML review](flip-sysml-review.md). This is a traceability review,
   not a formal SysML parser or solver certification.
 
-## Existing Twin divergence
-Existing flip_requirements.sysml and component requirements remain the **legacy runtime**
-contract consumed by the Editor/Rhai pipeline. Their 4.40 m chassis width, 2.76 m
-length, directional steering, Y-up coordinates, fixed solar proxy and 450 kg mass
-must not be interpreted as v3 CAD facts. They are retained to avoid silently changing
-simulation behavior. The additive FlipCadRequirements package is the current CAD
-contract. Promotion requires an explicit frame conversion and updated runtime
-acceptance results; no existing runtime test proves the corrected CAD behavior.
+## Twin realization
+The Twin's `vehicles/flip.usda` realizes the CAD study: `FlipCadRequirements`
+holds the CAD geometry and `FlipRequirements::FlipRover` the runtime vehicle facts
+(343 kg body in a 450 kg dynamic assembly, wheel stations at ±1.0 m lateral and
+±0.85 m longitudinal, travel along USD −Z, the 6.22 kWh battery and the 270 W
+panel).
 
 ## Historical runtime integration findings (2026-09-01; not rerun)
 

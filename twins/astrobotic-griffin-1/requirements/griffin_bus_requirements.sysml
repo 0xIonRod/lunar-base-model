@@ -99,7 +99,7 @@ package GriffinBusRequirements {
         require GBC004_ResolvedProvenance;
     }
     requirement def GBC005_BusFrameGeometry {
-        doc /* GBC-005 [geometry] the internal eight-sided frame shall comprise eight upper and eight lower perimeter beams plus eight named corner posts. Plan span, frame height, and member stock shall resolve from GriffinVisualConfiguration and remain replaceable presentation estimates documented in griffin-size-evidence.md; the older NASA whole-lander envelope is not a current core measurement. */
+        doc /* GBC-005 [geometry] the internal eight-sided frame shall comprise eight upper and eight lower perimeter beams plus eight named corner posts. Plan span, frame height, and member stock shall resolve from GriffinVisualConfiguration and remain replaceable presentation estimates documented in griffin-size-evidence.md; the NASA whole-lander envelope is not a current core measurement. */
         require GBC_MeasurementWithinTolerance;
     }
     requirement def GBC006_DeckGeometry {

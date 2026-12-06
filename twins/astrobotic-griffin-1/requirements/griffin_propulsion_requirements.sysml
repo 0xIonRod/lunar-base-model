@@ -64,19 +64,18 @@ package GriffinPropulsionRequirements {
     part def GriffinPressureFedStudy {
         doc /* Reduced pressure-fed integration study, checked 2026-10-05.
          * Architecture source: https://www.linkedin.com/posts/astrobotic_the-astrobotic-team-recently-completed-a-activity-7402458294524530689-09jf.
-         * Current seven-engine ratings remain unavailable. Historical PUG
+         * Current seven-engine ratings are unavailable. The 2022 PUG
          * p.26 gives five pulsed 700 lbf main engines using M20/MON3:
          * https://www.astrobotic.com/wp-content/uploads/2022/01/PUGLanders_011222.pdf.
-         * ESTIMATE: apply the old unit rating to seven current units, yielding
+         * ESTIMATE: apply that unit rating to seven current units, yielding
          * 21,796.2859 N aggregate. This is not a current flight thrust ICD.
-         * The older 93 kN value came from inherited flow and is superseded.
          * Numerical pressures, fuel load, O/F and response below remain
          * simulator assumptions. Chamber reference 1.5 MPa is chosen below
          * the inherited 2.5 MPa minimum supply for 1 MPa feed/injector loss.
          * c-star 1550 m/s, combustion efficiency .96 and gamma 1.2 are
          * reduced gas assumptions, not an equilibrium chemistry solution.
-         * Provisional sizing revision 2026-10-20: assume expansion 100:1,
-         * rather than preserving an independently selected exit diameter.
+         * Provisional sizing: assume expansion 100:1 rather than an
+         * independently selected exit diameter.
          * tools/size_main_nozzle.py reproduces F=Cf*Pc*At and the supersonic
          * area-Mach relation from https://www.grc.nasa.gov/WWW/BGH/isentrop.html.
          * It gives throat radius .01839738900670362 m, Cf=1.9522298164444065
@@ -136,7 +135,7 @@ package GriffinPropulsionRequirements {
     }
 
     part def GriffinPropellantMassStudy {
-        doc /* Rigid, equally filled tank-pair study, 2026-10-21. The four
+        doc /* Rigid, equally filled tank-pair study. The four
          * tank stations come from GriffinVisualConfiguration::tankStations.
          * Fuel in the X pair and oxidizer in the Z pair is an explicit study
          * assignment; public sources do not identify the flight pairing.
@@ -165,7 +164,7 @@ package GriffinPropulsionRequirements {
         attribute childNames : GriffinEngineVisualMember[2] =
             ("Bell", "Throat");
         // Provisional 100:1 study: exit bore is ten throat radii. This
-        // ratio, pressure and historical unit thrust determine the diameter;
+        // ratio, pressure and the PUG unit thrust determine the diameter;
         // no current flight nozzle dimensions have been released.
         attribute exitToThroatRadiusRatio : Real = 10.0;
         attribute bellLengthFraction : Real = .8;
@@ -256,7 +255,7 @@ package GriffinPropulsionRequirements {
         attribute adapterPlateWidthM : Real = 2.84;
         attribute adapterPlateDepthM : Real = 2.84;
         attribute adapterPlateHeightM : Real = 0.12;
-        /* Operator-requested recessed engine bay, 2026-10-05. All seven
+        /* Operator-requested recessed engine bay. All seven
          * nozzle envelopes stay inside the octagonal perimeter; their open
          * exits sit 20 mm above the skirt lip, visible from below. The shell
          * depth derives from the bell exit and this recess, rather than hiding
@@ -270,9 +269,8 @@ package GriffinPropulsionRequirements {
          * No coating or thermal-property claim follows from that RGB value.
          * https://www.pghtech.org/UserFiles/Image/OnRAMP/Astrobotic/griffin.png
          * https://www.nasa.gov/gallery/astrobotics-griffin-1/ */
-        // 2026-11-03 visual reconstruction: enlarge the common opening so the
-        // seven recessed bells read as an engine bay, rather than a small hole
-        // in a broad slab. The remaining apron is approximately 0.212 m wide.
+        // Visual reconstruction: the common opening is large enough for the
+        // seven recessed bells to read as an engine bay. The remaining apron is approximately 0.212 m wide.
         // Public imagery supports thin wrapped panels and exposed structure;
         // this hidden underside dimension remains an unmeasured study proxy.
         attribute thermalOpeningApothemM : Real = 1.44;
@@ -618,7 +616,7 @@ package GriffinPropulsionRequirements {
         require GESC006_OctagonalProfile {
             in toleranceM = GriffinVisualConfiguration::geometryVerificationToleranceM;
         }
-        doc /* GES-006 [geometry] the continuous skirt rail shall match railLengthM across flats, railWidthM normal to each edge, railHeightM and componentLocalCenterYM. Rail, shell and adapter plate shall follow GriffinVisualConfiguration::outerBodyProfileCoordinates; all of their vertices shall remain inside the bus footprint. The former square adapter violated this at its corners. The bottom inset tapers the shell; it shall not define the plan-view corner clip. */
+        doc /* GES-006 [geometry] the continuous skirt rail shall match railLengthM across flats, railWidthM normal to each edge, railHeightM and componentLocalCenterYM. Rail, shell and adapter plate shall follow GriffinVisualConfiguration::outerBodyProfileCoordinates; all of their vertices shall remain inside the bus footprint. The bottom inset tapers the shell; it shall not define the plan-view corner clip. */
     }
     requirement def GES007_ShellAndAdapterEnvelope {
         doc /* GES-007 [geometry] the tapered shell shall use its typed upper/lower Y limits, and the adapter plate shall match its typed dimensions and declared datum. The plate center derives from the throat upper end and its own thickness, not from the skirt rail plane. */

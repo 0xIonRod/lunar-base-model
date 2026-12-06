@@ -23,7 +23,7 @@ package GriffinSolarRequirements {
         /* Current appearance reference: Astrobotic's integrated flight vehicle,
          * photographed 2026-06-15. https://www.astrobotic.com/griffin-1-lunar-lander-unveiled-ahead-of-environmental-testing/
          * https://www.nasa.gov/image-detail/26-06-15-griffin-1-pressconference-1419-edit-2/
-         * Three tall panel faces replace the older belt/ESA combination. A
+         * Three tall panel faces. A
          * 12-column by 24-row nominal field and approximately 2:1 rectangular
          * cell pitch reconstruct the visible grid; counts are approximate,
          * especially at stepped edges. Supplier cell dimensions are unavailable.
@@ -35,8 +35,7 @@ package GriffinSolarRequirements {
         /* Panel/support stock is an explicit visual estimate from the 2021
          * product rendering https://www.astrobotic.com/wp-content/uploads/2021/02/g1.png
          * linked from https://www.astrobotic.com/lunar-delivery/landers/griffin-lander/ .
-         * The legacy 140 mm frame and 440 mm brackets obstructed the cell face.
-         * Use 30 mm frame stock, 12 mm backplane, 2 mm visual cell surface,
+         * Thin stock keeps the cell face clear: 30 mm frame stock, 12 mm backplane, 2 mm visual cell surface,
          * 100 x 80 x 120 mm brackets and 50 mm hinge diameter.
          * These are appearance envelopes, not laminate/hinge design dimensions.
          * Installed link lengths derive from their named bus-rail and

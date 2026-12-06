@@ -103,7 +103,7 @@ copied into the observer. Every requested ten-second grid point and any
 additional event samples are checked without downsampling. The gate checks
 radiating area, material and environment parameters, exact thermal connectors,
 the T⁴ law, full heat balance and bounded coefficient evaluation. Both modes
-retain the real one-hour checkpoint, final temperatures and rates, cold
+retain the one-hour sample, final temperatures and rates, cold
 off-calibration rows, maximum window rates and window sample counts. The
 explicit `inputs:equilibrium_study` Boolean on the `SustainedThermal` program
 selects the case; a missing or malformed mode is rejected. The two thin fixtures reference the same production scene and install the
@@ -156,5 +156,4 @@ admission owner supply the rejection evidence.
 
 The current qualification procedure is defined in repository
 `tools/qualification.toml`. It requires native source validation and registered
-production verdicts, with reports tied to the admitted source revision. Historical
-checkpoint temperatures and cached binary hashes do not qualify a changed model.
+production verdicts, with reports tied to the admitted source revision.

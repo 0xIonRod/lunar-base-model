@@ -5,7 +5,7 @@ collision policy, and an explicit parameter-status/provenance record. A
 reference or inherited substitute does not satisfy the contract when the
 canonical wrapper is hidden, empty, or mounted on the wrong datum.
 
-`../requirements/griffin_vehicle_assembly.sysml` now composes the bus, propulsion,
+`../requirements/griffin_vehicle_assembly.sysml` composes the bus, propulsion,
 seven engine visuals, four study tanks, four legs, three arrays, the compact
 egress tracks, and the adapter interface. FLIP is a reference part that stays in
 `vehicles/flip.usda`; its assembly is not nested into the Griffin asset. The
@@ -36,7 +36,7 @@ stations, dimensions, and support geometry are visual-study values, not a
 released flight installation. The compact egress tracks lead off one deck edge.
 The four leg attachments occupy the broad signed X/Z faces, with each local +X
 axis rotated radially outward. The front leg aligns with the lower solar-panel
-opening; see the [packaging correction](griffin-integrated-packaging-review.md). Pads are below and farther outboard than their
+opening. Pads are below and farther outboard than their
 upper attachments; PX/NX/PZ/NZ remain stable instance IDs, not axial stations.
 
 ## Presentation component contracts

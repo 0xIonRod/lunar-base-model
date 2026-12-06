@@ -11,12 +11,12 @@ fn binding(path,material) {
     #{SetRelationship:#{edit_target:"@root@",path:path,name:"material:binding",targets:[material]}}
 }
 fn study(name) {
-    let legacy=#{insulationColor:"bodySkinDisplayColor",insulationShade:"busFoilValleyColor",
+    let configuration=#{insulationColor:"bodySkinDisplayColor",insulationShade:"busFoilValleyColor",
         insulationCrinkle:"busFoilCrinkleDensity",insulationFoldDepth:"busFoilFacetContrast",
         insulationSheen:"busFoilSheen",insulationVerticalScale:"busFoilAxialPatternScale"};
-    if legacy[name]!=() {
+    if configuration[name]!=() {
         let model=sysml_requirements::model();
-        let result=model.value("GriffinVisualConfigurationRequirements::GriffinVisualConfiguration::"+legacy[name]);
+        let result=model.value("GriffinVisualConfigurationRequirements::GriffinVisualConfiguration::"+configuration[name]);
         if result==(){throw("Missing source-owned insulation appearance: "+name);}
         return result;
     }
@@ -111,20 +111,4 @@ fn check(doc) {
     }
     #{ok:true,source_revision:m.source_revision,checks:measurements.len(),measurements:measurements,
       scope:"Existing source-owned tank dimensions and new material bindings; no flight optical validation"}
-}
-
-// The vehicle previously overrode all four shells with one assembly material.
-// Remove only those stronger bindings so the component's finishes can propagate.
-fn installation_plan(doc) {
-    let q=query("InspectUsdDocument",#{doc_id:doc,path:"/Griffin1"});
-    if !q.prim.exists {throw("Open the canonical Griffin vehicle owner");}
-    let ops=[];
-    for tank in ["TankPX","TankNX","TankPZ","TankNZ"] {
-        let path="/Griffin1/"+tank+"/MliTank";
-        let shell=query("QueryUsdPrim",#{doc_id:doc,path:path,attrs:[],relationships:true});
-        if shell.type_name!="Sphere" {throw("Missing referenced tank shell: "+path);}
-        if shell.relationships["material:binding"]!=["/Griffin1/Looks/MliFoil_Mat"] {throw("Tank binding has changed; inspect before migration: "+path);}
-        ops.push(#{RemoveRelationship:#{edit_target:"@root@",path:path,name:"material:binding"}});
-    }
-    #{ok:true,doc_id:doc,generation:q.generation,ops:ops}
 }

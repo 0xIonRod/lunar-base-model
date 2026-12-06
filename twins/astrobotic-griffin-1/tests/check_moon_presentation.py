@@ -19,7 +19,7 @@ def main():
     args = parser.parse_args()
     engine = args.engine.resolve()
     twin = Path(__file__).resolve().parents[1]
-    source = twin / 'media/griffin_flip_v13/scenes/moon-day.usda'
+    source = twin / 'media/griffin_flip/scenes/base/moon-day.usda'
     output = (args.output or engine / '.cache/moon-presentation-qualification').resolve()
     if not output.is_relative_to(engine):
         parser.error('--output must stay under the engine workspace for screenshot access')

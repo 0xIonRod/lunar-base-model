@@ -2,7 +2,7 @@ package GriffinUpperVisualStudy {
     private import ScalarValues::Real;
     private import ScalarValues::Integer;
     part def UpperHardware {
-        doc /* Visual reconstruction, 28 October 2026. Astrobotic's full-system
+        doc /* Visual reconstruction. Astrobotic's full-system
          * hot-fire report confirms three helium pressurant tanks in addition
          * to four main propellant tanks. The NASA/Astrobotic FLIP rendering
          * shows two prominent horizontal upper bottles. Only those two are
