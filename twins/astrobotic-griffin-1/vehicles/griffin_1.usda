@@ -2176,23 +2176,6 @@ def Xform "Griffin1" (
                 uniform asset info:wesl:sourceAsset = @lunco://shaders/strut_glow.wesl@
             }
         }
-        def Material "MliFoil_Mat"
-        {
-            token outputs:surface
-            token outputs:surface.connect = </Griffin1/Looks/MliFoil_Mat/Surface.outputs:surface>
-            def Shader "Surface"
-            {
-                uniform token info:implementationSource = "sourceAsset"
-                color3f inputs:foil_color = (0.8299999833106995, 0.6200000047683716, 0.18000000715255737)
-                color3f inputs:shade_color = (0.18000000715255737, 0.12999999523162842, 0.03999999910593033)
-                float inputs:crinkle = 32.0
-                float inputs:facet_depth = 1.0
-                float inputs:sheen = 0.8500000238418579
-                float inputs:v_scale = 1.0
-                token outputs:surface
-                uniform asset info:wesl:sourceAsset = @lunco://shaders/mli_foil.wesl@
-            }
-        }
         def Material "SolarWing_Mat"
         {
             token outputs:surface

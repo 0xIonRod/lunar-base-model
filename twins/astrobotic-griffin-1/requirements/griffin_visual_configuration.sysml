@@ -53,6 +53,7 @@ package GriffinVisualConfigurationRequirements {
         PayloadSupportRear;
         PayloadCrossmemberAcrossX;
         PayloadCrossmemberAcrossZ;
+        UpperPressurantVisuals;
     }
     enum def GriffinTankInstanceName {
         TankPX;
@@ -229,12 +230,6 @@ package GriffinVisualConfigurationRequirements {
         attribute tankCollarDisplayColor : Real[3] = (0.24, 0.28, 0.34);
         /* The current photographic presentation shares the typed insulation
          * palette with the bus. These are display estimates, not flight optics. */
-        attribute tankFoilBrightColor : Real[3] = (.76, .79, .82);
-        attribute tankFoilValleyColor : Real[3] = (.24, .27, .30);
-        attribute tankFoilCrinkleDensity : Real = 24.0;
-        attribute tankFoilFacetContrast : Real = .45;
-        attribute tankFoilSheen : Real = .72;
-        attribute tankFoilAxialPatternScale : Real = .8;
 
 
         /* Normalized (X, -Z) clipped-square octagon profile. CartesianVectorValue
@@ -252,8 +247,8 @@ package GriffinVisualConfigurationRequirements {
         // Vehicle-owned fixed shafts remain with the bus while the four
         // wheel tracks rotate independently. Keep them in its exact installed
         // inventory; they are not extra moving cross-track couplings.
-        attribute busStructureInstances : GriffinBusStructureNode[17] =
-            ("PerimeterFrame", "AvionicsDeck", "AvionicsPod", "TopDeckOctagon", "LowerServiceSkirtOctagon", "TankSupportPlate", "UpperCentralBucket", "LowerCentralBucket", "RoverPayloadDeck", "Looks", "MediumGainAntenna", "PayloadSupportPort", "PayloadSupportStarboard", "PayloadSupportForward", "PayloadSupportRear", "PayloadCrossmemberAcrossX", "PayloadCrossmemberAcrossZ");
+        attribute busStructureInstances : GriffinBusStructureNode[18] =
+            ("PerimeterFrame", "AvionicsDeck", "AvionicsPod", "TopDeckOctagon", "LowerServiceSkirtOctagon", "TankSupportPlate", "UpperCentralBucket", "LowerCentralBucket", "RoverPayloadDeck", "Looks", "MediumGainAntenna", "PayloadSupportPort", "PayloadSupportStarboard", "PayloadSupportForward", "PayloadSupportRear", "PayloadCrossmemberAcrossX", "PayloadCrossmemberAcrossZ", "UpperPressurantVisuals");
         attribute frameRails : GriffinFrameRailNode[8] =
             ("FrameRailFrontPort", "FrameRailFrontStarboard",
              "FrameRailStarboardFront", "FrameRailStarboardRear",

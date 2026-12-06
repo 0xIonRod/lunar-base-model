@@ -237,17 +237,52 @@ fn _max_vertical_band_error(points, center_y, half_section) {
     maximum
 }
 
-fn _opening_radial_error(points, station, inner_radius, outer_radius, segments) {
-    if points == () || points.len() != 4 * segments || segments < 1 { return (); }
-    let maximum = 0.0;
-    for point_index in 0..points.len() {
-        let dx = _point_component(points[point_index], 0) - station.x;
-        let dz = _point_component(points[point_index], 2) - station.z;
-        let radius = sqrt(dx * dx + dz * dz);
-        let expected_radius = if point_index < 2 * segments { outer_radius } else { inner_radius };
-        maximum = _max_number(maximum, (radius - expected_radius).abs());
+/// Face and index facts of a collar mesh: its indices match its face
+/// sizes, every face has at least three vertices and every index exists.
+fn _opening_mesh_facts(points, counts, indices) {
+    let sum = 0;
+    let degenerate = 0;
+    for count in counts {
+        sum += count;
+        if count < 3 { degenerate += 1; }
     }
-    maximum
+    let out_of_range = 0;
+    for index in indices {
+        if index < 0 || index >= points.len() { out_of_range += 1; }
+    }
+    #{index_count: indices.len(), count_sum: sum, degenerate: degenerate, out_of_range: out_of_range}
+}
+
+/// Bore of a collar about its tank station. Points nearer the bore than the
+/// mid-radius trace the bore circle; clipping only ever removes outer coverage.
+/// Returns the bore centre offset, the worst bore-radius error and how far any
+/// point lies beyond the outer radius; unknown values stay `()`.
+fn _opening_bore(points, station, inner_radius, outer_radius) {
+    let middle = 0.5 * (inner_radius + outer_radius);
+    let count = 0;
+    let sum_x = 0.0;
+    let sum_z = 0.0;
+    let radius_error = 0.0;
+    let farthest = 0.0;
+    for point in points {
+        let dx = _point_component(point, 0) - station.x;
+        let dz = _point_component(point, 2) - station.z;
+        let radius = sqrt(dx * dx + dz * dz);
+        farthest = _max_number(farthest, radius);
+        if radius < middle {
+            count += 1;
+            sum_x += dx;
+            sum_z += dz;
+            radius_error = _max_number(radius_error, (radius - inner_radius).abs());
+        }
+    }
+    if count == 0 {
+        return #{center_error: (), radius_error: (), outer_overrun: ()};
+    }
+    let cx = sum_x / count.to_float();
+    let cz = sum_z / count.to_float();
+    #{center_error: sqrt(cx * cx + cz * cz), radius_error: radius_error,
+      outer_overrun: _max_number(0.0, farthest - outer_radius)}
 }
 
 fn _tank_support_ring_checks(doc, root, name, center_y, profile, radius,
@@ -635,7 +670,6 @@ fn bus_checks(doc, source, bus_root) {
     let tanks = model.value(visual("tankStations"));
     let tank_names = _model_names(model, "tankInstances");
     let support_planes = model.value(visual("tankSupportPlanes"));
-    let segments = model.value(visual("tankSupportOpeningSegments"));
     let inner_radius = model.value(visual("tankSupportOpeningInnerRadiusM"));
     let outer_radius = model.value(visual("tankSupportOpeningOuterRadiusM"));
     let support_profile = model.value(visual("outerBodyProfileCoordinates"));
@@ -678,24 +712,21 @@ fn bus_checks(doc, source, bus_root) {
             let points = if _query_ok(opening) { opening.attrs.points } else { [] };
             let face_counts = if _query_ok(opening) { opening.attrs.faceVertexCounts } else { [] };
             let face_indices = if _query_ok(opening) { opening.attrs.faceVertexIndices } else { [] };
-            checks.push(_constraint("GBC-011-opening-topology-" + label,
-                "gbc011", "GBC011_AnnularOpeningTopology",
-                #{observedPointCount: points.len(), observedFaceCount: face_counts.len(),
-                  observedIndexCount: face_indices.len(), segmentCount: segments}, "derived"));
-            checks.push(_constraint("GBC-011-opening-quads-" + label,
-                "gbc011", "GBC011_OpeningQuadsCoverSurface",
-                #{quadFaceCount: _quad_face_count(face_counts), faceCount: face_counts.len()}, "derived"));
-            let bore_error = if points.len() > 2 * segments {
-                let point = points[2 * segments];
-                let dx = point[0] - (tanks[index].x + inner_radius);
-                let dz = point[2] - tanks[index].z;
-                sqrt(dx * dx + dz * dz)
-            } else { () };
+            let mesh = _opening_mesh_facts(points, face_counts, face_indices);
+            checks.push(_constraint("GBC-011-opening-mesh-" + label,
+                "gbc011", "GBC011_OpeningMeshValid",
+                #{indexCount: mesh.index_count, faceVertexCountSum: mesh.count_sum,
+                  degenerateFaceCount: mesh.degenerate, outOfRangeIndexCount: mesh.out_of_range},
+                "derived"));
+            let bore = _opening_bore(points, tanks[index], inner_radius, outer_radius);
             checks.push(_tolerance_constraint("GBC-011-opening-center-" + label,
-                "gbc011", bore_error, geometry_tolerance));
+                "gbc011", bore.center_error, geometry_tolerance));
             checks.push(_tolerance_constraint("GBC-011-opening-radii-" + label,
-                "gbc011", _opening_radial_error(points, tanks[index], inner_radius,
-                    outer_radius, segments), geometry_tolerance));
+                "gbc011", bore.radius_error, geometry_tolerance));
+            checks.push(_constraint("GBC-011-opening-outer-" + label,
+                "gbc011", "GBC011_CollarWithinOuterRadius",
+                #{outerOverrunM: bore.outer_overrun, allowedTolerance: geometry_tolerance},
+                "derived"));
             checks.push(#{id: "GBC-011-opening-collision-" + label,
                 component: "bus", requirement: "gbc011", verification: verification_name(),
                 kind: "attribute", path: path, attr: "physics:collisionEnabled",

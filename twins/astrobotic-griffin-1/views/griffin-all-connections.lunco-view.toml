@@ -2312,8 +2312,6 @@ members = [
     "/Griffin1SurfaceOps/Lander/LegPZCamera/Controls/yaw_left",
     "/Griffin1SurfaceOps/Lander/LegPZCamera/Controls/yaw_right",
     "/Griffin1SurfaceOps/Lander/Looks",
-    "/Griffin1SurfaceOps/Lander/Looks/MliFoil_Mat",
-    "/Griffin1SurfaceOps/Lander/Looks/MliFoil_Mat/Surface",
     "/Griffin1SurfaceOps/Lander/Looks/Nozzle_Mat",
     "/Griffin1SurfaceOps/Lander/Looks/Nozzle_Mat/Surface",
     "/Griffin1SurfaceOps/Lander/Looks/PayloadInterfaceMetal",
