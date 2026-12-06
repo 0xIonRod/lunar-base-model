@@ -69,6 +69,6 @@ fn verify(doc, root) {
     let result = #{ok: ok, scope: "composed assembly; no dynamic acceptance", checks: checks,
         deck_y: deck_y, rover_bottom_y: rover.collision_bounds.min[1],
         adapter_frame_error_m: (anchor0 - anchor1).abs()};
-    print("GRIFFIN_FLIP_V5_MOUNT: " + if ok { "PASS" } else { "FAIL" });
+    print("GRIFFIN_FLIP_MOUNT: " + if ok { "PASS" } else { "FAIL" });
     result
 }

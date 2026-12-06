@@ -88,10 +88,19 @@ package GriffinMaterialCatalog {
         ref thermalCover = blanket; ref visibleFinish = silverBlanketFinish; }
     part def ExteriorBlanketAssignment { ref substrate = blanket; ref finish = silverBlanketFinish; }
     part def FlipEnclosureAssignment { ref substrate = flipEnclosure; }
+    // FLIP's FLEX wheels: stainless tread blades on a proprietary elastic
+    // carrier with metal cables and rims; no grade is released.
+    enum def WheelMaterialFamily { UnspecifiedMetal; StainlessSteelUnspecifiedGrade; ProprietaryElasticMaterial; }
+    part def WheelMaterialSelection {
+        attribute family : WheelMaterialFamily;
+        attribute gradeReleased : Boolean = false;
+    }
+    part treadBladeMaterial : WheelMaterialSelection { attribute family : WheelMaterialFamily = "StainlessSteelUnspecifiedGrade"; }
+    part elasticCarrierMaterial : WheelMaterialSelection { attribute family : WheelMaterialFamily = "ProprietaryElasticMaterial"; }
+    part cableAndRimMaterial : WheelMaterialSelection { attribute family : WheelMaterialFamily = "UnspecifiedMetal"; }
     part def WheelAssignments {
-        // Keep the existing component-owned selections as the only wheel source.
-        ref treadBlades = FlipAirlessWheelRequirements::treadBladeMaterial;
-        ref carrier = FlipAirlessWheelRequirements::elasticCarrierMaterial;
-        ref otherMetal = FlipAirlessWheelRequirements::cableAndRimMaterial;
+        ref treadBlades = treadBladeMaterial;
+        ref carrier = elasticCarrierMaterial;
+        ref otherMetal = cableAndRimMaterial;
     }
 }

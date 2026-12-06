@@ -132,23 +132,15 @@ fn _qualified_attribute(name) {
     if name == "mainEngineCount" { return "GriffinLanderRequirements::GriffinLanderComponent::engineCount"; }
     if name == "solarArrayCount" { return "GriffinLanderRequirements::GriffinLanderComponent::solarArrayCount"; }
     let rover = [
-        "flipMassStudyKg", "flipPayloadCapacityKg", "batteryNominalVoltageV",
+        "flipMassKg", "flipPayloadCapacityKg", "batteryNominalVoltageV",
+        "batteryEnergyKWh", "solarArrayPeakPowerW",
         "egressMode", "solarArrayMode", "mobilityStatus",
         "exactVehicleIcdStatus", "wheelRadiusM", "wheelWidthM",
-        "wheelStations", "missionSteeringMode", "chassisWidthM", "chassisLengthM",
-        "sensorMastHeightM", "forwardYawOffsetRad", "wheelStationX", "wheelStationY",
-        "wheelStationZ", "suspensionRestLengthM",
-        "suspensionStrutScale", "suspensionStrutOffset",
-        "suspensionArmScale", "suspensionArmOffsetM",
-        "suspensionKnuckleRadiusM", "suspensionKnuckleWidthM"
+        "wheelStations", "missionSteeringMode", "wheelStationX", "wheelStationY",
+        "wheelStationZ"
     ];
     if rover.contains(name) {
         return "FlipRequirements::FlipRover::" + name;
-    }
-    let sensor_power = ["mastMountCenterYM", "mastMountCenterZM",
-        "batteryEnergyKWh", "solarArrayPeakPowerW"];
-    if sensor_power.contains(name) {
-        return "FlipSensorPowerRequirements::FlipSensorPowerAssembly::" + name;
     }
     let project = [
         "unitSystem", "lengthUnit", "massUnit", "angleUnit", "timeUnit",
@@ -341,15 +333,6 @@ fn visual_lander_name() { _sysml_text("reviewLanderName") }
 fn visual_lander_deck_width_m() { _sysml_attribute("visualLanderDeckWidthM") }
 fn rover_wheel_radius_m() { _sysml_attribute("wheelRadiusM") }
 fn rover_wheel_width_m() { _sysml_attribute("wheelWidthM") }
-fn rover_battery_energy_kwh() { _sysml_attribute("batteryEnergyKWh") }
-fn rover_battery_nominal_voltage_v() { _sysml_attribute("batteryNominalVoltageV") }
-fn rover_battery_capacity_ah() {
-    let energy_kwh = rover_battery_energy_kwh();
-    let voltage_v = rover_battery_nominal_voltage_v();
-    if energy_kwh == () || voltage_v == () || voltage_v <= 0.0 { return (); }
-    energy_kwh * 1000.0 / voltage_v
-}
-fn rover_solar_peak_power_w() { _sysml_attribute("solarArrayPeakPowerW") }
 fn rover_wheel_station_names() { _sysml_list("wheelStations") }
 fn component_bus_mount() { _sysml_native("bodyMount") }
 fn component_tank_stations() { _sysml_native_list("tankStations") }
@@ -690,12 +673,6 @@ fn visual_rail_station_plan() {
 fn rover_wheel_station_x() { _sysml_number_list("wheelStationX") }
 fn rover_wheel_station_y() { _sysml_number_list("wheelStationY") }
 fn rover_wheel_station_z() { _sysml_number_list("wheelStationZ") }
-fn suspension_strut_scale() { _sysml_number_list("suspensionStrutScale") }
-fn suspension_strut_offset() { _sysml_number_list("suspensionStrutOffset") }
-fn suspension_arm_scale() { _sysml_number_list("suspensionArmScale") }
-fn suspension_arm_offset_m() { _sysml_attribute("suspensionArmOffsetM") }
-fn suspension_knuckle_radius_m() { _sysml_attribute("suspensionKnuckleRadiusM") }
-fn suspension_knuckle_width_m() { _sysml_attribute("suspensionKnuckleWidthM") }
 fn visual_review_ground_width_m() { _sysml_attribute("visualReviewGroundWidthM") }
 
 // GV-006 links each visual asset as a typed EvidenceSource with an enum role.

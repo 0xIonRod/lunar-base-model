@@ -1,4 +1,3 @@
-import "../../tools/flip_wheel_checks" as flip_wheel_checks;
 import "lunco://scripting/tools/sysml_requirement_checks" as sysml_requirement_checks;
 import "../../tools/usd_geometry_inspection.rhai" as usd_geometry_inspection;
 
@@ -229,24 +228,13 @@ fn run_visual_review(batch_index) {
             root + "/Griffin1/" + name,
             solar_children));
     }
-    checks.push(flip_visual_exists_check("GV-003-mast", "rover", "exists", root + "/FLIP/SensorMast"));
-    checks.push(flip_visual_children_check("GV-003-mast-subparts", "rover",
-        root + "/FLIP/SensorMast", [root + "/FLIP/SensorMast/MastPost",
-        root + "/FLIP/SensorMast/SensorHead", root + "/FLIP/SensorMast/SensorAntenna"]));
-    checks.push(flip_visual_children_check("GV-003-rover-body", "rover",
-        root + "/FLIP/Chassis", [root + "/FLIP/Chassis/LowerFrame",
-        root + "/FLIP/Chassis/WhiteEquipmentBox", root + "/FLIP/Chassis/FrontBumper",
-        root + "/FLIP/Chassis/PayloadDeck", root + "/FLIP/Chassis/ServicePanel"]));
+    checks.push(flip_visual_exists_check("GV-003-rover-body", "rover", "exists", root + "/FLIP/CADVisuals"));
     checks.push(flip_visual_children_check("GV-003-rover-solar", "rover",
-        root + "/FLIP/SolarArray/SolarArrayVisual", [root + "/FLIP/SolarArray/SolarArrayVisual/WhiteBacksheet",
-        root + "/FLIP/SolarArray/SolarArrayVisual/BlueCells",
-        root + "/FLIP/SolarArray/SolarArrayVisual/FoldHinge"]));
+        root + "/FLIP/SolarMechanism", [root + "/FLIP/SolarMechanism/CADVisuals",
+        root + "/FLIP/SolarMechanism/Photovoltaics", root + "/FLIP/SolarMechanism/Controller"]));
     let wheel_names = _sysml_list(source, "wheelStations");
     for name in wheel_names {
         checks.push(flip_visual_exists_check("GV-003-wheel-" + name, "wheels", "exists", root + "/FLIP/Suspension_" + name + "/Wheel_" + name));
-        for check in flip_wheel_checks::render_surface("GV-003-wheel-" + name,
-            "wheels", "fvg001", "Verify_GriffinVisualRequirements",
-            root + "/FLIP/Suspension_" + name + "/Wheel_" + name) { checks.push(check); }
     }
     for name in wheel_names {
         let check = #{ id: "GV-004-wheel-radius-" + name, component: "wheels",

@@ -30,5 +30,5 @@ LunCoSim `0.6.0-dev (22d898aa)` reopened the default scene and resolved both mou
 
 | Reviewed component | Git blob |
 | --- | --- |
-| [METAL](../components/rover/flip_metal_imager.usda) | `e6cd81b14fd915ed0da516deccd53d664a9a520b` |
+| [METAL](../components/rover/flip/flip_metal_imager.usda) | `e6cd81b14fd915ed0da516deccd53d664a9a520b` |
 | [LandCam-X](../components/lander/griffin_landcam_x.usda) | `72c2baac61384d8a780a177b64bb9b86d32e6455` |

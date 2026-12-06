@@ -22,12 +22,6 @@ records the installed vehicle geometry and focused verification. Earlier results
 below belong to their recorded revisions. Loaded-support physics, complete
 mission acceptance and the 60 FPS real-time target remain open.
 
-The detached [FLIP airless wheel](flip-airless-wheel-2026-10-23.md) passes 62
-production checks for its source envelope, closed mesh architecture, four
-material networks and render budget. The oversized fixture and wrong-material
-negative each fail one check. This does not qualify installed roll, contact
-deformation or whole-scene FPS; the production rover still uses its prior visual.
-
 ## Sun-facing autonomous descent
 
 The operator-requested GSA-011 study yaws the forward solar bank's +Z outward

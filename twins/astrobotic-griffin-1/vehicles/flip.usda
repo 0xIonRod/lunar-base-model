@@ -6,575 +6,3775 @@
 )
 
 def Xform "FLIP" (
-    doc = "Astrolab FLIP four-wheel lunar rover study proxy with finite EPS and Modelica drivetrain."
-    kind = "assembly"
-    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysxRigidBodyAPI", "PhysicsMassAPI", "PhysxVehicleContextAPI", "PhysxVehicleTankDifferentialAPI", "LunCoCatalogAPI", "CollectionAPI:components"]
-    prepend references = [@lunco://components/avionics/obc.usda@</OBC>, @lunco://components/mobility/drive_laws/modelica_skid.usda@</DriveLaw>]
-    prepend variantSets = "drivetrain"
-    variants = { string "drivetrain" = "raycast" }
+    prepend references = @lunco://vessels/rovers/skid_rover.usda@</SkidRover>
+    variants = { string "drivetrain" = "physical"; string "power" = "battery" }
 )
 {
-    uniform bool lunco:spawnable = true
-    custom string lunco:mission:payload = "Astrolab FLIP"
-    custom string lunco:mission:vehicle_family = "FLEX Lunar Innovation Platform"
-    custom string lunco:parameter_status = "public envelope plus explicit simulator assumptions"
-    custom string lunco:provenance:source = "https://www.astrolab.space/flip-rover/"
-    custom string lunco:provenance:video = "https://www.youtube.com/watch?v=UFEMOrg27KE"
-    custom string lunco:provenance:engineering_boundary = "replace proxy values with FLIP as-built CAD and test data"
-    float physics:mass = 450.0
-    point3f physics:centerOfMass = (0.0, -0.05000000074505806, 0.0)
-    float3 physics:diagonalInertia = (240.0, 337.5, 145.5)
-    float physxRigidBody:linearDamping = 0.0
-    float physxRigidBody:angularDamping = 2.0
-    custom token lunco:steeringGeometry = "differential"
-    float outputs:drive_left = 0.0
-    float outputs:drive_right = 0.0
-    float outputs:brake = 0.0
-    uniform token collection:components:expansionRule = "explicitOnly"
-    rel collection:components:includes
-    prepend rel collection:components:includes = [</FLIP/Battery>, </FLIP/SolarArray>, </FLIP/Motor_FL>, </FLIP/TorqueSource_FL>, </FLIP/Gearbox_FL>, </FLIP/Shaft_FL>, </FLIP/Motor_FR>, </FLIP/TorqueSource_FR>, </FLIP/Gearbox_FR>, </FLIP/Shaft_FR>, </FLIP/Motor_RL>, </FLIP/TorqueSource_RL>, </FLIP/Gearbox_RL>, </FLIP/Shaft_RL>, </FLIP/Motor_RR>, </FLIP/TorqueSource_RR>, </FLIP/Gearbox_RR>, </FLIP/Shaft_RR>]
-    float inputs:drive_left
-    float inputs:drive_left.connect = </FLIP.outputs:drive_left>
-    float inputs:drive_right
-    float inputs:drive_right.connect = </FLIP.outputs:drive_right>
-    float inputs:shaft_speed_FL
-    float inputs:shaft_speed_FL.connect = </FLIP/Suspension_FL/Wheel_FL.outputs:shaft_speed>
-    float inputs:shaft_speed_FR
-    float inputs:shaft_speed_FR.connect = </FLIP/Suspension_FR/Wheel_FR.outputs:shaft_speed>
-    float inputs:shaft_speed_RL
-    float inputs:shaft_speed_RL.connect = </FLIP/Suspension_RL/Wheel_RL.outputs:shaft_speed>
-    float inputs:shaft_speed_RR
-    float inputs:shaft_speed_RR.connect = </FLIP/Suspension_RR/Wheel_RR.outputs:shaft_speed>
-    float outputs:bus_voltage
+    double3 xformOp:translate = (0.0, 0.0, 0.0)
+    uniform token[] xformOpOrder = ["xformOp:translate"]
+    float physics:mass = 343.0
+    float3 physics:diagonalInertia = (132.4629364013672, 190.2515869140625, 66.75328826904297)
+    point3f physics:centerOfMass = (0.0, -0.13500000536441803, 0.0)
+    custom string lunco:ui:surfaceId = "vessel-hud"
+    custom string lunco:ui:visibilityMode = "possessed"
+    custom float outputs:bus_voltage
     float outputs:bus_voltage.connect = </FLIP/Battery.outputs:terminal_voltage_v>
-    float outputs:bus_current
+    custom float outputs:bus_current
     float outputs:bus_current.connect = </FLIP/Battery.outputs:terminal_current_a>
-    float outputs:bus_power
+    custom float outputs:bus_power
     float outputs:bus_power.connect = </FLIP/Battery.outputs:net_power_w>
-    float outputs:battery_soc
+    custom float outputs:battery_soc
     float outputs:battery_soc.connect = </FLIP/Battery.outputs:soc_out>
     float outputs:battery_drained
     float outputs:battery_drained.connect = </FLIP/Battery.outputs:drained>
-    custom double inputs:target_mount_x
-    double inputs:target_mount_x.connect = </FLIP/SolarArray/Environment.outputs:sun_direction_x>
-    custom double inputs:target_mount_y
-    double inputs:target_mount_y.connect = </FLIP/SolarArray/Environment.outputs:sun_direction_y>
-    custom double inputs:target_mount_z
-    double inputs:target_mount_z.connect = </FLIP/SolarArray/Environment.outputs:sun_direction_z>
-    string lunco:ui:surfaceId = "vessel-hud"
-    string lunco:ui:visibilityMode = "possessed"
-    bool physxRigidBody:enableCCD = true
-    custom double inputs:irradiance
-    double inputs:irradiance.connect = </FLIP/SolarArray/Environment.outputs:sun_irradiance_w_m2>
-    custom double inputs:sun_visibility
-    double inputs:sun_visibility.connect = </FLIP/SolarArray/Environment.outputs:sun_visibility>
-    custom double inputs:solar_cell_temperature_k = 298.15 (
-        doc = "Prescribed cell temperature in K at the reference condition until a panel thermal network drives this boundary. This is not motor/chassis temperature or a flight-calibrated lunar cell temperature."
-    )
-    custom double outputs:solar_temperature_k
-    double outputs:solar_temperature_k.connect = </FLIP/SolarArray.outputs:temperature_k>
-    custom double outputs:solar_temperature_factor
-    double outputs:solar_temperature_factor.connect = </FLIP/SolarArray.outputs:temperature_factor>
-    custom double outputs:solar_heat_w
-    double outputs:solar_heat_w.connect = </FLIP/SolarArray.outputs:heat_w>
-    custom double outputs:solar_incident_power_w
-    double outputs:solar_incident_power_w.connect = </FLIP/SolarArray.outputs:incident_power_w>
-    custom double outputs:solar_reflected_power_w
-    double outputs:solar_reflected_power_w.connect = </FLIP/SolarArray.outputs:reflected_power_w>
-    custom double outputs:solar_temperature_adjusted_peak_power_w
-    double outputs:solar_temperature_adjusted_peak_power_w.connect = </FLIP/SolarArray.outputs:temperature_adjusted_peak_power_w>
-    custom double outputs:solar_available_power
-    double outputs:solar_available_power.connect = </FLIP/SolarArray.outputs:available_power_w>
+    rel collection:components:includes = [</FLIP/ManualSteering>, </FLIP/Drivetrain>, </FLIP/Battery>, </FLIP/SolarMechanism/Photovoltaics>, </FLIP/Motor_FL>, </FLIP/TorqueSource_FL>, </FLIP/Gearbox_FL>, </FLIP/Shaft_FL>, </FLIP/Motor_FR>, </FLIP/TorqueSource_FR>, </FLIP/Gearbox_FR>, </FLIP/Shaft_FR>, </FLIP/Motor_RL>, </FLIP/TorqueSource_RL>, </FLIP/Gearbox_RL>, </FLIP/Shaft_RL>, </FLIP/Motor_RR>, </FLIP/TorqueSource_RR>, </FLIP/Gearbox_RR>, </FLIP/Shaft_RR>, </FLIP/SolarCharger>, </FLIP/Equipment>]
     custom double outputs:solar_power
-    double outputs:solar_power.connect = </FLIP/SolarArray.outputs:power_out>
-    variantSet "drivetrain" = {
-        "raycast" {
-        }
-        "physical" (
-            prepend references = @lunco://components/mobility/physical_drivetrain.usda@</Drivetrain>
-        ) {
-            over "Suspension_FL" (
-                prepend apiSchemas = ["PhysicsRigidBodyAPI"]
-            )
-            {
-                over "Wheel_FL" (
-                    prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
-                )
-                {
-                    rel physics:filteredPairs = [</FLIP/Chassis/LowerFrame>, </FLIP/Chassis/WhiteEquipmentBox>, </FLIP/Chassis/FrontBumper>, </FLIP/Chassis/PayloadDeck>]
-                }
-            }
-            over "Suspension_FR" (
-                prepend apiSchemas = ["PhysicsRigidBodyAPI"]
-            )
-            {
-                over "Wheel_FR" (
-                    prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
-                )
-                {
-                    rel physics:filteredPairs = [</FLIP/Chassis/LowerFrame>, </FLIP/Chassis/WhiteEquipmentBox>, </FLIP/Chassis/FrontBumper>, </FLIP/Chassis/PayloadDeck>]
-                }
-            }
-            over "Suspension_RL" (
-                prepend apiSchemas = ["PhysicsRigidBodyAPI"]
-            )
-            {
-                over "Wheel_RL" (
-                    prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
-                )
-                {
-                    rel physics:filteredPairs = [</FLIP/Chassis/LowerFrame>, </FLIP/Chassis/WhiteEquipmentBox>, </FLIP/Chassis/FrontBumper>, </FLIP/Chassis/PayloadDeck>]
-                }
-            }
-            over "Suspension_RR" (
-                prepend apiSchemas = ["PhysicsRigidBodyAPI"]
-            )
-            {
-                over "Wheel_RR" (
-                    prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
-                )
-                {
-                    rel physics:filteredPairs = [</FLIP/Chassis/LowerFrame>, </FLIP/Chassis/WhiteEquipmentBox>, </FLIP/Chassis/FrontBumper>, </FLIP/Chassis/PayloadDeck>]
-                }
-            }
-        }
+    double outputs:solar_power.connect = </FLIP/SolarCharger.outputs:output_power_w>
+    custom double outputs:solar_available_power
+    double outputs:solar_available_power.connect = </FLIP/SolarMechanism/Photovoltaics.outputs:available_power_w>
+    custom double outputs:solar_cos_incidence
+    double outputs:solar_cos_incidence.connect = </FLIP/SolarMechanism/Photovoltaics.outputs:cos_incidence>
+    custom double outputs:solar_temperature_k
+    double outputs:solar_temperature_k.connect = </FLIP/SolarMechanism/Photovoltaics.outputs:temperature_k>
+    custom double outputs:solar_heat_w
+    double outputs:solar_heat_w.connect = </FLIP/SolarMechanism/Photovoltaics.outputs:heat_w>
+    custom double inputs:irradiance
+    double inputs:irradiance.connect = </FLIP/SolarMechanism/Photovoltaics/Environment.outputs:sun_irradiance_w_m2>
+    custom double inputs:sun_visibility
+    double inputs:sun_visibility.connect = </FLIP/SolarMechanism/Photovoltaics/Environment.outputs:sun_visibility>
+    custom double inputs:target_mount_x
+    double inputs:target_mount_x.connect = </FLIP/SolarMechanism/Photovoltaics/Environment.outputs:sun_direction_x>
+    custom double inputs:target_mount_y
+    double inputs:target_mount_y.connect = </FLIP/SolarMechanism/Photovoltaics/Environment.outputs:sun_direction_y>
+    custom double inputs:target_mount_z
+    double inputs:target_mount_z.connect = </FLIP/SolarMechanism/Photovoltaics/Environment.outputs:sun_direction_z>
+    custom double outputs:equipment_power
+    double outputs:equipment_power.connect = </FLIP/Equipment.outputs:power_draw_w>
+    custom double outputs:charger_heat_w
+    double outputs:charger_heat_w.connect = </FLIP/SolarCharger.outputs:heat_w>
+    float physxRigidBody:linearDamping = 0.0
+    float physxRigidBody:angularDamping = 0.0
+    def "Chassis"
+    {
+        double3 xformOp:scale = (1.476, 0.396, 2.116)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        uniform token purpose = "proxy"
+        token visibility = "invisible"
+        double size = 1.0
+        double3 xformOp:translate = (0.0, -0.135, 0.0)
     }
-    def "Controls" (
-        prepend references = @lunco://vessels/control_profiles.usda@</RoverControls>
+    def "Headlight_L" (
+        active = false
     )
     {
     }
-    def Xform "SensorMast" (
-        references = @twin:/components/rover/flip_sensor_mast_visual.usda@
+    def "Headlight_R" (
+        active = false
     )
     {
-        custom double3 xformOp:translate = (0.0, 0.46, -0.28)
-        uniform token[] xformOpOrder = ["xformOp:translate"]
     }
-    def Xform "Suspension_FL" (
-        prepend references = @lunco://components/mobility/suspensions/physical_carrier.usda@</SuspensionCarrier>
+    def "FrontCamera" (
+        active = true
     )
     {
-        custom double3 xformOp:translate = (0.65, -0.05, -1.0)
+    }
+    def "Suspension_FL"
+    {
+        double3 xformOp:translate = (-1.0, -0.235, -0.85)
         uniform token[] xformOpOrder = ["xformOp:translate"]
         def Cylinder "Wheel_FL" (
-            prepend apiSchemas = ["PhysxVehicleWheelAttachmentAPI", "PhysxVehicleWheelAPI", "LunCoCatalogAPI", "LunCoWheelAPI", "PhysxVehicleTireAPI", "PhysicsMaterialAPI", "LunCoTireAPI", "MaterialBindingAPI", "PhysxVehicleSuspensionAPI", "LunCoSuspensionAPI", "VisibilityAPI"]
-            prepend references = [@lunco://components/mobility/wheel.usda@</Wheel>, @lunco://components/mobility/suspensions/standard.usda@</Suspension>]
+            prepend apiSchemas = ["VisibilityAPI", "MaterialBindingAPI"]
         )
         {
             double radius = 0.465
             double height = 0.28
             float physxVehicleWheel:radius = 0.4650000035762787
             float physxVehicleWheel:width = 0.2800000011920929
-            float physxVehicleWheel:moi = 3.4000000953674316
-            int physxVehicleWheelAttachment:index = 0
-            float inputs:drive
-            float inputs:drive.connect = </FLIP/Shaft_FL.outputs:torque>
-            float lunco:suspension:restLength = 0.7649999856948853
-            rel physics:filteredPairs = [</FLIP/Chassis/LowerFrame>, </FLIP/Chassis/WhiteEquipmentBox>, </FLIP/Chassis/FrontBumper>, </FLIP/Chassis/PayloadDeck>]
+            float physxVehicleWheel:mass = 18.0
+            float physxVehicleWheel:moi = 1.946025013923645
+            float physics:mass = 18.0
+            float3 physics:diagonalInertia = (1.946025013923645, 1.090612530708313, 1.090612530708313)
+            float physics:dynamicFriction = 0.6000000238418579
+            float2 physxVehicleTire:lateralStiffnessGraph = (1.0, 371.0)
+            float physxVehicleTire:restLoad = 182.25
             uniform token purpose = "proxy"
-            uniform token axis = "Z"
+            float[] primvars:displayOpacity = [0.0]
+            custom rel material:binding = None
             uniform token proxyVisibility = "invisible"
-            def Xform "Render" (
-                references = @../components/rover/flip_airless_wheel_visual.usda@
+            float physics:staticFriction = 0.6000000238418579
+            custom string documentation = "Rigid wheel geometry. On authored soil the tire uses a WES rolling curve and a coupled Modelica tread shear and passive soil resistance model. Other supports use the nominal rigid tire."
+            custom double2[] lunco:tire:soilSideForceCurve = [(0.0, 0.0), (5.0, 0.24496), (10.0, 0.37195), (15.0, 0.481), (25.0, 0.517), (40.0, 0.533), (65.0, 0.809), (85.0, 1.266), (90.0, 1.107)]
+            def Xform "CADVisuals" (
+                references = @twin:/components/rover/flip/FLIP_visual_FL.usdc@</World>
                 prepend apiSchemas = ["VisibilityAPI"]
             )
             {
                 uniform token purpose = "render"
                 uniform token renderVisibility = "visible"
-                custom double3 xformOp:translate = (0.0, 0.0, 0.0)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-                custom double3 xformOp:rotateXYZ = (0.0, 0.0, 0.0)
-                custom double3 xformOp:scale = (1.0, 1.0, 1.0)
+                over "DriveRF_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
+                }
+                over "TireRF_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Tread>
+                }
+                over "SpiderRF_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Spider>
+                }
+                over "HubCapRF_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
+                }
+                over "HubBoltRF0_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltRF1_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltRF2_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltRF3_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltRF4_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltRF5_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltRF6_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltRF7_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "CableWebRF_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "CableWebRF_Chunk1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "CableWebRF_Chunk2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk3" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk4" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk5" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk6" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk7" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk8" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk9" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk10" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk11" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk12" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk13" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk14" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk15" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk16" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk17" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk18" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk19" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk20" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk21" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk22" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk23" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk24" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk25" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk26" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk27" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk28" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk29" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk30" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk31" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk32" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk33" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRF_Chunk34" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+            }
+            def Cylinder "ContactProxy" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+                active = false
+            )
+            {
+                uniform token axis = "X"
+                double radius = 0.465
+                double height = 0.28
+                uniform token purpose = "proxy"
+                token visibility = "invisible"
+                bool physics:collisionEnabled = true
+            }
+            def "SuspensionCasing"
+            {
+                token visibility = "invisible"
+            }
+            def "SuspensionPiston"
+            {
+                token visibility = "invisible"
+            }
+            def "SuspensionSpring"
+            {
+                token visibility = "invisible"
             }
         }
-        def Xform "Visual" (
-            references = @twin:/components/rover/flip_suspension_visual.usda@
-        )
-        {
-            custom double3 xformOp:rotateXYZ = (0.0, -90.0, 0.0)
-            uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
-        }
     }
-    def Xform "Suspension_FR" (
-        prepend references = @lunco://components/mobility/suspensions/physical_carrier.usda@</SuspensionCarrier>
-    )
+    def "Suspension_FL_Slider"
     {
-        custom double3 xformOp:translate = (0.65, -0.05, 1.0)
+        point3f physics:localPos0 = (-1.0, -0.23499999940395355, -0.8500000238418579)
+        point3f physics:localPos1 = (0.0, 0.0, 0.0)
+        float physics:lowerLimit = -0.05999999865889549
+        float physics:upperLimit = 0.05999999865889549
+        float drive:linear:physics:stiffness = 12000.0
+        float drive:linear:physics:damping = 1800.0
+    }
+    def "Wheel_FL_Hinge"
+    {
+        point3f physics:localPos0 = (0.0, 0.0, 0.0)
+        point3f physics:localPos1 = (0.0, 0.0, 0.0)
+    }
+    def "Suspension_FR"
+    {
+        double3 xformOp:translate = (1.0, -0.235, -0.85)
         uniform token[] xformOpOrder = ["xformOp:translate"]
         def Cylinder "Wheel_FR" (
-            prepend apiSchemas = ["PhysxVehicleWheelAttachmentAPI", "PhysxVehicleWheelAPI", "LunCoCatalogAPI", "LunCoWheelAPI", "PhysxVehicleTireAPI", "PhysicsMaterialAPI", "LunCoTireAPI", "MaterialBindingAPI", "PhysxVehicleSuspensionAPI", "LunCoSuspensionAPI", "VisibilityAPI"]
-            prepend references = [@lunco://components/mobility/wheel.usda@</Wheel>, @lunco://components/mobility/suspensions/standard.usda@</Suspension>]
+            prepend apiSchemas = ["VisibilityAPI", "MaterialBindingAPI"]
         )
         {
             double radius = 0.465
             double height = 0.28
             float physxVehicleWheel:radius = 0.4650000035762787
             float physxVehicleWheel:width = 0.2800000011920929
-            float physxVehicleWheel:moi = 3.4000000953674316
-            int physxVehicleWheelAttachment:index = 1
-            float inputs:drive
-            float inputs:drive.connect = </FLIP/Shaft_FR.outputs:torque>
-            float lunco:suspension:restLength = 0.7649999856948853
-            rel physics:filteredPairs = [</FLIP/Chassis/LowerFrame>, </FLIP/Chassis/WhiteEquipmentBox>, </FLIP/Chassis/FrontBumper>, </FLIP/Chassis/PayloadDeck>]
+            float physxVehicleWheel:mass = 18.0
+            float physxVehicleWheel:moi = 1.946025013923645
+            float physics:mass = 18.0
+            float3 physics:diagonalInertia = (1.946025013923645, 1.090612530708313, 1.090612530708313)
+            float physics:dynamicFriction = 0.6000000238418579
+            float2 physxVehicleTire:lateralStiffnessGraph = (1.0, 371.0)
+            float physxVehicleTire:restLoad = 182.25
             uniform token purpose = "proxy"
-            uniform token axis = "Z"
+            float[] primvars:displayOpacity = [0.0]
+            custom rel material:binding = None
             uniform token proxyVisibility = "invisible"
-            def Xform "Render" (
-                references = @../components/rover/flip_airless_wheel_visual.usda@
+            float physics:staticFriction = 0.6000000238418579
+            custom string documentation = "Rigid wheel geometry. On authored soil the tire uses a WES rolling curve and a coupled Modelica tread shear and passive soil resistance model. Other supports use the nominal rigid tire."
+            custom double2[] lunco:tire:soilSideForceCurve = [(0.0, 0.0), (5.0, 0.24496), (10.0, 0.37195), (15.0, 0.481), (25.0, 0.517), (40.0, 0.533), (65.0, 0.809), (85.0, 1.266), (90.0, 1.107)]
+            def Xform "CADVisuals" (
+                references = @twin:/components/rover/flip/FLIP_visual_FR.usdc@</World>
                 prepend apiSchemas = ["VisibilityAPI"]
             )
             {
                 uniform token purpose = "render"
                 uniform token renderVisibility = "visible"
-                custom double3 xformOp:translate = (0.0, 0.0, 0.0)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-                custom double3 xformOp:rotateXYZ = (0.0, 0.0, 0.0)
-                custom double3 xformOp:scale = (1.0, 1.0, 1.0)
+                over "DriveLF_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
+                }
+                over "TireLF_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Tread>
+                }
+                over "SpiderLF_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Spider>
+                }
+                over "HubCapLF_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
+                }
+                over "HubBoltLF0_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltLF1_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltLF2_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltLF3_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltLF4_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltLF5_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltLF6_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltLF7_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "CableWebLF_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "CableWebLF_Chunk1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "CableWebLF_Chunk2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk3" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk4" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk5" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk6" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk7" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk8" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk9" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk10" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk11" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk12" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk13" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk14" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk15" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk16" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk17" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk18" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk19" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk20" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk21" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk22" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk23" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk24" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk25" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk26" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk27" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk28" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk29" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk30" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk31" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk32" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk33" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLF_Chunk34" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+            }
+            def Cylinder "ContactProxy" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+                active = false
+            )
+            {
+                uniform token axis = "X"
+                double radius = 0.465
+                double height = 0.28
+                uniform token purpose = "proxy"
+                token visibility = "invisible"
+                bool physics:collisionEnabled = true
+            }
+            def "SuspensionCasing"
+            {
+                token visibility = "invisible"
+            }
+            def "SuspensionPiston"
+            {
+                token visibility = "invisible"
+            }
+            def "SuspensionSpring"
+            {
+                token visibility = "invisible"
             }
         }
-        def Xform "Visual" (
-            references = @twin:/components/rover/flip_suspension_visual.usda@
-        )
-        {
-            custom double3 xformOp:rotateXYZ = (0.0, 90.0, 0.0)
-            uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
-        }
     }
-    def Xform "Suspension_RL" (
-        prepend references = @lunco://components/mobility/suspensions/physical_carrier.usda@</SuspensionCarrier>
-    )
+    def "Suspension_FR_Slider"
     {
-        custom double3 xformOp:translate = (-0.65, -0.05, -1.0)
+        point3f physics:localPos0 = (1.0, -0.23499999940395355, -0.8500000238418579)
+        point3f physics:localPos1 = (0.0, 0.0, 0.0)
+        float physics:lowerLimit = -0.05999999865889549
+        float physics:upperLimit = 0.05999999865889549
+        float drive:linear:physics:stiffness = 12000.0
+        float drive:linear:physics:damping = 1800.0
+    }
+    def "Wheel_FR_Hinge"
+    {
+        point3f physics:localPos0 = (0.0, 0.0, 0.0)
+        point3f physics:localPos1 = (0.0, 0.0, 0.0)
+    }
+    def "Suspension_RL"
+    {
+        double3 xformOp:translate = (-1.0, -0.235, 0.85)
         uniform token[] xformOpOrder = ["xformOp:translate"]
         def Cylinder "Wheel_RL" (
-            prepend apiSchemas = ["PhysxVehicleWheelAttachmentAPI", "PhysxVehicleWheelAPI", "LunCoCatalogAPI", "LunCoWheelAPI", "PhysxVehicleTireAPI", "PhysicsMaterialAPI", "LunCoTireAPI", "MaterialBindingAPI", "PhysxVehicleSuspensionAPI", "LunCoSuspensionAPI", "VisibilityAPI"]
-            prepend references = [@lunco://components/mobility/wheel.usda@</Wheel>, @lunco://components/mobility/suspensions/standard.usda@</Suspension>]
+            prepend apiSchemas = ["VisibilityAPI", "MaterialBindingAPI"]
         )
         {
             double radius = 0.465
             double height = 0.28
             float physxVehicleWheel:radius = 0.4650000035762787
             float physxVehicleWheel:width = 0.2800000011920929
-            float physxVehicleWheel:moi = 3.4000000953674316
-            int physxVehicleWheelAttachment:index = 2
-            float inputs:drive
-            float inputs:drive.connect = </FLIP/Shaft_RL.outputs:torque>
-            float lunco:suspension:restLength = 0.7649999856948853
-            rel physics:filteredPairs = [</FLIP/Chassis/LowerFrame>, </FLIP/Chassis/WhiteEquipmentBox>, </FLIP/Chassis/FrontBumper>, </FLIP/Chassis/PayloadDeck>]
+            float physxVehicleWheel:mass = 18.0
+            float physxVehicleWheel:moi = 1.946025013923645
+            float physics:mass = 18.0
+            float3 physics:diagonalInertia = (1.946025013923645, 1.090612530708313, 1.090612530708313)
+            float physics:dynamicFriction = 0.6000000238418579
+            float2 physxVehicleTire:lateralStiffnessGraph = (1.0, 371.0)
+            float physxVehicleTire:restLoad = 182.25
             uniform token purpose = "proxy"
-            uniform token axis = "Z"
+            float[] primvars:displayOpacity = [0.0]
+            custom rel material:binding = None
             uniform token proxyVisibility = "invisible"
-            def Xform "Render" (
-                references = @../components/rover/flip_airless_wheel_visual.usda@
+            float physics:staticFriction = 0.6000000238418579
+            custom string documentation = "Rigid wheel geometry. On authored soil the tire uses a WES rolling curve and a coupled Modelica tread shear and passive soil resistance model. Other supports use the nominal rigid tire."
+            custom double2[] lunco:tire:soilSideForceCurve = [(0.0, 0.0), (5.0, 0.24496), (10.0, 0.37195), (15.0, 0.481), (25.0, 0.517), (40.0, 0.533), (65.0, 0.809), (85.0, 1.266), (90.0, 1.107)]
+            def Xform "CADVisuals" (
+                references = @twin:/components/rover/flip/FLIP_visual_RL.usdc@</World>
                 prepend apiSchemas = ["VisibilityAPI"]
             )
             {
                 uniform token purpose = "render"
                 uniform token renderVisibility = "visible"
-                custom double3 xformOp:translate = (0.0, 0.0, 0.0)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-                custom double3 xformOp:rotateXYZ = (0.0, 0.0, 0.0)
-                custom double3 xformOp:scale = (1.0, 1.0, 1.0)
+                over "DriveRR_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
+                }
+                over "TireRR_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Tread>
+                }
+                over "SpiderRR_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Spider>
+                }
+                over "HubCapRR_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
+                }
+                over "HubBoltRR0_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltRR1_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltRR2_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltRR3_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltRR4_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltRR5_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltRR6_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltRR7_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "CableWebRR_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "CableWebRR_Chunk1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "CableWebRR_Chunk2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk3" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk4" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk5" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk6" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk7" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk8" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk9" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk10" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk11" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk12" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk13" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk14" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk15" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk16" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk17" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk18" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk19" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk20" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk21" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk22" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk23" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk24" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk25" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk26" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk27" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk28" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk29" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk30" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk31" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk32" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk33" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailRR_Chunk34" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                def BasisCurves "LiveBridle" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform token type = "linear"
+                    uniform token wrap = "periodic"
+                    int[] curveVertexCounts = [64]
+                    point3f[] points = [(0.0, 0.47099998593330383, 0.0), (0.0, 0.46873199939727783, 0.0461660735309124), (0.0, 0.4619498550891876, 0.09188754111528397), (0.0, 0.4507189095020294, 0.1367240846157074), (0.0, 0.4351472556591034, 0.18024389445781708), (0.0, 0.4153849184513092, 0.22202786803245544), (0.0, 0.3916221857070923, 0.26167356967926025), (0.0, 0.36408790946006775, 0.2987992465496063), (0.0, 0.3330473005771637, 0.3330473005771637), (0.0, 0.2987992465496063, 0.36408790946006775), (0.0, 0.26167356967926025, 0.3916221857070923), (0.0, 0.22202786803245544, 0.4153849184513092), (0.0, 0.18024389445781708, 0.4351472556591034), (0.0, 0.1367240846157074, 0.4507189095020294), (0.0, 0.09188754111528397, 0.4619498550891876), (0.0, 0.0461660735309124, 0.46873199939727783), (0.0, 0.00000000000000002884043291515956, 0.47099998593330383), (0.0, -0.0461660735309124, 0.46873199939727783), (0.0, -0.09188754111528397, 0.4619498550891876), (0.0, -0.1367240846157074, 0.4507189095020294), (0.0, -0.18024389445781708, 0.4351472556591034), (0.0, -0.22202786803245544, 0.4153849184513092), (0.0, -0.26167356967926025, 0.3916221857070923), (0.0, -0.2987992465496063, 0.36408790946006775), (0.0, -0.3330473005771637, 0.3330473005771637), (0.0, -0.36408790946006775, 0.2987992465496063), (0.0, -0.3916221857070923, 0.26167356967926025), (0.0, -0.4153849184513092, 0.22202786803245544), (0.0, -0.4351472556591034, 0.18024389445781708), (0.0, -0.4507189095020294, 0.1367240846157074), (0.0, -0.4619498550891876, 0.09188754111528397), (0.0, -0.46873199939727783, 0.0461660735309124), (0.0, -0.47099998593330383, 0.00000000000000005768086583031912), (0.0, -0.46873199939727783, -0.0461660735309124), (0.0, -0.4619498550891876, -0.09188754111528397), (0.0, -0.4507189095020294, -0.1367240846157074), (0.0, -0.4351472556591034, -0.18024389445781708), (0.0, -0.4153849184513092, -0.22202786803245544), (0.0, -0.3916221857070923, -0.26167356967926025), (0.0, -0.36408790946006775, -0.2987992465496063), (0.0, -0.3330473005771637, -0.3330473005771637), (0.0, -0.2987992465496063, -0.36408790946006775), (0.0, -0.26167356967926025, -0.3916221857070923), (0.0, -0.22202786803245544, -0.4153849184513092), (0.0, -0.18024389445781708, -0.4351472556591034), (0.0, -0.1367240846157074, -0.4507189095020294), (0.0, -0.09188754111528397, -0.4619498550891876), (0.0, -0.0461660735309124, -0.46873199939727783), (0.0, -0.00000000000000008652129874547868, -0.47099998593330383), (0.0, 0.0461660735309124, -0.46873199939727783), (0.0, 0.09188754111528397, -0.4619498550891876), (0.0, 0.1367240846157074, -0.4507189095020294), (0.0, 0.18024389445781708, -0.4351472556591034), (0.0, 0.22202786803245544, -0.4153849184513092), (0.0, 0.26167356967926025, -0.3916221857070923), (0.0, 0.2987992465496063, -0.36408790946006775), (0.0, 0.3330473005771637, -0.3330473005771637), (0.0, 0.36408790946006775, -0.2987992465496063), (0.0, 0.3916221857070923, -0.26167356967926025), (0.0, 0.4153849184513092, -0.22202786803245544), (0.0, 0.4351472556591034, -0.18024389445781708), (0.0, 0.4507189095020294, -0.1367240846157074), (0.0, 0.4619498550891876, -0.09188754111528397), (0.0, 0.46873199939727783, -0.0461660735309124)]
+                    normal3f[] normals = [(0.0, 1.0, 0.0), (0.0, 0.9951847195625305, 0.0980171412229538), (0.0, 0.9807852506637573, 0.19509032368659973), (0.0, 0.9569403529167175, 0.290284663438797), (0.0, 0.9238795042037964, 0.3826834261417389), (0.0, 0.8819212913513184, 0.4713967442512512), (0.0, 0.8314695954322815, 0.5555702447891235), (0.0, 0.7730104327201843, 0.6343932747840881), (0.0, 0.7071067690849304, 0.7071067690849304), (0.0, 0.6343932747840881, 0.7730104327201843), (0.0, 0.5555702447891235, 0.8314695954322815), (0.0, 0.4713967442512512, 0.8819212913513184), (0.0, 0.3826834261417389, 0.9238795042037964), (0.0, 0.290284663438797, 0.9569403529167175), (0.0, 0.19509032368659973, 0.9807852506637573), (0.0, 0.0980171412229538, 0.9951847195625305), (0.0, 0.00000000000000006123234262925839, 1.0), (0.0, -0.0980171412229538, 0.9951847195625305), (0.0, -0.19509032368659973, 0.9807852506637573), (0.0, -0.290284663438797, 0.9569403529167175), (0.0, -0.3826834261417389, 0.9238795042037964), (0.0, -0.4713967442512512, 0.8819212913513184), (0.0, -0.5555702447891235, 0.8314695954322815), (0.0, -0.6343932747840881, 0.7730104327201843), (0.0, -0.7071067690849304, 0.7071067690849304), (0.0, -0.7730104327201843, 0.6343932747840881), (0.0, -0.8314695954322815, 0.5555702447891235), (0.0, -0.8819212913513184, 0.4713967442512512), (0.0, -0.9238795042037964, 0.3826834261417389), (0.0, -0.9569403529167175, 0.290284663438797), (0.0, -0.9807852506637573, 0.19509032368659973), (0.0, -0.9951847195625305, 0.0980171412229538), (0.0, -1.0, 0.00000000000000012246468525851679), (0.0, -0.9951847195625305, -0.0980171412229538), (0.0, -0.9807852506637573, -0.19509032368659973), (0.0, -0.9569403529167175, -0.290284663438797), (0.0, -0.9238795042037964, -0.3826834261417389), (0.0, -0.8819212913513184, -0.4713967442512512), (0.0, -0.8314695954322815, -0.5555702447891235), (0.0, -0.7730104327201843, -0.6343932747840881), (0.0, -0.7071067690849304, -0.7071067690849304), (0.0, -0.6343932747840881, -0.7730104327201843), (0.0, -0.5555702447891235, -0.8314695954322815), (0.0, -0.4713967442512512, -0.8819212913513184), (0.0, -0.3826834261417389, -0.9238795042037964), (0.0, -0.290284663438797, -0.9569403529167175), (0.0, -0.19509032368659973, -0.9807852506637573), (0.0, -0.0980171412229538, -0.9951847195625305), (0.0, -0.00000000000000018369701465288538, -1.0), (0.0, 0.0980171412229538, -0.9951847195625305), (0.0, 0.19509032368659973, -0.9807852506637573), (0.0, 0.290284663438797, -0.9569403529167175), (0.0, 0.3826834261417389, -0.9238795042037964), (0.0, 0.4713967442512512, -0.8819212913513184), (0.0, 0.5555702447891235, -0.8314695954322815), (0.0, 0.6343932747840881, -0.7730104327201843), (0.0, 0.7071067690849304, -0.7071067690849304), (0.0, 0.7730104327201843, -0.6343932747840881), (0.0, 0.8314695954322815, -0.5555702447891235), (0.0, 0.8819212913513184, -0.4713967442512512), (0.0, 0.9238795042037964, -0.3826834261417389), (0.0, 0.9569403529167175, -0.290284663438797), (0.0, 0.9807852506637573, -0.19509032368659973), (0.0, 0.9951847195625305, -0.0980171412229538)]
+                    float[] widths = [0.03999999910593033]
+                    uniform bool doubleSided = true
+                    uniform token purpose = "render"
+                    custom rel material:binding = </FLIP/TetherLooks/TetherWebbing>
+                }
+            }
+            def Cylinder "ContactProxy" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+                active = false
+            )
+            {
+                uniform token axis = "X"
+                double radius = 0.465
+                double height = 0.28
+                uniform token purpose = "proxy"
+                token visibility = "invisible"
+                bool physics:collisionEnabled = true
+            }
+            def "SuspensionCasing"
+            {
+                token visibility = "invisible"
+            }
+            def "SuspensionPiston"
+            {
+                token visibility = "invisible"
+            }
+            def "SuspensionSpring"
+            {
+                token visibility = "invisible"
             }
         }
-        def Xform "Visual" (
-            references = @twin:/components/rover/flip_suspension_visual.usda@
-        )
-        {
-            custom double3 xformOp:rotateXYZ = (0.0, -90.0, 0.0)
-            uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
-        }
     }
-    def Xform "Suspension_RR" (
-        prepend references = @lunco://components/mobility/suspensions/physical_carrier.usda@</SuspensionCarrier>
-    )
+    def "Suspension_RL_Slider"
     {
-        custom double3 xformOp:translate = (-0.65, -0.05, 1.0)
+        point3f physics:localPos0 = (-1.0, -0.23499999940395355, 0.8500000238418579)
+        point3f physics:localPos1 = (0.0, 0.0, 0.0)
+        float physics:lowerLimit = -0.05999999865889549
+        float physics:upperLimit = 0.05999999865889549
+        float drive:linear:physics:stiffness = 12000.0
+        float drive:linear:physics:damping = 1800.0
+    }
+    def "Wheel_RL_Hinge"
+    {
+        point3f physics:localPos0 = (0.0, 0.0, 0.0)
+        point3f physics:localPos1 = (0.0, 0.0, 0.0)
+    }
+    def "Suspension_RR"
+    {
+        double3 xformOp:translate = (1.0, -0.235, 0.85)
         uniform token[] xformOpOrder = ["xformOp:translate"]
         def Cylinder "Wheel_RR" (
-            prepend apiSchemas = ["PhysxVehicleWheelAttachmentAPI", "PhysxVehicleWheelAPI", "LunCoCatalogAPI", "LunCoWheelAPI", "PhysxVehicleTireAPI", "PhysicsMaterialAPI", "LunCoTireAPI", "MaterialBindingAPI", "PhysxVehicleSuspensionAPI", "LunCoSuspensionAPI", "VisibilityAPI"]
-            prepend references = [@lunco://components/mobility/wheel.usda@</Wheel>, @lunco://components/mobility/suspensions/standard.usda@</Suspension>]
+            prepend apiSchemas = ["VisibilityAPI", "MaterialBindingAPI"]
         )
         {
             double radius = 0.465
             double height = 0.28
             float physxVehicleWheel:radius = 0.4650000035762787
             float physxVehicleWheel:width = 0.2800000011920929
-            float physxVehicleWheel:moi = 3.4000000953674316
-            int physxVehicleWheelAttachment:index = 3
-            float inputs:drive
-            float inputs:drive.connect = </FLIP/Shaft_RR.outputs:torque>
-            float lunco:suspension:restLength = 0.7649999856948853
-            rel physics:filteredPairs = [</FLIP/Chassis/LowerFrame>, </FLIP/Chassis/WhiteEquipmentBox>, </FLIP/Chassis/FrontBumper>, </FLIP/Chassis/PayloadDeck>]
+            float physxVehicleWheel:mass = 18.0
+            float physxVehicleWheel:moi = 1.946025013923645
+            float physics:mass = 18.0
+            float3 physics:diagonalInertia = (1.946025013923645, 1.090612530708313, 1.090612530708313)
+            float physics:dynamicFriction = 0.6000000238418579
+            float2 physxVehicleTire:lateralStiffnessGraph = (1.0, 371.0)
+            float physxVehicleTire:restLoad = 182.25
             uniform token purpose = "proxy"
-            uniform token axis = "Z"
+            float[] primvars:displayOpacity = [0.0]
+            custom rel material:binding = None
             uniform token proxyVisibility = "invisible"
-            def Xform "Render" (
-                references = @../components/rover/flip_airless_wheel_visual.usda@
+            float physics:staticFriction = 0.6000000238418579
+            custom string documentation = "Rigid wheel geometry. On authored soil the tire uses a WES rolling curve and a coupled Modelica tread shear and passive soil resistance model. Other supports use the nominal rigid tire."
+            custom double2[] lunco:tire:soilSideForceCurve = [(0.0, 0.0), (5.0, 0.24496), (10.0, 0.37195), (15.0, 0.481), (25.0, 0.517), (40.0, 0.533), (65.0, 0.809), (85.0, 1.266), (90.0, 1.107)]
+            def Xform "CADVisuals" (
+                references = @twin:/components/rover/flip/FLIP_visual_RR.usdc@</World>
                 prepend apiSchemas = ["VisibilityAPI"]
             )
             {
                 uniform token purpose = "render"
                 uniform token renderVisibility = "visible"
-                custom double3 xformOp:translate = (0.0, 0.0, 0.0)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-                custom double3 xformOp:rotateXYZ = (0.0, 0.0, 0.0)
-                custom double3 xformOp:scale = (1.0, 1.0, 1.0)
+                over "DriveLR_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
+                }
+                over "TireLR_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Tread>
+                }
+                over "SpiderLR_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Spider>
+                }
+                over "HubCapLR_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
+                }
+                over "HubBoltLR0_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltLR1_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltLR2_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltLR3_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltLR4_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltLR5_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltLR6_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "HubBoltLR7_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+                }
+                over "CableWebLR_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "CableWebLR_Chunk1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "CableWebLR_Chunk2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk3" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk4" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk5" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk6" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk7" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk8" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk9" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk10" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk11" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk12" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk13" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk14" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk15" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk16" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk17" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk18" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk19" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk20" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk21" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk22" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk23" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk24" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk25" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk26" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk27" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk28" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk29" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk30" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk31" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk32" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk33" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                over "SpringDetailLR_Chunk34" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom rel material:binding = </FLIP/PresentationLooks/Cable>
+                }
+                def BasisCurves "LiveBridle" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform token type = "linear"
+                    uniform token wrap = "periodic"
+                    int[] curveVertexCounts = [64]
+                    point3f[] points = [(0.0, 0.47099998593330383, 0.0), (0.0, 0.46873199939727783, 0.0461660735309124), (0.0, 0.4619498550891876, 0.09188754111528397), (0.0, 0.4507189095020294, 0.1367240846157074), (0.0, 0.4351472556591034, 0.18024389445781708), (0.0, 0.4153849184513092, 0.22202786803245544), (0.0, 0.3916221857070923, 0.26167356967926025), (0.0, 0.36408790946006775, 0.2987992465496063), (0.0, 0.3330473005771637, 0.3330473005771637), (0.0, 0.2987992465496063, 0.36408790946006775), (0.0, 0.26167356967926025, 0.3916221857070923), (0.0, 0.22202786803245544, 0.4153849184513092), (0.0, 0.18024389445781708, 0.4351472556591034), (0.0, 0.1367240846157074, 0.4507189095020294), (0.0, 0.09188754111528397, 0.4619498550891876), (0.0, 0.0461660735309124, 0.46873199939727783), (0.0, 0.00000000000000002884043291515956, 0.47099998593330383), (0.0, -0.0461660735309124, 0.46873199939727783), (0.0, -0.09188754111528397, 0.4619498550891876), (0.0, -0.1367240846157074, 0.4507189095020294), (0.0, -0.18024389445781708, 0.4351472556591034), (0.0, -0.22202786803245544, 0.4153849184513092), (0.0, -0.26167356967926025, 0.3916221857070923), (0.0, -0.2987992465496063, 0.36408790946006775), (0.0, -0.3330473005771637, 0.3330473005771637), (0.0, -0.36408790946006775, 0.2987992465496063), (0.0, -0.3916221857070923, 0.26167356967926025), (0.0, -0.4153849184513092, 0.22202786803245544), (0.0, -0.4351472556591034, 0.18024389445781708), (0.0, -0.4507189095020294, 0.1367240846157074), (0.0, -0.4619498550891876, 0.09188754111528397), (0.0, -0.46873199939727783, 0.0461660735309124), (0.0, -0.47099998593330383, 0.00000000000000005768086583031912), (0.0, -0.46873199939727783, -0.0461660735309124), (0.0, -0.4619498550891876, -0.09188754111528397), (0.0, -0.4507189095020294, -0.1367240846157074), (0.0, -0.4351472556591034, -0.18024389445781708), (0.0, -0.4153849184513092, -0.22202786803245544), (0.0, -0.3916221857070923, -0.26167356967926025), (0.0, -0.36408790946006775, -0.2987992465496063), (0.0, -0.3330473005771637, -0.3330473005771637), (0.0, -0.2987992465496063, -0.36408790946006775), (0.0, -0.26167356967926025, -0.3916221857070923), (0.0, -0.22202786803245544, -0.4153849184513092), (0.0, -0.18024389445781708, -0.4351472556591034), (0.0, -0.1367240846157074, -0.4507189095020294), (0.0, -0.09188754111528397, -0.4619498550891876), (0.0, -0.0461660735309124, -0.46873199939727783), (0.0, -0.00000000000000008652129874547868, -0.47099998593330383), (0.0, 0.0461660735309124, -0.46873199939727783), (0.0, 0.09188754111528397, -0.4619498550891876), (0.0, 0.1367240846157074, -0.4507189095020294), (0.0, 0.18024389445781708, -0.4351472556591034), (0.0, 0.22202786803245544, -0.4153849184513092), (0.0, 0.26167356967926025, -0.3916221857070923), (0.0, 0.2987992465496063, -0.36408790946006775), (0.0, 0.3330473005771637, -0.3330473005771637), (0.0, 0.36408790946006775, -0.2987992465496063), (0.0, 0.3916221857070923, -0.26167356967926025), (0.0, 0.4153849184513092, -0.22202786803245544), (0.0, 0.4351472556591034, -0.18024389445781708), (0.0, 0.4507189095020294, -0.1367240846157074), (0.0, 0.4619498550891876, -0.09188754111528397), (0.0, 0.46873199939727783, -0.0461660735309124)]
+                    normal3f[] normals = [(0.0, 1.0, 0.0), (0.0, 0.9951847195625305, 0.0980171412229538), (0.0, 0.9807852506637573, 0.19509032368659973), (0.0, 0.9569403529167175, 0.290284663438797), (0.0, 0.9238795042037964, 0.3826834261417389), (0.0, 0.8819212913513184, 0.4713967442512512), (0.0, 0.8314695954322815, 0.5555702447891235), (0.0, 0.7730104327201843, 0.6343932747840881), (0.0, 0.7071067690849304, 0.7071067690849304), (0.0, 0.6343932747840881, 0.7730104327201843), (0.0, 0.5555702447891235, 0.8314695954322815), (0.0, 0.4713967442512512, 0.8819212913513184), (0.0, 0.3826834261417389, 0.9238795042037964), (0.0, 0.290284663438797, 0.9569403529167175), (0.0, 0.19509032368659973, 0.9807852506637573), (0.0, 0.0980171412229538, 0.9951847195625305), (0.0, 0.00000000000000006123234262925839, 1.0), (0.0, -0.0980171412229538, 0.9951847195625305), (0.0, -0.19509032368659973, 0.9807852506637573), (0.0, -0.290284663438797, 0.9569403529167175), (0.0, -0.3826834261417389, 0.9238795042037964), (0.0, -0.4713967442512512, 0.8819212913513184), (0.0, -0.5555702447891235, 0.8314695954322815), (0.0, -0.6343932747840881, 0.7730104327201843), (0.0, -0.7071067690849304, 0.7071067690849304), (0.0, -0.7730104327201843, 0.6343932747840881), (0.0, -0.8314695954322815, 0.5555702447891235), (0.0, -0.8819212913513184, 0.4713967442512512), (0.0, -0.9238795042037964, 0.3826834261417389), (0.0, -0.9569403529167175, 0.290284663438797), (0.0, -0.9807852506637573, 0.19509032368659973), (0.0, -0.9951847195625305, 0.0980171412229538), (0.0, -1.0, 0.00000000000000012246468525851679), (0.0, -0.9951847195625305, -0.0980171412229538), (0.0, -0.9807852506637573, -0.19509032368659973), (0.0, -0.9569403529167175, -0.290284663438797), (0.0, -0.9238795042037964, -0.3826834261417389), (0.0, -0.8819212913513184, -0.4713967442512512), (0.0, -0.8314695954322815, -0.5555702447891235), (0.0, -0.7730104327201843, -0.6343932747840881), (0.0, -0.7071067690849304, -0.7071067690849304), (0.0, -0.6343932747840881, -0.7730104327201843), (0.0, -0.5555702447891235, -0.8314695954322815), (0.0, -0.4713967442512512, -0.8819212913513184), (0.0, -0.3826834261417389, -0.9238795042037964), (0.0, -0.290284663438797, -0.9569403529167175), (0.0, -0.19509032368659973, -0.9807852506637573), (0.0, -0.0980171412229538, -0.9951847195625305), (0.0, -0.00000000000000018369701465288538, -1.0), (0.0, 0.0980171412229538, -0.9951847195625305), (0.0, 0.19509032368659973, -0.9807852506637573), (0.0, 0.290284663438797, -0.9569403529167175), (0.0, 0.3826834261417389, -0.9238795042037964), (0.0, 0.4713967442512512, -0.8819212913513184), (0.0, 0.5555702447891235, -0.8314695954322815), (0.0, 0.6343932747840881, -0.7730104327201843), (0.0, 0.7071067690849304, -0.7071067690849304), (0.0, 0.7730104327201843, -0.6343932747840881), (0.0, 0.8314695954322815, -0.5555702447891235), (0.0, 0.8819212913513184, -0.4713967442512512), (0.0, 0.9238795042037964, -0.3826834261417389), (0.0, 0.9569403529167175, -0.290284663438797), (0.0, 0.9807852506637573, -0.19509032368659973), (0.0, 0.9951847195625305, -0.0980171412229538)]
+                    float[] widths = [0.03999999910593033]
+                    uniform bool doubleSided = true
+                    uniform token purpose = "render"
+                    custom rel material:binding = </FLIP/TetherLooks/TetherWebbing>
+                }
+            }
+            def Cylinder "ContactProxy" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+                active = false
+            )
+            {
+                uniform token axis = "X"
+                double radius = 0.465
+                double height = 0.28
+                uniform token purpose = "proxy"
+                token visibility = "invisible"
+                bool physics:collisionEnabled = true
+            }
+            def "SuspensionCasing"
+            {
+                token visibility = "invisible"
+            }
+            def "SuspensionPiston"
+            {
+                token visibility = "invisible"
+            }
+            def "SuspensionSpring"
+            {
+                token visibility = "invisible"
             }
         }
-        def Xform "Visual" (
-            references = @twin:/components/rover/flip_suspension_visual.usda@
+    }
+    def "Suspension_RR_Slider"
+    {
+        point3f physics:localPos0 = (1.0, -0.23499999940395355, 0.8500000238418579)
+        point3f physics:localPos1 = (0.0, 0.0, 0.0)
+        float physics:lowerLimit = -0.05999999865889549
+        float physics:upperLimit = 0.05999999865889549
+        float drive:linear:physics:stiffness = 12000.0
+        float drive:linear:physics:damping = 1800.0
+    }
+    def "Wheel_RR_Hinge"
+    {
+        point3f physics:localPos0 = (0.0, 0.0, 0.0)
+        point3f physics:localPos1 = (0.0, 0.0, 0.0)
+    }
+    def Xform "CADVisuals" (
+        references = @twin:/components/rover/flip/FLIP_visual_Body.usda@</World>
+    )
+    {
+        uniform token purpose = "render"
+        def "Cell01_08" (
+            active = false
         )
         {
-            custom double3 xformOp:rotateXYZ = (0.0, 90.0, 0.0)
-            uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+        }
+        def "Cell06_03" (
+            active = false
+        )
+        {
+        }
+        def "Cell05_06" (
+            active = false
+        )
+        {
+        }
+        def "Cell03_06" (
+            active = false
+        )
+        {
+        }
+        def "SensorMast" (
+            active = false
+        )
+        {
+        }
+        def "Cell01_07" (
+            active = false
+        )
+        {
+        }
+        def "Cell00_08" (
+            active = false
+        )
+        {
+        }
+        def "Cell05_01" (
+            active = false
+        )
+        {
+        }
+        def "Cell04_02" (
+            active = false
+        )
+        {
+        }
+        def "SensorBar" (
+            active = false
+        )
+        {
+        }
+        def "Cell06_04" (
+            active = false
+        )
+        {
+        }
+        def "Cell03_03" (
+            active = false
+        )
+        {
+        }
+        def "SolarFrameRear" (
+            active = false
+        )
+        {
+        }
+        def "Cell00_07" (
+            active = false
+        )
+        {
+        }
+        def "Cell03_00" (
+            active = false
+        )
+        {
+        }
+        def "MovingHingeR" (
+            active = false
+        )
+        {
+        }
+        def "Cell00_02" (
+            active = false
+        )
+        {
+        }
+        def "Cell06_05" (
+            active = false
+        )
+        {
+        }
+        def "SensorFootL" (
+            active = false
+        )
+        {
+        }
+        def "Cell01_02" (
+            active = false
+        )
+        {
+        }
+        def "SolarFrameR" (
+            active = false
+        )
+        {
+        }
+        def "Cell04_03" (
+            active = false
+        )
+        {
+        }
+        def "Cell04_06" (
+            active = false
+        )
+        {
+        }
+        def "Cell04_01" (
+            active = false
+        )
+        {
+        }
+        def "Cell04_04" (
+            active = false
+        )
+        {
+        }
+        def "Cell01_01" (
+            active = false
+        )
+        {
+        }
+        def "SolarFrameFront" (
+            active = false
+        )
+        {
+        }
+        def "Cell03_02" (
+            active = false
+        )
+        {
+        }
+        def "Cell05_00" (
+            active = false
+        )
+        {
+        }
+        def "Cell06_01" (
+            active = false
+        )
+        {
+        }
+        def "Cell01_00" (
+            active = false
+        )
+        {
+        }
+        def "LensL" (
+            active = false
+        )
+        {
+        }
+        def "Cell00_04" (
+            active = false
+        )
+        {
+        }
+        def "CameraR" (
+            active = false
+        )
+        {
+        }
+        def "Cell00_01" (
+            active = false
+        )
+        {
+        }
+        def "Cell02_03" (
+            active = false
+        )
+        {
+        }
+        def "Cell02_04" (
+            active = false
+        )
+        {
+        }
+        def "Cell02_05" (
+            active = false
+        )
+        {
+        }
+        def "Cell02_06" (
+            active = false
+        )
+        {
+        }
+        def "Cell02_08" (
+            active = false
+        )
+        {
+        }
+        def "Cell03_09" (
+            active = false
+        )
+        {
+        }
+        def "Cell06_09" (
+            active = false
+        )
+        {
+        }
+        def "LensR" (
+            active = false
+        )
+        {
+        }
+        def "SolarBackplate" (
+            active = false
+        )
+        {
+        }
+        def "Cell02_00" (
+            active = false
+        )
+        {
+        }
+        def "Cell02_02" (
+            active = false
+        )
+        {
+        }
+        def "Cell07_08" (
+            active = false
+        )
+        {
+        }
+        def "Cell04_07" (
+            active = false
+        )
+        {
+        }
+        def "Cell03_01" (
+            active = false
+        )
+        {
+        }
+        def "Cell00_06" (
+            active = false
+        )
+        {
+        }
+        def "Cell04_09" (
+            active = false
+        )
+        {
+        }
+        def "Cell03_07" (
+            active = false
+        )
+        {
+        }
+        def "Cell00_05" (
+            active = false
+        )
+        {
+        }
+        def "Cell07_04" (
+            active = false
+        )
+        {
+        }
+        def "Cell00_00" (
+            active = false
+        )
+        {
+        }
+        def "Cell06_08" (
+            active = false
+        )
+        {
+        }
+        def "Cell05_02" (
+            active = false
+        )
+        {
+        }
+        def "CameraL" (
+            active = false
+        )
+        {
+        }
+        def "Cell04_08" (
+            active = false
+        )
+        {
+        }
+        def "Cell01_04" (
+            active = false
+        )
+        {
+        }
+        def "Cell07_09" (
+            active = false
+        )
+        {
+        }
+        def "Cell07_02" (
+            active = false
+        )
+        {
+        }
+        def "Cell07_03" (
+            active = false
+        )
+        {
+        }
+        def "Cell01_05" (
+            active = false
+        )
+        {
+        }
+        def "Cell07_00" (
+            active = false
+        )
+        {
+        }
+        def "Cell01_09" (
+            active = false
+        )
+        {
+        }
+        def "Cell02_09" (
+            active = false
+        )
+        {
+        }
+        def "Cell06_00" (
+            active = false
+        )
+        {
+        }
+        def "Cell06_02" (
+            active = false
+        )
+        {
+        }
+        def "Cell07_06" (
+            active = false
+        )
+        {
+        }
+        def "Cell03_08" (
+            active = false
+        )
+        {
+        }
+        def "Cell06_06" (
+            active = false
+        )
+        {
+        }
+        def "Cell01_03" (
+            active = false
+        )
+        {
+        }
+        def "Cell07_01" (
+            active = false
+        )
+        {
+        }
+        def "SensorFootR" (
+            active = false
+        )
+        {
+        }
+        def "Cell03_04" (
+            active = false
+        )
+        {
+        }
+        def "Cell02_07" (
+            active = false
+        )
+        {
+        }
+        def "Cell07_05" (
+            active = false
+        )
+        {
+        }
+        def "Cell02_01" (
+            active = false
+        )
+        {
+        }
+        def "Cell00_09" (
+            active = false
+        )
+        {
+        }
+        def "Cell05_04" (
+            active = false
+        )
+        {
+        }
+        def "Cell03_05" (
+            active = false
+        )
+        {
+        }
+        def "MovingHingeL" (
+            active = false
+        )
+        {
+        }
+        def "Cell00_03" (
+            active = false
+        )
+        {
+        }
+        def "Cell05_05" (
+            active = false
+        )
+        {
+        }
+        def "Cell07_07" (
+            active = false
+        )
+        {
+        }
+        def "SolarFrameL" (
+            active = false
+        )
+        {
+        }
+        def "Cell05_07" (
+            active = false
+        )
+        {
+        }
+        def "AntennaStub" (
+            active = false
+        )
+        {
+        }
+        def "Cell04_05" (
+            active = false
+        )
+        {
+        }
+        def "Cell05_08" (
+            active = false
+        )
+        {
+        }
+        def "Cell06_07" (
+            active = false
+        )
+        {
+        }
+        def "Cell04_00" (
+            active = false
+        )
+        {
+        }
+        def "Cell05_09" (
+            active = false
+        )
+        {
+        }
+        def "Cell05_03" (
+            active = false
+        )
+        {
+        }
+        def "Cell01_06" (
+            active = false
+        )
+        {
+        }
+        over "Baseplate" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "LowerRailL" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "UpperRailL" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "PostLF" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "PostLR" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "LowerRailR" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "UpperRailR" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "PostRF" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "PostRR" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "UpperCrossF" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "UpperCrossR" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "FloorCross0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "FloorCross1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "FloorCross2" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "SkinL" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Chassis>
+        }
+        over "SkinR" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Chassis>
+        }
+        over "SkinFront" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Chassis>
+        }
+        over "SkinRear" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Chassis>
+        }
+        over "TopDeck" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Chassis>
+            def Xform "GeometryDetail"
+            {
+                def Cube "SkinLRail0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom double3 xformOp:scale = (0.014, 0.025, 2.0999999046325684)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                    double size = 1.0
+                    bool physics:collisionEnabled = false
+                    custom double3 xformOp:translate = (0.7429999756813049, -0.30049999356269835, 0.0)
+                    custom double3 xformOp:rotateXYZ = (0.0, 0.0, 0.0)
+                    uniform token purpose = "render"
+                    custom rel material:binding = </FLIP/PresentationLooks/Frame>
+                }
+                def Cube "SkinLRail1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom double3 xformOp:scale = (0.014, 0.025, 2.0999999046325684)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                    double size = 1.0
+                    bool physics:collisionEnabled = false
+                    custom double3 xformOp:translate = (0.7429999756813049, 0.034499998390674594, 0.0)
+                    custom double3 xformOp:rotateXYZ = (0.0, 0.0, 0.0)
+                    uniform token purpose = "render"
+                    custom rel material:binding = </FLIP/PresentationLooks/Frame>
+                }
+                def Cube "SkinLJoint0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom double3 xformOp:scale = (0.014, 0.30999999195337297, 0.025)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                    double size = 1.0
+                    bool physics:collisionEnabled = false
+                    custom double3 xformOp:translate = (0.7429999756813049, -0.1329999975860119, -0.349999984106128)
+                    custom double3 xformOp:rotateXYZ = (0.0, 0.0, 0.0)
+                    uniform token purpose = "render"
+                    custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
+                }
+                def Cube "SkinLJoint1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom double3 xformOp:scale = (0.014, 0.30999999195337297, 0.025)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                    double size = 1.0
+                    bool physics:collisionEnabled = false
+                    custom double3 xformOp:translate = (0.7429999756813049, -0.1329999975860119, 0.3499999841061281)
+                    custom double3 xformOp:rotateXYZ = (0.0, 0.0, 0.0)
+                    uniform token purpose = "render"
+                    custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
+                }
+                def Cube "SkinLCorner0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom double3 xformOp:scale = (0.014, 0.35999999195337296, 0.025)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                    double size = 1.0
+                    bool physics:collisionEnabled = false
+                    custom double3 xformOp:translate = (0.7429999756813049, -0.1329999975860119, -1.0374999523162842)
+                    custom double3 xformOp:rotateXYZ = (0.0, 0.0, 0.0)
+                    uniform token purpose = "render"
+                    custom rel material:binding = </FLIP/PresentationLooks/Frame>
+                }
+                def Cube "SkinLCorner1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom double3 xformOp:scale = (0.014, 0.35999999195337296, 0.025)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                    double size = 1.0
+                    bool physics:collisionEnabled = false
+                    custom double3 xformOp:translate = (0.7429999756813049, -0.1329999975860119, 1.0374999523162842)
+                    custom double3 xformOp:rotateXYZ = (0.0, 0.0, 0.0)
+                    uniform token purpose = "render"
+                    custom rel material:binding = </FLIP/PresentationLooks/Frame>
+                }
+                def Cube "SkinRRail0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom double3 xformOp:scale = (0.014, 0.025, 2.0999999046325684)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                    double size = 1.0
+                    bool physics:collisionEnabled = false
+                    custom double3 xformOp:translate = (-0.7429999756813049, -0.30049999356269835, 0.0)
+                    custom double3 xformOp:rotateXYZ = (0.0, 0.0, 0.0)
+                    uniform token purpose = "render"
+                    custom rel material:binding = </FLIP/PresentationLooks/Frame>
+                }
+                def Cube "SkinRRail1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom double3 xformOp:scale = (0.014, 0.025, 2.0999999046325684)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                    double size = 1.0
+                    bool physics:collisionEnabled = false
+                    custom double3 xformOp:translate = (-0.7429999756813049, 0.034499998390674594, 0.0)
+                    custom double3 xformOp:rotateXYZ = (0.0, 0.0, 0.0)
+                    uniform token purpose = "render"
+                    custom rel material:binding = </FLIP/PresentationLooks/Frame>
+                }
+                def Cube "SkinRJoint0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom double3 xformOp:scale = (0.014, 0.30999999195337297, 0.025)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                    double size = 1.0
+                    bool physics:collisionEnabled = false
+                    custom double3 xformOp:translate = (-0.7429999756813049, -0.1329999975860119, -0.349999984106128)
+                    custom double3 xformOp:rotateXYZ = (0.0, 0.0, 0.0)
+                    uniform token purpose = "render"
+                    custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
+                }
+                def Cube "SkinRJoint1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom double3 xformOp:scale = (0.014, 0.30999999195337297, 0.025)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                    double size = 1.0
+                    bool physics:collisionEnabled = false
+                    custom double3 xformOp:translate = (-0.7429999756813049, -0.1329999975860119, 0.3499999841061281)
+                    custom double3 xformOp:rotateXYZ = (0.0, 0.0, 0.0)
+                    uniform token purpose = "render"
+                    custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
+                }
+                def Cube "SkinRCorner0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom double3 xformOp:scale = (0.014, 0.35999999195337296, 0.025)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                    double size = 1.0
+                    bool physics:collisionEnabled = false
+                    custom double3 xformOp:translate = (-0.7429999756813049, -0.1329999975860119, -1.0374999523162842)
+                    custom double3 xformOp:rotateXYZ = (0.0, 0.0, 0.0)
+                    uniform token purpose = "render"
+                    custom rel material:binding = </FLIP/PresentationLooks/Frame>
+                }
+                def Cube "SkinRCorner1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom double3 xformOp:scale = (0.014, 0.35999999195337296, 0.025)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                    double size = 1.0
+                    bool physics:collisionEnabled = false
+                    custom double3 xformOp:translate = (-0.7429999756813049, -0.1329999975860119, 1.0374999523162842)
+                    custom double3 xformOp:rotateXYZ = (0.0, 0.0, 0.0)
+                    uniform token purpose = "render"
+                    custom rel material:binding = </FLIP/PresentationLooks/Frame>
+                }
+                def Cube "SkinFrontRail0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom double3 xformOp:scale = (1.4600000381469727, 0.025, 0.014)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                    double size = 1.0
+                    bool physics:collisionEnabled = false
+                    custom double3 xformOp:translate = (0.0, -0.30049999356269835, -1.0629999685287475)
+                    custom double3 xformOp:rotateXYZ = (0.0, 0.0, 0.0)
+                    uniform token purpose = "render"
+                    custom rel material:binding = </FLIP/PresentationLooks/Frame>
+                }
+                def Cube "SkinFrontRail1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom double3 xformOp:scale = (1.4600000381469727, 0.025, 0.014)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                    double size = 1.0
+                    bool physics:collisionEnabled = false
+                    custom double3 xformOp:translate = (0.0, 0.034499998390674594, -1.0629999685287475)
+                    custom double3 xformOp:rotateXYZ = (0.0, 0.0, 0.0)
+                    uniform token purpose = "render"
+                    custom rel material:binding = </FLIP/PresentationLooks/Frame>
+                }
+                def Cube "SkinFrontHatchSeal" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom double3 xformOp:scale = (0.6132000160217285, 0.24479999452829362, 0.012)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                    double size = 1.0
+                    bool physics:collisionEnabled = false
+                    custom double3 xformOp:translate = (0.0, -0.1329999975860119, -1.0629999685287475)
+                    custom double3 xformOp:rotateXYZ = (0.0, 0.0, 0.0)
+                    uniform token purpose = "render"
+                    custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
+                }
+                def Cube "SkinFrontHatchCover" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom double3 xformOp:scale = (0.5772000160217284, 0.20879999452829362, 0.012)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                    double size = 1.0
+                    bool physics:collisionEnabled = false
+                    custom double3 xformOp:translate = (0.0, -0.1329999975860119, -1.0689999685287475)
+                    custom double3 xformOp:rotateXYZ = (0.0, 0.0, 0.0)
+                    uniform token purpose = "render"
+                    custom rel material:binding = </FLIP/PresentationLooks/Chassis>
+                }
+                def Cube "SkinRearRail0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom double3 xformOp:scale = (1.4600000381469727, 0.025, 0.014)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                    double size = 1.0
+                    bool physics:collisionEnabled = false
+                    custom double3 xformOp:translate = (0.0, -0.30049999356269835, 1.0629999685287475)
+                    custom double3 xformOp:rotateXYZ = (0.0, 0.0, 0.0)
+                    uniform token purpose = "render"
+                    custom rel material:binding = </FLIP/PresentationLooks/Frame>
+                }
+                def Cube "SkinRearRail1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom double3 xformOp:scale = (1.4600000381469727, 0.025, 0.014)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                    double size = 1.0
+                    bool physics:collisionEnabled = false
+                    custom double3 xformOp:translate = (0.0, 0.034499998390674594, 1.0629999685287475)
+                    custom double3 xformOp:rotateXYZ = (0.0, 0.0, 0.0)
+                    uniform token purpose = "render"
+                    custom rel material:binding = </FLIP/PresentationLooks/Frame>
+                }
+                def Cube "SkinRearHatchSeal" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom double3 xformOp:scale = (0.6132000160217285, 0.24479999452829362, 0.012)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                    double size = 1.0
+                    bool physics:collisionEnabled = false
+                    custom double3 xformOp:translate = (0.0, -0.1329999975860119, 1.0629999685287475)
+                    custom double3 xformOp:rotateXYZ = (0.0, 0.0, 0.0)
+                    uniform token purpose = "render"
+                    custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
+                }
+                def Cube "SkinRearHatchCover" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    custom double3 xformOp:scale = (0.5772000160217284, 0.20879999452829362, 0.012)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                    double size = 1.0
+                    bool physics:collisionEnabled = false
+                    custom double3 xformOp:translate = (0.0, -0.1329999975860119, 1.0689999685287475)
+                    custom double3 xformOp:rotateXYZ = (0.0, 0.0, 0.0)
+                    uniform token purpose = "render"
+                    custom rel material:binding = </FLIP/PresentationLooks/Chassis>
+                }
+            }
+        }
+        over "BatteryTray" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "BatteryEnclosure" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
+        }
+        over "AvionicsTray" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "AvionicsEnclosure" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
+        }
+        over "PowerControllerTray" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "PowerControllerEnclosure" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
+        }
+        over "PayloadMount0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "PayloadMount1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "PayloadMount2" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "PayloadMount3" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "PayloadDeck" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Chassis>
+        }
+        over "PayloadRail0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "PayloadRail1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+            def Xform "METAL" (
+                prepend references = @twin:/components/rover/flip/flip_metal_imager.usda@</METAL>
+            )
+            {
+                custom double3 xformOp:translate = (-0.49, 0.131, -0.23)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+        over "LanderMount0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "LanderMount1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "LanderMount2" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "LanderMount3" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "HingeSupportL" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "HingePinL" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+        }
+        over "HingeSupportR" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "HingePinR" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Fastener>
+        }
+        over "StowRestL" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "StowRestR" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/Frame>
+        }
+        over "BatteryPackB" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
         }
     }
-    def Xform "Motor_FL" (
-        prepend references = @lunco://components/mobility/motor.usda@</Motor>
+    def "Comms" (
+        active = false
     )
     {
-        double3 xformOp:translate = (-0.45, -0.3, -1.05)
-        uniform token[] xformOpOrder = ["xformOp:translate"]
-        float inputs:demand
-        float inputs:demand.connect = </FLIP.inputs:drive_left>
-        float inputs:speed
-        float inputs:speed.connect = </FLIP/Gearbox_FL.outputs:speed_a>
-        custom token connectors:p
-        token connectors:p.connect = </FLIP/Battery.connectors:p>
     }
-    def Xform "TorqueSource_FL" (
-        prepend references = @lunco://components/mobility/torque.usda@</Torque>
+    over "Battery" (
+        prepend apiSchemas = ["LunCoCatalogAPI", "LunCoProgramAPI", "LunCoTelemetryAPI", "LunCoModelicaTopologyAPI"]
     )
     {
-        float inputs:tau_ref
-        float inputs:tau_ref.connect = </FLIP/Motor_FL.outputs:shaft_torque>
-        custom token connectors:flange
-        token connectors:flange.connect = </FLIP/Gearbox_FL.connectors:flange_a>
-    }
-    def Xform "Gearbox_FL" (
-        prepend references = @lunco://components/mobility/gearbox.usda@</Gearbox>
-    )
-    {
-        double3 xformOp:translate = (-0.45, -0.3, -1.05)
-        uniform token[] xformOpOrder = ["xformOp:translate"]
-        float inputs:ratio = 200.0
-        float inputs:eta = 0.8500000238418579
-        float inputs:max_output_torque = 400.0
-        custom token connectors:flange_a
-        token connectors:flange_a.connect = </FLIP/TorqueSource_FL.connectors:flange>
-        custom token connectors:flange_b
-        token connectors:flange_b.connect = </FLIP/Shaft_FL.connectors:flange>
-    }
-    def Xform "Motor_FR" (
-        prepend references = @lunco://components/mobility/motor.usda@</Motor>
-    )
-    {
-        double3 xformOp:translate = (0.45, -0.3, -1.05)
-        uniform token[] xformOpOrder = ["xformOp:translate"]
-        float inputs:demand
-        float inputs:demand.connect = </FLIP.inputs:drive_right>
-        float inputs:speed
-        float inputs:speed.connect = </FLIP/Gearbox_FR.outputs:speed_a>
-        custom token connectors:p
-        token connectors:p.connect = </FLIP/Battery.connectors:p>
-    }
-    def Xform "TorqueSource_FR" (
-        prepend references = @lunco://components/mobility/torque.usda@</Torque>
-    )
-    {
-        float inputs:tau_ref
-        float inputs:tau_ref.connect = </FLIP/Motor_FR.outputs:shaft_torque>
-        custom token connectors:flange
-        token connectors:flange.connect = </FLIP/Gearbox_FR.connectors:flange_a>
-    }
-    def Xform "Gearbox_FR" (
-        prepend references = @lunco://components/mobility/gearbox.usda@</Gearbox>
-    )
-    {
-        double3 xformOp:translate = (0.45, -0.3, -1.05)
-        uniform token[] xformOpOrder = ["xformOp:translate"]
-        float inputs:ratio = 200.0
-        float inputs:eta = 0.8500000238418579
-        float inputs:max_output_torque = 400.0
-        custom token connectors:flange_a
-        token connectors:flange_a.connect = </FLIP/TorqueSource_FR.connectors:flange>
-        custom token connectors:flange_b
-        token connectors:flange_b.connect = </FLIP/Shaft_FR.connectors:flange>
-    }
-    def Xform "Motor_RL" (
-        prepend references = @lunco://components/mobility/motor.usda@</Motor>
-    )
-    {
-        double3 xformOp:translate = (-0.45, -0.3, 1.05)
-        uniform token[] xformOpOrder = ["xformOp:translate"]
-        float inputs:demand
-        float inputs:demand.connect = </FLIP.inputs:drive_left>
-        float inputs:speed
-        float inputs:speed.connect = </FLIP/Gearbox_RL.outputs:speed_a>
-        custom token connectors:p
-        token connectors:p.connect = </FLIP/Battery.connectors:p>
-    }
-    def Xform "TorqueSource_RL" (
-        prepend references = @lunco://components/mobility/torque.usda@</Torque>
-    )
-    {
-        float inputs:tau_ref
-        float inputs:tau_ref.connect = </FLIP/Motor_RL.outputs:shaft_torque>
-        custom token connectors:flange
-        token connectors:flange.connect = </FLIP/Gearbox_RL.connectors:flange_a>
-    }
-    def Xform "Gearbox_RL" (
-        prepend references = @lunco://components/mobility/gearbox.usda@</Gearbox>
-    )
-    {
-        double3 xformOp:translate = (-0.45, -0.3, 1.05)
-        uniform token[] xformOpOrder = ["xformOp:translate"]
-        float inputs:ratio = 200.0
-        float inputs:eta = 0.8500000238418579
-        float inputs:max_output_torque = 400.0
-        custom token connectors:flange_a
-        token connectors:flange_a.connect = </FLIP/TorqueSource_RL.connectors:flange>
-        custom token connectors:flange_b
-        token connectors:flange_b.connect = </FLIP/Shaft_RL.connectors:flange>
-    }
-    def Xform "Motor_RR" (
-        prepend references = @lunco://components/mobility/motor.usda@</Motor>
-    )
-    {
-        double3 xformOp:translate = (0.45, -0.3, 1.05)
-        uniform token[] xformOpOrder = ["xformOp:translate"]
-        float inputs:demand
-        float inputs:demand.connect = </FLIP.inputs:drive_right>
-        float inputs:speed
-        float inputs:speed.connect = </FLIP/Gearbox_RR.outputs:speed_a>
-        custom token connectors:p
-        token connectors:p.connect = </FLIP/Battery.connectors:p>
-    }
-    def Xform "TorqueSource_RR" (
-        prepend references = @lunco://components/mobility/torque.usda@</Torque>
-    )
-    {
-        float inputs:tau_ref
-        float inputs:tau_ref.connect = </FLIP/Motor_RR.outputs:shaft_torque>
-        custom token connectors:flange
-        token connectors:flange.connect = </FLIP/Gearbox_RR.connectors:flange_a>
-    }
-    def Xform "Gearbox_RR" (
-        prepend references = @lunco://components/mobility/gearbox.usda@</Gearbox>
-    )
-    {
-        double3 xformOp:translate = (0.45, -0.3, 1.05)
-        uniform token[] xformOpOrder = ["xformOp:translate"]
-        float inputs:ratio = 200.0
-        float inputs:eta = 0.8500000238418579
-        float inputs:max_output_torque = 400.0
-        custom token connectors:flange_a
-        token connectors:flange_a.connect = </FLIP/TorqueSource_RR.connectors:flange>
-        custom token connectors:flange_b
-        token connectors:flange_b.connect = </FLIP/Shaft_RR.connectors:flange>
-    }
-    def Xform "Shaft_FL" (
-        prepend references = @lunco://components/mobility/avian_shaft.usda@</AvianShaft>
-    )
-    {
-        float inputs:speed
-        float inputs:speed.connect = </FLIP.inputs:shaft_speed_FL>
-    }
-    def Xform "Shaft_FR" (
-        prepend references = @lunco://components/mobility/avian_shaft.usda@</AvianShaft>
-    )
-    {
-        float inputs:speed
-        float inputs:speed.connect = </FLIP.inputs:shaft_speed_FR>
-    }
-    def Xform "Shaft_RL" (
-        prepend references = @lunco://components/mobility/avian_shaft.usda@</AvianShaft>
-    )
-    {
-        float inputs:speed
-        float inputs:speed.connect = </FLIP.inputs:shaft_speed_RL>
-    }
-    def Xform "Shaft_RR" (
-        prepend references = @lunco://components/mobility/avian_shaft.usda@</AvianShaft>
-    )
-    {
-        float inputs:speed
-        float inputs:speed.connect = </FLIP.inputs:shaft_speed_RR>
-    }
-    def Xform "Battery" (
-        prepend references = @lunco://components/power/battery.usda@</Battery>
-    )
-    {
-        double3 xformOp:translate = (0.0, 0.258, 0.0)
-        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
         float inputs:voltage_nom = 28.0
         float inputs:capacity = 222.14285278320313
         float inputs:R_internal = 0.009999999776482582
         float inputs:soc_init = 0.8500000238418579
-        double3 xformOp:scale = (1.684, 0.2, 1.3599999999999999)
+        def "Body"
+        {
+            token visibility = "invisible"
+            bool physics:collisionEnabled = false
+        }
     }
-    def Xform "SolarArray" (
-        prepend references = @lunco://components/power/solar_panel.usda@</SolarPanel>
+    def Scope "ManualSteering" (
+        prepend apiSchemas = ["LunCoProgramAPI"]
     )
     {
-        custom double3 xformOp:translate = (0.0, 0.55, 0.0)
-        custom double3 xformOp:scale = (1.0, 1.0, 1.0)
-        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
-        float parameters:area = 0.699999988079071
-        float parameters:efficiency = 0.3499999940395355
-        custom token connectors:p
-        token connectors:p.connect = </FLIP/Battery.connectors:p>
-        custom double3 xformOp:rotateXYZ = (18.0, 0.0, 0.0)
-        float inputs:panel_normal_x = 0.0
-        float inputs:panel_normal_y = 0.0
-        float inputs:panel_normal_z = 1.0
-        token visibility = "inherited"
-        float parameters:peak_power_rating_w = 270.0
-        custom double inputs:target_mount_x
-        double inputs:target_mount_x.connect = </FLIP.inputs:target_mount_x>
-        custom double inputs:target_mount_y
-        double inputs:target_mount_y.connect = </FLIP.inputs:target_mount_y>
-        custom double inputs:target_mount_z
-        double inputs:target_mount_z.connect = </FLIP.inputs:target_mount_z>
-        custom rel lunco:telemetry:target = </FLIP>
-        token lunco:telemetry:port = "solar_power"
-        custom double inputs:irradiance
-        double inputs:irradiance.connect = </FLIP.inputs:irradiance>
-        custom double inputs:sun_visibility
-        double inputs:sun_visibility.connect = </FLIP.inputs:sun_visibility>
-        custom double inputs:cell_temperature_k
-        double inputs:cell_temperature_k.connect = </FLIP.inputs:solar_cell_temperature_k>
-        def "PanelSurface" (
-            active = false
-        )
+        uniform token info:implementationSource = "sourceAsset"
+        uniform asset info:sourceAsset = @twin:/components/rover/flip/models/FlipManualSteering.mo@
+        float outputs:demand
+        float inputs:steer
+        float inputs:steer.connect = </FLIP.inputs:steer>
+        float inputs:program_active
+        float inputs:program_active.connect = </FLIP.inputs:program_active>
+        double inputs:velocity_x
+        double inputs:velocity_x.connect = </FLIP.inputs:autopilot_velocity_x>
+        double inputs:velocity_z
+        double inputs:velocity_z.connect = </FLIP.inputs:autopilot_velocity_z>
+        float inputs:yaw_rate
+        float inputs:yaw_rate.connect = </FLIP.inputs:autopilot_yaw_rate>
+        custom float outputs:throttle_demand = 0.0
+        custom float inputs:throttle
+        float inputs:throttle.connect = </FLIP.inputs:throttle>
+        custom float inputs:yaw
+        float inputs:yaw.connect = </FLIP.inputs:autopilot_yaw>
+    }
+    over "Drivetrain"
+    {
+        float inputs:steer
+        float inputs:steer.connect = </FLIP/ManualSteering.outputs:demand>
+        float inputs:throttle
+        float inputs:throttle.connect = </FLIP/ManualSteering.outputs:throttle_demand>
+    }
+    over "Motor_FL"
+    {
+        custom float inputs:coast_at_zero = 1.0
+        def "Body"
         {
-        }
-        def "PanelFrame" (
-            active = false
-        )
-        {
-        }
-        def Xform "SolarArrayVisual" (
-            references = @twin:/components/rover/flip_solar_panel_visual.usda@
-        )
-        {
-        }
-        def Xform "Environment" (
-            prepend references = @lunco://components/environment/probe.usda@</EnvironmentProbe>
-        )
-        {
+            token visibility = "invisible"
+            bool physics:collisionEnabled = false
         }
     }
-    def LunCoEvent "BatteryDrained"
+    over "Gearbox_FL"
     {
-        uniform token lunco:event:name = "flip_battery_drained"
-        uniform token lunco:event:severity = "warning"
-        uniform bool lunco:event:latched = true
-        double lunco:event:qualificationTime = 0.0
-        float inputs:trigger
-        float inputs:trigger.connect = </FLIP/Battery.outputs:drained>
+        over "Housing"
+        {
+            token visibility = "invisible"
+            bool physics:collisionEnabled = false
+        }
+    }
+    over "Motor_FR"
+    {
+        custom float inputs:coast_at_zero = 1.0
+        def "Body"
+        {
+            token visibility = "invisible"
+            bool physics:collisionEnabled = false
+        }
+    }
+    over "Gearbox_FR"
+    {
+        over "Housing"
+        {
+            token visibility = "invisible"
+            bool physics:collisionEnabled = false
+        }
+    }
+    over "Motor_RL"
+    {
+        custom float inputs:coast_at_zero = 1.0
+        def "Body"
+        {
+            token visibility = "invisible"
+            bool physics:collisionEnabled = false
+        }
+    }
+    over "Gearbox_RL"
+    {
+        over "Housing"
+        {
+            token visibility = "invisible"
+            bool physics:collisionEnabled = false
+        }
+    }
+    over "Motor_RR"
+    {
+        custom float inputs:coast_at_zero = 1.0
+        def "Body"
+        {
+            token visibility = "invisible"
+            bool physics:collisionEnabled = false
+        }
+    }
+    over "Gearbox_RR"
+    {
+        over "Housing"
+        {
+            token visibility = "invisible"
+            bool physics:collisionEnabled = false
+        }
+    }
+    over "WifiRadio"
+    {
+        def "RadioHousing"
+        {
+            token visibility = "invisible"
+        }
+        def "Whip"
+        {
+            token visibility = "invisible"
+        }
+    }
+    def Xform "SolarMechanism" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysxRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        bool physics:rigidBodyEnabled = true
+        bool physxRigidBody:enableCCD = true
+        float physics:mass = 15.0
+        point3f physics:centerOfMass = (-0.6899999976158142, 0.009999999776482582, 0.0)
+        float3 physics:diagonalInertia = (4.05049991607666, 6.430500030517578, 2.38100004196167)
+        double3 xformOp:translate = (0.69, 0.257, 0.0)
+        double3 xformOp:rotateXYZ = (0.0, 0.0, -82.0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        def Xform "CADVisuals" (
+            references = @twin:/components/rover/flip/FLIP_visual_Body.usda@</World>
+        )
+        {
+            uniform token purpose = "render"
+            matrix4d xformOp:transform = ((0.139173101, 0.990268069, 0.0, 0.0), (-0.990268069, 0.139173101, 0.0, 0.0), (0.0, 0.0, 1.0, 0.0), (0.158469454, -0.719052454, 0.0, 1.0))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+            def "LanderMount3" (
+                active = false
+            )
+            {
+            }
+            def "LanderMount2" (
+                active = false
+            )
+            {
+            }
+            def "BatteryTray" (
+                active = false
+            )
+            {
+            }
+            def "PayloadMount2" (
+                active = false
+            )
+            {
+            }
+            def "SkinRear" (
+                active = false
+            )
+            {
+            }
+            def "BatteryPackB" (
+                active = false
+            )
+            {
+            }
+            def "SkinL" (
+                active = false
+            )
+            {
+            }
+            def "UpperCrossR" (
+                active = false
+            )
+            {
+            }
+            def "PowerControllerTray" (
+                active = false
+            )
+            {
+            }
+            def "BatteryEnclosure" (
+                active = false
+            )
+            {
+            }
+            def "PayloadDeck" (
+                active = false
+            )
+            {
+            }
+            def "HingePinR" (
+                active = false
+            )
+            {
+            }
+            def "PostLR" (
+                active = false
+            )
+            {
+            }
+            def "Baseplate" (
+                active = false
+            )
+            {
+            }
+            def "PayloadRail1" (
+                active = false
+            )
+            {
+            }
+            def "FloorCross2" (
+                active = false
+            )
+            {
+            }
+            def "HingePinL" (
+                active = false
+            )
+            {
+            }
+            def "PostRR" (
+                active = false
+            )
+            {
+            }
+            def "AvionicsEnclosure" (
+                active = false
+            )
+            {
+            }
+            def "PowerControllerEnclosure" (
+                active = false
+            )
+            {
+            }
+            def "FloorCross0" (
+                active = false
+            )
+            {
+            }
+            def "LanderMount0" (
+                active = false
+            )
+            {
+            }
+            def "LanderMount1" (
+                active = false
+            )
+            {
+            }
+            def "PayloadMount3" (
+                active = false
+            )
+            {
+            }
+            def "SkinFront" (
+                active = false
+            )
+            {
+            }
+            def "StowRestR" (
+                active = false
+            )
+            {
+            }
+            def "PayloadRail0" (
+                active = false
+            )
+            {
+            }
+            def "UpperCrossF" (
+                active = false
+            )
+            {
+            }
+            def "PostRF" (
+                active = false
+            )
+            {
+            }
+            def "FloorCross1" (
+                active = false
+            )
+            {
+            }
+            def "UpperRailR" (
+                active = false
+            )
+            {
+            }
+            def "PayloadMount0" (
+                active = false
+            )
+            {
+            }
+            def "PostLF" (
+                active = false
+            )
+            {
+            }
+            def "AvionicsTray" (
+                active = false
+            )
+            {
+            }
+            def "TopDeck" (
+                active = false
+            )
+            {
+            }
+            def "SkinR" (
+                active = false
+            )
+            {
+            }
+            def "LowerRailR" (
+                active = false
+            )
+            {
+            }
+            def "UpperRailL" (
+                active = false
+            )
+            {
+            }
+            def "HingeSupportL" (
+                active = false
+            )
+            {
+            }
+            def "LowerRailL" (
+                active = false
+            )
+            {
+            }
+            def "StowRestL" (
+                active = false
+            )
+            {
+            }
+            def "HingeSupportR" (
+                active = false
+            )
+            {
+            }
+            def "PayloadMount1" (
+                active = false
+            )
+            {
+            }
+            over "SolarBackplate" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Chassis>
+                def Xform "GeometryDetail"
+                {
+                    def Cube "SolarFrameLCap" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom double3 xformOp:scale = (0.018, 1.379999910346755, 0.045)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                        double size = 1.0
+                        bool physics:collisionEnabled = false
+                        custom double3 xformOp:translate = (0.6355618278955805, 0.9461302286399028, -0.9099999964237213)
+                        custom double3 xformOp:rotateXYZ = (0.0, 0.0, 7.999999765548998)
+                        uniform token purpose = "render"
+                        custom rel material:binding = </FLIP/PresentationLooks/Frame>
+                    }
+                    def Cube "SolarFrameLLowerCorner" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom double3 xformOp:scale = (0.018, 0.11, 0.065)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                        double size = 1.0
+                        bool physics:collisionEnabled = false
+                        custom double3 xformOp:translate = (0.7328491508172658, 0.31856260688992516, -0.9099999964237213)
+                        custom double3 xformOp:rotateXYZ = (0.0, 0.0, 7.999999765548998)
+                        uniform token purpose = "render"
+                        custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
+                    }
+                    def Cube "SolarFrameLUpperCorner" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom double3 xformOp:scale = (0.018, 0.11, 0.065)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                        double size = 1.0
+                        bool physics:collisionEnabled = false
+                        custom double3 xformOp:translate = (0.5560993302214942, 1.5762029661342236, -0.9099999964237213)
+                        custom double3 xformOp:rotateXYZ = (0.0, 0.0, 7.999999765548998)
+                        uniform token purpose = "render"
+                        custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
+                    }
+                    def Cube "SolarFrameRCap" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom double3 xformOp:scale = (0.018, 1.379999910346755, 0.045)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                        double size = 1.0
+                        bool physics:collisionEnabled = false
+                        custom double3 xformOp:translate = (0.6355618278955805, 0.9461302286399028, 0.9099999964237213)
+                        custom double3 xformOp:rotateXYZ = (0.0, 0.0, 7.999999765548998)
+                        uniform token purpose = "render"
+                        custom rel material:binding = </FLIP/PresentationLooks/Frame>
+                    }
+                    def Cube "SolarFrameRLowerCorner" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom double3 xformOp:scale = (0.018, 0.11, 0.065)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                        double size = 1.0
+                        bool physics:collisionEnabled = false
+                        custom double3 xformOp:translate = (0.7328491508172658, 0.31856260688992516, 0.9099999964237213)
+                        custom double3 xformOp:rotateXYZ = (0.0, 0.0, 7.999999765548998)
+                        uniform token purpose = "render"
+                        custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
+                    }
+                    def Cube "SolarFrameRUpperCorner" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom double3 xformOp:scale = (0.018, 0.11, 0.065)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                        double size = 1.0
+                        bool physics:collisionEnabled = false
+                        custom double3 xformOp:translate = (0.5560993302214942, 1.5762029661342236, 0.9099999964237213)
+                        custom double3 xformOp:rotateXYZ = (0.0, 0.0, 7.999999765548998)
+                        uniform token purpose = "render"
+                        custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
+                    }
+                    def Cube "SolarFrameFrontCap" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom double3 xformOp:scale = (0.018, 0.045, 1.840000033378601)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                        double size = 1.0
+                        bool physics:collisionEnabled = false
+                        custom double3 xformOp:translate = (0.5381406586145746, 1.639317808152499, 0.0)
+                        custom double3 xformOp:rotateXYZ = (0.0, 0.0, 7.999999765548998)
+                        uniform token purpose = "render"
+                        custom rel material:binding = </FLIP/PresentationLooks/Frame>
+                    }
+                    def Cube "SolarFrameRearCap" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        custom double3 xformOp:scale = (0.018, 0.045, 1.840000033378601)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                        double size = 1.0
+                        bool physics:collisionEnabled = false
+                        custom double3 xformOp:translate = (0.7329829971765863, 0.25294258207208137, 0.0)
+                        custom double3 xformOp:rotateXYZ = (0.0, 0.0, 7.999999765548998)
+                        uniform token purpose = "render"
+                        custom rel material:binding = </FLIP/PresentationLooks/Frame>
+                    }
+                }
+            }
+            over "SolarFrameFront" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Frame>
+            }
+            over "SolarFrameRear" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Frame>
+            }
+            over "SolarFrameL" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Frame>
+            }
+            over "SolarFrameR" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Frame>
+            }
+            over "MovingHingeL" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Frame>
+            }
+            over "MovingHingeR" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Frame>
+            }
+            over "SensorBar" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Frame>
+            }
+            over "SensorFootL" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Frame>
+            }
+            over "CameraL" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
+            }
+            over "LensL" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Lens>
+            }
+            over "SensorFootR" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Frame>
+            }
+            over "CameraR" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
+            }
+            over "LensR" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Lens>
+            }
+            over "Cell00_00" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell00_01" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell00_02" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell00_03" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell00_04" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell00_05" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell00_06" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell00_07" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell00_08" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell00_09" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell01_00" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell01_01" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell01_02" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell01_03" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell01_04" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell01_05" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell01_06" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell01_07" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell01_08" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell01_09" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell02_00" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell02_01" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell02_02" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell02_03" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell02_04" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell02_05" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell02_06" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell02_07" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell02_08" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell02_09" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell03_00" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell03_01" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell03_02" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell03_03" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell03_04" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell03_05" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell03_06" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell03_07" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell03_08" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell03_09" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell04_00" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell04_01" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell04_02" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell04_03" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell04_04" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell04_05" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell04_06" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell04_07" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell04_08" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell04_09" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell05_00" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell05_01" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell05_02" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell05_03" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell05_04" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell05_05" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell05_06" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell05_07" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell05_08" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell05_09" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell06_00" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell06_01" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell06_02" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell06_03" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell06_04" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell06_05" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell06_06" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell06_07" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell06_08" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell06_09" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell07_00" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell07_01" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell07_02" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell07_03" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell07_04" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell07_05" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell07_06" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell07_07" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell07_08" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "Cell07_09" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Cell>
+            }
+            over "SensorMast" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Frame>
+            }
+            over "AntennaStub" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding = </FLIP/PresentationLooks/Frame>
+            }
+            def Camera "MastForwardCamera" (
+                prepend references = @lunco://components/cameras/lunar_surface_camera.usda@</LunarSurfaceCamera>
+            )
+            {
+                uniform token lunco:cameraRole = "viewport"
+                uniform token lunco:cameraPose = "mounted"
+                float focalLength = 18.0
+                float horizontalAperture = 36.0
+                float verticalAperture = 20.25
+                float exposure:fStop = 16.0
+                double3 lunco:cameraLookAt = (0.652, 0.65, -16.0)
+                custom double3 xformOp:translate = (0.652, 1.673, -0.095)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+                custom string documentation = "Navigation view at the public solar-panel mast camera location. Opposed directions follow the manufacturer description; focal length is an uncalibrated reconstruction estimate."
+            }
+            def Camera "MastRearCamera" (
+                prepend references = @lunco://components/cameras/lunar_surface_camera.usda@</LunarSurfaceCamera>
+            )
+            {
+                uniform token lunco:cameraRole = "viewport"
+                uniform token lunco:cameraPose = "mounted"
+                float focalLength = 18.0
+                float horizontalAperture = 36.0
+                float verticalAperture = 20.25
+                float exposure:fStop = 16.0
+                double3 lunco:cameraLookAt = (0.552, 0.65, 16.0)
+                custom double3 xformOp:translate = (0.552, 1.673, 0.095)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+                custom string documentation = "Navigation view at the public solar-panel mast camera location. Opposed directions follow the manufacturer description; focal length is an uncalibrated reconstruction estimate."
+            }
+        }
+        def Cube "Contact" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 1.0
+            uniform token purpose = "proxy"
+            token visibility = "invisible"
+            bool physics:collisionEnabled = true
+            double3 xformOp:translate = (-0.69, 0.01, 0.0)
+            double3 xformOp:scale = (1.38, 0.02, 1.8)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+        def Xform "Controller" (
+            prepend apiSchemas = ["LunCoProgramAPI"]
+        )
+        {
+            uniform token info:implementationSource = "sourceAsset"
+            uniform asset info:sourceAsset = @twin:/components/rover/flip/models/FlipPanelController.mo@
+            double inputs:command_deg = 82.0
+            double outputs:angle = -1.4311699866353502
+            double outputs:deployment_deg = 82.0
+            double inputs:rate_deg_s = 10.0
+            double inputs:tau_s = 0.4
+            double inputs:initial_deg = 82.0
+        }
+        def Xform "Photovoltaics" (
+            prepend references = @lunco://components/power/solar_panel.usda@</SolarPanel>
+            prepend apiSchemas = ["LunCoCatalogAPI", "LunCoProgramAPI", "LunCoTelemetryAPI", "LunCoModelicaTopologyAPI"]
+        )
+        {
+            custom token connectors:p
+            token connectors:p.connect = </FLIP/SolarCharger.connectors:pv>
+            double parameters:area = 0.7
+            double parameters:efficiency = 0.35
+            custom double parameters:peak_power_rating_w = 270.0
+            custom double inputs:irradiance
+            double inputs:irradiance.connect = </FLIP.inputs:irradiance>
+            custom double inputs:sun_visibility
+            double inputs:sun_visibility.connect = </FLIP.inputs:sun_visibility>
+            custom double inputs:target_mount_x
+            double inputs:target_mount_x.connect = </FLIP.inputs:target_mount_x>
+            custom double inputs:target_mount_y
+            double inputs:target_mount_y.connect = </FLIP.inputs:target_mount_y>
+            custom double inputs:target_mount_z
+            double inputs:target_mount_z.connect = </FLIP.inputs:target_mount_z>
+            def "PanelFrame" (
+                active = false
+            )
+            {
+            }
+            def "PanelSurface" (
+                active = false
+            )
+            {
+            }
+            over "Environment"
+            {
+                point3f[] points = [(-1.1391669511795044, 0.02199999988079071, -0.5843330025672913), (-1.1391669511795044, 0.02199999988079071, -0.0010000000474974513), (-1.1391669511795044, 0.02199999988079071, 0.5823330283164978), (-0.7174999713897705, 0.02199999988079071, -0.5843330025672913), (-0.7174999713897705, 0.02199999988079071, -0.0010000000474974513), (-0.7174999713897705, 0.02199999988079071, 0.5823330283164978), (-0.2958329916000366, 0.02199999988079071, -0.5843330025672913), (-0.2958329916000366, 0.02199999988079071, -0.0010000000474974513), (-0.2958329916000366, 0.02199999988079071, 0.5823330283164978)]
+            }
+        }
+    }
+    def PhysicsRevoluteJoint "PanelHinge" (
+        prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+    )
+    {
+        custom rel physics:body0 = </FLIP>
+        custom rel physics:body1 = </FLIP/SolarMechanism>
+        uniform token physics:axis = "Z"
+        point3f physics:localPos0 = (0.6899999976158142, 0.25699999928474426, 0.0)
+        point3f physics:localPos1 = (0.0, 0.0, 0.0)
+        quatf physics:localRot0 = (1.0, 0.0, 0.0, 0.0)
+        quatf physics:localRot1 = (1.0, 0.0, 0.0, 0.0)
+        float physics:lowerLimit = -90.0
+        float physics:upperLimit = 0.0
+        bool physics:collisionEnabled = false
+        uniform token drive:angular:physics:type = "force"
+        float drive:angular:physics:maxForce = 60.0
+        float drive:angular:physics:stiffness = 20.0
+        float drive:angular:physics:damping = 3.5
+        float drive:angular:physics:targetPosition = -82.0
+        float drive:angular:physics:targetVelocity = 0.0
+        double inputs:angle = -1.4311699866353502
+        double inputs:angle.connect = </FLIP/SolarMechanism/Controller.outputs:angle>
     }
     def Scope "Thermal" (
         prepend apiSchemas = ["CollectionAPI:components"]
@@ -1056,22 +4256,265 @@ def Xform "FLIP" (
             token connectors:port_b.connect = </FLIP/Thermal/GroundThermalRight.connectors:port>
         }
     }
-    def Xform "Chassis" (
-        references = @twin:/components/rover/flip_chassis_visual.usda@
+    def Scope "PanelControls" (
+        prepend apiSchemas = ["LunCoProgramAPI"]
     )
     {
+        uniform token info:implementationSource = "sourceAsset"
+        uniform asset info:sourceAsset = @twin:/scenarios/flip_panel_controls.rhai@
+        custom double inputs:open_angle_deg = 82.0
+        custom double inputs:stow_angle_deg = 0.0
     }
-    def "Drivetrain"
+    def Scope "PresentationLooks"
     {
-        double parameters:forward_yaw_offset = -1.5707963267948966
+        def Material "Frame"
+        {
+            token outputs:surface
+            token outputs:surface.connect = </FLIP/PresentationLooks/Frame/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
+                custom token outputs:surface = ""
+                custom color3f inputs:base_color = (0.550000011920929, 0.5899999737739563, 0.6399999856948853)
+                custom float inputs:metallic = 0.8199999928474426
+                custom float inputs:roughness = 0.30000001192092896
+                custom float inputs:grain_strength = 0.03500000014901161
+                custom float inputs:grain_scale = 160.0
+                custom float inputs:brush_ratio = 8.0
+                custom color3f inputs:diffuseColor = (0.550000011920929, 0.5899999737739563, 0.6399999856948853)
+            }
+        }
+        def Material "Chassis"
+        {
+            token outputs:surface
+            token outputs:surface.connect = </FLIP/PresentationLooks/Chassis/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
+                custom token outputs:surface = ""
+                custom color3f inputs:base_color = (0.6700000166893005, 0.699999988079071, 0.7300000190734863)
+                custom float inputs:metallic = 0.15000000596046448
+                custom float inputs:roughness = 0.46000000834465027
+                custom float inputs:grain_strength = 0.02199999988079071
+                custom float inputs:grain_scale = 120.0
+                custom float inputs:brush_ratio = 3.0
+                custom color3f inputs:diffuseColor = (0.6700000166893005, 0.699999988079071, 0.7300000190734863)
+            }
+        }
+        def Material "DarkHousing"
+        {
+            token outputs:surface
+            token outputs:surface.connect = </FLIP/PresentationLooks/DarkHousing/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
+                custom token outputs:surface = ""
+                custom color3f inputs:base_color = (0.03500000014901161, 0.04500000178813934, 0.05999999865889549)
+                custom float inputs:metallic = 0.15000000596046448
+                custom float inputs:roughness = 0.5600000023841858
+                custom float inputs:grain_strength = 0.02500000037252903
+                custom float inputs:grain_scale = 100.0
+                custom float inputs:brush_ratio = 2.0
+                custom color3f inputs:diffuseColor = (0.03500000014901161, 0.04500000178813934, 0.05999999865889549)
+            }
+        }
+        def Material "Tread"
+        {
+            token outputs:surface
+            token outputs:surface.connect = </FLIP/PresentationLooks/Tread/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
+                custom token outputs:surface = ""
+                custom color3f inputs:base_color = (0.11999999731779099, 0.09000000357627869, 0.03500000014901161)
+                custom float inputs:metallic = 0.0
+                custom float inputs:roughness = 0.5799999833106995
+                custom float inputs:grain_strength = 0.06499999761581421
+                custom float inputs:grain_scale = 90.0
+                custom float inputs:brush_ratio = 2.0
+                custom color3f inputs:diffuseColor = (0.11999999731779099, 0.09000000357627869, 0.03500000014901161)
+            }
+        }
+        def Material "Spider"
+        {
+            token outputs:surface
+            token outputs:surface.connect = </FLIP/PresentationLooks/Spider/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
+                custom token outputs:surface = ""
+                custom color3f inputs:base_color = (0.47999998927116394, 0.5299999713897705, 0.5899999737739563)
+                custom float inputs:metallic = 0.8799999952316284
+                custom float inputs:roughness = 0.27000001072883606
+                custom float inputs:grain_strength = 0.02500000037252903
+                custom float inputs:grain_scale = 190.0
+                custom float inputs:brush_ratio = 10.0
+                custom color3f inputs:diffuseColor = (0.47999998927116394, 0.5299999713897705, 0.5899999737739563)
+            }
+        }
+        def Material "Cable"
+        {
+            token outputs:surface
+            token outputs:surface.connect = </FLIP/PresentationLooks/Cable/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
+                custom token outputs:surface = ""
+                custom color3f inputs:base_color = (0.20999999344348907, 0.23999999463558197, 0.28999999165534973)
+                custom float inputs:metallic = 0.8500000238418579
+                custom float inputs:roughness = 0.3799999952316284
+                custom float inputs:grain_strength = 0.03500000014901161
+                custom float inputs:grain_scale = 180.0
+                custom float inputs:brush_ratio = 3.0
+                custom color3f inputs:diffuseColor = (0.20999999344348907, 0.23999999463558197, 0.28999999165534973)
+            }
+        }
+        def Material "Fastener"
+        {
+            token outputs:surface
+            token outputs:surface.connect = </FLIP/PresentationLooks/Fastener/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
+                custom token outputs:surface = ""
+                custom color3f inputs:base_color = (0.6299999952316284, 0.6700000166893005, 0.7200000286102295)
+                custom float inputs:metallic = 0.9200000166893005
+                custom float inputs:roughness = 0.2199999988079071
+                custom float inputs:grain_strength = 0.017999999225139618
+                custom float inputs:grain_scale = 220.0
+                custom float inputs:brush_ratio = 10.0
+                custom color3f inputs:diffuseColor = (0.6299999952316284, 0.6700000166893005, 0.7200000286102295)
+            }
+        }
+        def Material "Lens"
+        {
+            token outputs:surface
+            token outputs:surface.connect = </FLIP/PresentationLooks/Lens/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
+                custom token outputs:surface = ""
+                custom color3f inputs:base_color = (0.00800000037997961, 0.017999999225139618, 0.02800000086426735)
+                custom float inputs:metallic = 0.15000000596046448
+                custom float inputs:roughness = 0.10000000149011612
+                custom float inputs:grain_strength = 0.0
+                custom float inputs:grain_scale = 100.0
+                custom float inputs:brush_ratio = 1.0
+                custom color3f inputs:diffuseColor = (0.00800000037997961, 0.017999999225139618, 0.02800000086426735)
+            }
+        }
+        def Material "Cell"
+        {
+            token outputs:surface
+            token outputs:surface.connect = </FLIP/PresentationLooks/Cell/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                custom asset info:wesl:sourceAsset = @twin:/shaders/photovoltaic_finish.wesl@
+                custom token outputs:surface = ""
+                custom color3f inputs:cell_color = (0.017999999225139618, 0.03500000014901161, 0.07500000298023224)
+                custom color3f inputs:electrode_color = (0.3199999928474426, 0.36000001430511475, 0.41999998688697815)
+                custom float inputs:roughness = 0.23999999463558197
+                custom float inputs:metallic = 0.2800000011920929
+                custom float inputs:pitch = 0.006000000052154064
+                custom float inputs:width = 0.00011999999696854502
+                custom color3f inputs:diffuseColor = (0.017999999225139618, 0.03500000014901161, 0.07500000298023224)
+            }
+        }
     }
-    def Xform "NavigationCameraMount"
+    def Scope "SolarCharger" (
+        prepend apiSchemas = ["LunCoProgramAPI"]
+    )
     {
-        custom double3 xformOp:translate = (0.0, 0.0, 0.0)
-        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
-        custom double3 xformOp:rotateXYZ = (0.0, -90.0, 0.0)
-        def Camera "FrontCamera" (
-            prepend references = @lunco://components/cameras/rover_front_camera.usda@</FrontCamera>
+        uniform token info:implementationSource = "sourceAsset"
+        uniform asset info:sourceAsset = @lunco://models/LunCo/Electrical/SolarChargeController.mo@
+        custom token connectors:pv = ""
+        custom token connectors:bus = ""
+        token connectors:bus.connect = </FLIP/Battery.connectors:p>
+        custom double parameters:pv_voltage_v = 48.0
+        custom double parameters:efficiency = 0.95
+        custom double parameters:minimum_bus_voltage_v = 18.0
+        custom string documentation = "Reduced PV operating-point converter. 48 V input and 95% efficiency are explicit estimates, not published FLIP electronics specifications."
+        custom double outputs:input_power_w = 0.0
+        custom double outputs:output_power_w = 0.0
+        custom double outputs:heat_w = 0.0
+    }
+    def Scope "Equipment" (
+        prepend apiSchemas = ["LunCoProgramAPI"]
+    )
+    {
+        uniform token info:implementationSource = "sourceAsset"
+        uniform asset info:sourceAsset = @lunco://models/LunCo/Electrical/EquipmentLoad.mo@
+        custom token connectors:p = ""
+        token connectors:p.connect = </FLIP/Battery.connectors:p>
+        custom double parameters:operating_power_w = 50.0
+        custom string documentation = "50 W aggregate avionics, communications and instrument allowance for the comparison. Assumption; actual duty cycles and thermal survival are not established by public specifications."
+        custom double outputs:power_draw_w = 0.0
+        custom double outputs:powered = 0.0
+        custom double outputs:heat_w = 0.0
+    }
+    def Camera "ForwardDriveCamera" (
+        prepend references = @lunco://components/cameras/rover_front_camera.usda@</FrontCamera>
+    )
+    {
+        uniform token lunco:cameraRole = "viewport"
+        uniform token lunco:cameraPose = "mounted"
+        float focalLength = 18.0
+        float horizontalAperture = 36.0
+        float verticalAperture = 20.25
+        float2 clippingRange = (0.10000000149011612, 100000.0)
+        float exposure:fStop = 16.0
+        double3 xformOp:translate = (0.0, 0.8, -2.8)
+        double3 lunco:cameraLookAt = (0.0, 0.65, -18.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        custom string documentation = "Mounted viewport study camera at the FLIP front chassis edge, aimed slightly down for terrain and wheel-path context. Position and boresight are visual reconstruction estimates."
+        float exposure:iso = 100.0
+        float exposure:responsivity = 1.0
+        float exposure:time = 0.00390625
+    }
+    def Camera "RearEgressCamera" (
+        prepend references = @lunco://components/cameras/lunar_surface_camera.usda@</LunarSurfaceCamera>
+    )
+    {
+        uniform token lunco:cameraRole = "viewport"
+        uniform token lunco:cameraPose = "mounted"
+        float focalLength = 20.0
+        float horizontalAperture = 36.0
+        float verticalAperture = 20.25
+        float2 clippingRange = (0.10000000149011612, 100000.0)
+        double3 xformOp:translate = (0.0, 1.15, 1.8)
+        double3 lunco:cameraLookAt = (0.0, -3.8, 12.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        custom string documentation = "Mounted viewport study camera on the FLIP rear deck, aimed toward the lander during deck departure and ramp egress. Position and boresight are visual reconstruction estimates."
+    }
+    def Camera "WheelContactCamera" (
+        prepend references = @lunco://components/cameras/lunar_surface_camera.usda@</LunarSurfaceCamera>
+    )
+    {
+        uniform token lunco:cameraRole = "viewport"
+        uniform token lunco:cameraPose = "mounted"
+        float focalLength = 14.0
+        float horizontalAperture = 36.0
+        float verticalAperture = 20.25
+        float2 clippingRange = (0.10000000149011612, 100000.0)
+        float exposure:fStop = 16.0
+        double3 xformOp:translate = (-1.9, 0.5, -2.2)
+        double3 lunco:cameraLookAt = (-1.0, -0.72, -0.85)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        custom string documentation = "Mounted at the FLIP front-left chassis edge, aimed down at the FL wheel and adjacent terrain to show wheel clearance and contact while driving. Position and boresight are visual study estimates."
+    }
+    def Scope "TetherLooks"
+    {
+        def Material "TetherWebbing" (
+            prepend references = @twin:/components/lander/griffin_flip_egress_visual.usda@</World/Looks/Webbing>
         )
         {
         }

@@ -416,7 +416,7 @@ def Xform "Griffin1SurfaceOps" (
         }
     }
     def "FLIP" (
-        references = @twin:/vehicles/flip_v5.usda@</FLIP>
+        references = @twin:/vehicles/flip.usda@</FLIP>
     )
     {
         custom double3 xformOp:translate = (0.0, 3.82, 0.0)

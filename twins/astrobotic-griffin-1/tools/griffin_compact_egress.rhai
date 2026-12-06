@@ -195,7 +195,7 @@ fn hide_proxy_plan(doc) {
     #{doc_id:doc,generation:q.generation,ops:ops}
 }
 fn idle_coast_plan(doc) {
-    let q=query("InspectUsdDocument",#{doc_id:doc,path:"/FLIP"});if !q.prim.exists {throw("Open FLIP v5 vehicle source");}
+    let q=query("InspectUsdDocument",#{doc_id:doc,path:"/FLIP"});if !q.prim.exists {throw("Open the FLIP vehicle source");}
     let ops=[];let value=if datum("idleMotorCoast")==true {"1.0"}else{"0.0"};
     for station in ["FL","FR","RL","RR"] {
         ops.push(surface::attr("/FLIP/Motor_"+station,"inputs:coast_at_zero","float",value));

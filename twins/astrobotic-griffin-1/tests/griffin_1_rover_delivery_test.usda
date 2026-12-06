@@ -13,7 +13,7 @@ def Xform "GriffinRoverDeliveryTest" (
     custom string lunco:test:name = "Griffin-1 rover delivery and release"
     custom string lunco:test:contract = "lander lands first; PayloadDock is then detached; Rover is driven through authored throttle, steer, and brake ports"
     custom string lunco:test:scale = "SI metres; upAxis Y; metersPerUnit 1"
-    custom string lunco:test:rover = "Astrolab FLIP four-wheel skid-steer study proxy"
+    custom string lunco:test:rover = "Astrolab FLIP four-wheel skid-steer rover"
     custom string lunco:test:release = "Detach PayloadDock after touchdown; no scene reload between release and drive"
     def PhysicsScene "MoonPhysics"
     {
@@ -45,7 +45,7 @@ def Xform "GriffinRoverDeliveryTest" (
         prepend references = @twin:/vehicles/flip.usda@</FLIP>
     )
     {
-        custom double3 xformOp:translate = (0.0, 17.02, 0.0)
+        custom double3 xformOp:translate = (0.0, 16.82, 0.0)
         uniform token[] xformOpOrder = ["xformOp:translate"]
         custom string lunco:test:role = "four-wheel payload rover attached during descent"
         custom string lunco:test:control = "after PayloadDock removal: throttle=0.45, steer=0.0, brake=0.0"
@@ -54,8 +54,8 @@ def Xform "GriffinRoverDeliveryTest" (
     {
         rel physics:body0 = </GriffinRoverDeliveryTest/Lander>
         rel physics:body1 = </GriffinRoverDeliveryTest/Rover>
-        point3f physics:localPos0 = (0.0, 1.7200000286102295, 0.0)
-        point3f physics:localPos1 = (0.0, -1.2999999523162842, 0.0)
+        point3f physics:localPos0 = (0.0, 2.119999885559082, 0.0)
+        point3f physics:localPos1 = (0.0, -0.699999988079071, 0.0)
         bool physics:collisionEnabled = false
     }
     def Camera "TestCamera"

@@ -726,7 +726,8 @@ fn surface_route() {
     // Survey gates are through-points on the authored route, not parking
     // targets. A one-wheelbase lead into the following segment keeps the
     // skid-steer guidance law moving through each arrival circle.
-    let stations=griffin_spec::rover_wheel_station_x();
+    // FL and RL share a side, so their Z distance is the wheelbase.
+    let stations=griffin_spec::rover_wheel_station_z();
     let lead=(stations[0]-stations[1]).abs();
     for i in 2..children.len()-1 {
         let segment=children[i+1].target-children[i].target;

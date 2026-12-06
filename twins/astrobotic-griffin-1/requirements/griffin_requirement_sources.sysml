@@ -85,11 +85,6 @@ package GriffinRequirementSources {
         attribute locator : SourceLocator = "twin:/requirements/flip_requirements.sysml";
     }
 
-    part source_astrobotic_griffin_1_requirements_flip_suspension_requirements_sysml : EvidenceSource {
-        attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin:/requirements/flip_suspension_requirements.sysml";
-    }
-
     part source_astrobotic_griffin_1_requirements_griffin_bus_requirements_sysml : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
         attribute locator : SourceLocator = "twin:/requirements/griffin_bus_requirements.sysml";
@@ -276,166 +271,9 @@ package GriffinRequirementSources {
         attribute locator : SourceLocator = "twin:/components/lander/griffin_solar_panel_visual.usda";
     }
 
-    part evidence_fcc_001 : RequirementEvidence {
-        ref targetRequirement = FlipChassisRequirements::fcc001;
-        ref sources = (source_www_astrolab_space_flip);
-    }
-
-    part evidence_fcc_002 : RequirementEvidence {
-        ref targetRequirement = FlipChassisRequirements::fcc002;
-        ref sources = (source_www_astrolab_space_flip);
-    }
-
-    part evidence_fcc_003 : RequirementEvidence {
-        ref targetRequirement = FlipChassisRequirements::fcc003;
-        ref sources = (source_www_astrolab_space_flip);
-    }
-
-    part evidence_fcc_004 : RequirementEvidence {
-        ref targetRequirement = FlipChassisRequirements::fcc004;
-        ref sources = (source_www_astrolab_space_flip);
-    }
-
-    part evidence_fcc_005 : RequirementEvidence {
-        ref targetRequirement = FlipChassisRequirements::fcc005;
-        ref sources = (source_www_astrolab_space_flip);
-    }
-
     part evidence_fgv_001 : RequirementEvidence {
         ref targetRequirement = FlipRequirements::fvg001;
         ref sources = (source_www_astrolab_space_flip, source_www_nasa_gov_clps_flight_astrobotics_griffin_mission_one);
-    }
-
-    part evidence_fgv_002 : RequirementEvidence {
-        ref targetRequirement = FlipRequirements::fvg002;
-        ref sources = (source_www_astrolab_space_flip, source_www_nasa_gov_clps_flight_astrobotics_griffin_mission_one);
-    }
-
-    part evidence_fgv_003 : RequirementEvidence {
-        ref targetRequirement = FlipRequirements::fvg003;
-        ref sources = (source_www_astrolab_space_flip, source_www_nasa_gov_clps_flight_astrobotics_griffin_mission_one);
-    }
-
-    part evidence_fgv_004 : RequirementEvidence {
-        ref targetRequirement = FlipRequirements::fvg004;
-        ref sources = (source_www_astrolab_space_flip, source_www_nasa_gov_clps_flight_astrobotics_griffin_mission_one);
-    }
-
-    part evidence_fgv_005 : RequirementEvidence {
-        ref targetRequirement = FlipRequirements::fvg005;
-        ref sources = (source_www_astrolab_space_flip, source_www_nasa_gov_clps_flight_astrobotics_griffin_mission_one);
-    }
-
-    part evidence_fgv_006 : RequirementEvidence {
-        ref targetRequirement = FlipRequirements::fvg006;
-        ref sources = (source_www_astrolab_space_flip, source_www_nasa_gov_clps_flight_astrobotics_griffin_mission_one);
-    }
-
-    part evidence_fgv_007 : RequirementEvidence {
-        ref targetRequirement = FlipRequirements::fvg007;
-        ref sources = (source_www_astrolab_space_flip, source_www_nasa_gov_clps_flight_astrobotics_griffin_mission_one);
-    }
-
-    part evidence_fgv_008 : RequirementEvidence {
-        ref targetRequirement = FlipRequirements::fvg008;
-        ref sources = (source_www_astrolab_space_flip, source_www_nasa_gov_clps_flight_astrobotics_griffin_mission_one);
-    }
-
-    part evidence_fgv_009 : RequirementEvidence {
-        ref targetRequirement = FlipRequirements::fvg009;
-        ref sources = (source_www_astrolab_space_flip, source_www_nasa_gov_clps_flight_astrobotics_griffin_mission_one, source_astrobotic_griffin_1_scenarios_griffin_1_surface_ops_rhai);
-    }
-
-    part evidence_fgv_010 : RequirementEvidence {
-        ref targetRequirement = FlipRequirements::fvg010;
-        ref sources = (source_www_astrolab_space_flip, source_astrobotic_griffin_1_vehicles_flip_usda, source_astrobotic_griffin_1_requirements_flip_suspension_requirements_sysml, source_astrobotic_griffin_1_scenarios_griffin_1_surface_ops_rhai);
-    }
-
-    part evidence_fcc_006 : RequirementEvidence {
-        doc /* FLIP appearance reference and explicitly estimated display palette. */
-        ref targetRequirement = FlipChassisRequirements::fcc006;
-        ref sources = (source_www_astrolab_space_flip, source_project_part_contracts);
-    }
-
-    part evidence_fsp_001 : RequirementEvidence {
-        ref targetRequirement = FlipSensorPowerRequirements::fsp001;
-        ref sources = (source_www_astrolab_space_flip);
-    }
-
-    part evidence_fsp_002 : RequirementEvidence {
-        ref targetRequirement = FlipSensorPowerRequirements::fsp002;
-        ref sources = (source_www_astrolab_space_flip);
-    }
-
-    part evidence_fsp_003 : RequirementEvidence {
-        ref targetRequirement = FlipSensorPowerRequirements::fsp003;
-        ref sources = (source_www_astrolab_space_flip);
-    }
-
-    part evidence_fsp_004 : RequirementEvidence {
-        ref targetRequirement = FlipSensorPowerRequirements::fsp004;
-        ref sources = (source_www_astrolab_space_flip);
-    }
-
-    part evidence_fsp_005 : RequirementEvidence {
-        ref targetRequirement = FlipSensorPowerRequirements::fsp005;
-        ref sources = (source_www_astrolab_space_flip);
-    }
-
-    part evidence_fsp_006 : RequirementEvidence {
-        ref targetRequirement = FlipSensorPowerRequirements::fsp006;
-        ref sources = (source_www_astrolab_space_flip);
-    }
-
-    part evidence_fsp_007 : RequirementEvidence {
-        ref targetRequirement = FlipSensorPowerRequirements::fsp007;
-        ref sources = (source_linkedin_astrolab_flip_power_post);
-    }
-
-    part evidence_fsp_008 : RequirementEvidence {
-        ref targetRequirement = FlipSensorPowerRequirements::fsp008;
-        ref sources = (source_linkedin_astrolab_flip_power_post, source_project_verification_boundary, source_pvwatts_temperature_coefficient);
-    }
-
-    part evidence_fsp_009 : RequirementEvidence {
-        doc /* Internal packaging study allocation; not supplier pack metrology. */
-        ref targetRequirement = FlipSensorPowerRequirements::fsp009;
-        ref sources = (source_project_part_contracts, source_astrobotic_griffin_1_vehicles_flip_usda);
-    }
-
-    part evidence_fsr_001 : RequirementEvidence {
-        ref targetRequirement = FlipSuspensionRequirements::fsr001;
-        ref sources = (source_www_astrolab_space_flip_rover, source_venturi_space_rovers);
-    }
-
-    part evidence_fsr_002 : RequirementEvidence {
-        ref targetRequirement = FlipSuspensionRequirements::fsr002;
-        ref sources = (source_www_astrolab_space_flip_rover, source_venturi_space_rovers);
-    }
-
-    part evidence_fsr_003 : RequirementEvidence {
-        ref targetRequirement = FlipSuspensionRequirements::fsr003;
-        ref sources = (source_www_astrolab_space_flip_rover, source_venturi_space_rovers);
-    }
-
-    part evidence_fsr_004 : RequirementEvidence {
-        ref targetRequirement = FlipSuspensionRequirements::fsr004;
-        ref sources = (source_www_astrolab_space_flip_rover, source_venturi_space_rovers);
-    }
-
-    part evidence_fsr_005 : RequirementEvidence {
-        ref targetRequirement = FlipSuspensionRequirements::fsr005;
-        ref sources = (source_www_astrolab_space_flip_rover, source_venturi_space_rovers);
-    }
-
-    part evidence_fsr_006 : RequirementEvidence {
-        ref targetRequirement = FlipSuspensionRequirements::fsr006;
-        ref sources = (source_www_astrolab_space_flip_rover, source_venturi_space_rovers);
-    }
-
-    part evidence_fsr_007 : RequirementEvidence {
-        ref targetRequirement = FlipSuspensionRequirements::fsr007;
-        ref sources = (source_www_astrolab_space_flip_rover, source_venturi_space_rovers);
     }
 
     part evidence_fvg_011 : RequirementEvidence {
@@ -445,11 +283,6 @@ package GriffinRequirementSources {
             source_astrobotic_griffin_1_scenarios_griffin_1_surface_ops_rhai);
     }
 
-    part evidence_fsr_008 : RequirementEvidence {
-        ref targetRequirement = FlipSuspensionRequirements::fsr008;
-        ref sources = (source_astrobotic_griffin_1_requirements_flip_requirements_sysml, source_astrobotic_griffin_1_requirements_flip_suspension_requirements_sysml, source_astrobotic_griffin_1_vehicles_flip_usda, source_astrobotic_griffin_1_scenes_griffin_1_surface_ops_usda);
-    }
-
     part source_lunco_mobility_wheel_usda : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
         attribute locator : SourceLocator = "lunco://components/mobility/wheel.usda";
@@ -457,41 +290,6 @@ package GriffinRequirementSources {
     part source_lunco_mobility_regolith_tire_usda : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
         attribute locator : SourceLocator = "lunco://components/mobility/tires/regolith.usda";
-    }
-
-    part evidence_fww_001 : RequirementEvidence {
-        ref targetRequirement = FlipWheelRequirements::fww001;
-        ref sources = (source_www_astrolab_space_flip);
-    }
-
-    part evidence_fww_002 : RequirementEvidence {
-        ref targetRequirement = FlipWheelRequirements::fww002;
-        ref sources = (source_www_astrolab_space_flip, source_astrobotic_griffin_1_requirements_flip_requirements_sysml, source_astrobotic_griffin_1_vehicles_flip_usda, source_lunco_mobility_wheel_usda, source_lunco_mobility_regolith_tire_usda);
-    }
-
-    part evidence_fww_003 : RequirementEvidence {
-        ref targetRequirement = FlipWheelRequirements::fww003;
-        ref sources = (source_www_astrolab_space_flip);
-    }
-
-    part evidence_fww_004 : RequirementEvidence {
-        ref targetRequirement = FlipWheelRequirements::fww004;
-        ref sources = (source_www_astrolab_space_flip);
-    }
-
-    part evidence_fww_005 : RequirementEvidence {
-        ref targetRequirement = FlipWheelRequirements::fww005;
-        ref sources = (source_www_astrolab_space_flip);
-    }
-
-    part evidence_fww_006 : RequirementEvidence {
-        ref targetRequirement = FlipWheelRequirements::fww006;
-        ref sources = (source_www_astrolab_space_flip);
-    }
-
-    part evidence_fww_007 : RequirementEvidence {
-        ref targetRequirement = FlipWheelRequirements::fww007;
-        ref sources = (source_www_astrolab_space_flip, source_astrobotic_griffin_1_requirements_flip_requirements_sysml, source_astrobotic_griffin_1_vehicles_flip_usda, source_lunco_mobility_wheel_usda, source_lunco_mobility_regolith_tire_usda);
     }
 
     part evidence_gbc_001 : RequirementEvidence {
@@ -1383,23 +1181,6 @@ package GriffinRequirementSources {
     part source_venturi_wheel_media_2023 : EvidenceSource {
         attribute role : EvidenceSourceRole = "Reference";
         attribute locator : SourceLocator = "https://www.venturi.com/wp-content/uploads/2023/06/Media_Kit_Venturi_Wheel.pdf";
-    }
-    part source_flip_airless_wheel_study : EvidenceSource {
-        attribute role : EvidenceSourceRole = "Reference";
-        attribute locator : SourceLocator = "twin:/contracts/flip-airless-wheel-2026-10-23.md";
-    }
-    part evidence_faw_001 : RequirementEvidence {
-        ref targetRequirement = FlipAirlessWheelRequirements::faw001;
-        ref sources = (source_venturi_wheel_2023, source_venturi_wheel_media_2023,
-            source_www_astrolab_space_flip_rover, source_flip_airless_wheel_study);
-    }
-    part evidence_faw_002 : RequirementEvidence {
-        ref targetRequirement = FlipAirlessWheelRequirements::faw002;
-        ref sources = (source_venturi_wheel_media_2023, source_flip_airless_wheel_study);
-    }
-    part evidence_faw_003 : RequirementEvidence {
-        ref targetRequirement = FlipAirlessWheelRequirements::faw003;
-        ref sources = (source_project_authoring_policy, source_flip_airless_wheel_study);
     }
     part source_griffin_tether_study : EvidenceSource {
         doc /* Project-owned reduced rigging and deployment assumptions;

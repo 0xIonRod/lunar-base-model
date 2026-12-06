@@ -543,7 +543,7 @@ def Xform "Griffin1SurfaceOps" (
         }
     }
     def Xform "FLIP_Amber" (
-        prepend references = @twin:/vehicles/flip_v5.usda@</FLIP>
+        prepend references = @twin:/vehicles/flip.usda@</FLIP>
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxVehicleContextAPI", "LunCoCatalogAPI", "CollectionAPI:components", "PhysicsArticulationRootAPI", "LunCoUiSchemaAPI", "PhysxRigidBodyAPI"]
         active = false
     )

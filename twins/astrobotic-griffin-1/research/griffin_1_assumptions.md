@@ -112,9 +112,8 @@ nearly half-metric-ton rover with 30 kg payload capacity. Exact FLIP wheel
 count, dimensions, wheel torque, battery capacity, thermal limits, and steering
 map are not published in the reviewed primary sources.
 
-The executable study inputs are owned by `FlipRequirements::FlipRover`,
-`FlipSensorPowerRequirements::FlipSensorPowerAssembly`, and the corresponding
-subsystem packages. This report does not repeat their numeric values. The
+The executable study inputs are owned by `FlipRequirements::FlipRover` and the
+corresponding subsystem packages. This report does not repeat their numeric values. The
 published battery and solar ratings are requirements; the gap report records
 whether the physical storage and generation models realize them. Supplier
 geometry, mobility, thermal, and mass-property data remain unavailable, so the

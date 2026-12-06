@@ -3,7 +3,7 @@
 Presentation study, authored in the headful LunCoSim Editor, version
 0.6.0-dev (`8cc192e5-dirty`), against Twin baseline `6772628`.
 
-The active `vehicles/flip_v5.usda` now uses the selected yellow outer tread
+The active `vehicles/flip.usda` now uses the selected yellow outer tread
 finish, RGB (1, 0.72, 0.015), with metallic 0. The earlier yellow change in
 `flip_airless_wheel_visual.usda` did not affect this active CAD vehicle.
 Spokes, cables, hubs, chassis and cells keep their existing finishes.

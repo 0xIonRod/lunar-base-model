@@ -85,10 +85,7 @@ per-file CLI attempt cannot resolve this Twin's cross-file SysML names or
 retained with the local logs and are not claimed as passing validation.
 
 At this geometry checkpoint, mounted vehicle USD validation reported nine
-solar direction-port and IMU gravity connection findings. The subsequent
-[interface and battery review](griffin-interface-validation-2026-10-22.md)
-records their repair and current preflight results; the receipt below retains
-the original source revision and its validation boundary.
+solar direction-port and IMU gravity connection findings.
 
 The [production receipt](evidence/griffin-packaging-2026-10-22.json) records
 154 source hashes and **16 passing selected cases**: nine assembly/geometry

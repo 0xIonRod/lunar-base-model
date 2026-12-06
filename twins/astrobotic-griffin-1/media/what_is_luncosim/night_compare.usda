@@ -1,0 +1,25 @@
+#usda 1.0
+(
+    defaultPrim = "NightCompare"
+    upAxis = "Y"
+    metersPerUnit = 1.0
+    doc = "What-is-LunCoSim film: the FLIP night model run twice in one model (NightCompare.mo), awake (50 W night load) and asleep (3 W), for one comparison plot in the workbench. Model only, no terrain."
+)
+
+def Xform "NightCompare"
+{
+    def Xform "Night" (
+        prepend apiSchemas = ["LunCoProgramAPI"]
+    )
+    {
+        uniform token info:implementationSource = "sourceAsset"
+        uniform asset info:sourceAsset = @twin:/media/what_is_luncosim/NightCompare.mo@
+        uniform token info:sourceAsset:subIdentifier = "NightCompare"
+        double inputs:run = 1.0
+        double outputs:rover_awake = 75.35
+        double outputs:rover_asleep = 75.35
+        double outputs:awake_battery_temp = 11.05
+        double outputs:asleep_battery_temp = 11.05
+        double outputs:day = 1.0
+    }
+}

@@ -111,12 +111,10 @@ The operational scene retains its original Sun lighting. The earlier
 [Sun-only correction and release-overload reproduction](contracts/griffin-sun-only-2026-10-28.md)
 records the superseded free-release configuration.
 
-The surface-operations and visual scenes now use `vehicles/flip_v5.usda`, with
-the retained CAD meshes, four native wheel hinges, physical suspension sliders
-and moving solar-panel mechanism. Finite battery power, solar generation,
+The surface-operations and visual scenes use `vehicles/flip.usda`, with the
+CAD meshes, four native wheel hinges, physical suspension sliders and moving
+solar-panel mechanism. Finite battery power, solar generation,
 drivetrain/tire thermal networks, route control and the vessel HUD are connected.
-The original `vehicles/flip.usda` remains the source of the shared thermal
-subassembly and the older proxy requirement fixtures.
 
 Mounted viewport cameras can be selected from the Camera menu. Griffin's
 `LandingContextCamera` looks down and forward over the landing terrain, while
@@ -203,23 +201,6 @@ the legs with the solar openings.
 Its screenshot and native static-clearance receipts document this bounded
 visual checkpoint; loaded deployment, flight dynamics and 60 FPS real-time
 acceptance remain open.
-The [interface and internal battery review](contracts/griffin-interface-validation-2026-10-22.md)
-records the subsequent correction of the protruding battery case, explicit
-visual collision roles, and clean mounted USD preflight. It preserves the
-wider bus and leg/panel alignment from the packaging checkpoint.
-The [FLIP chassis finish review](contracts/griffin-chassis-finish-2026-10-22.md)
-adds source-owned pale and silver PBR finishes, a 42-check component gate,
-and a bounded rendering diagnostic. Wheel and panel fidelity remain open.
-That review also records the integrated optimization IMU repair: the original
-267-check acceleration gate passes at its unchanged norm limit. Loaded landing
-and clean full-mission performance remain open.
-The detached [airless wheel component](contracts/flip-airless-wheel-2026-10-23.md)
-now reconstructs Venturi's cable/spring wheel architecture and passes 62
-production checks. Its four installed render roots now pass 129 authored
-wheel checks, with mechanical fields and wiring preserved. Native roll,
-windowed appearance remain unaccepted;
-the [installation checkpoint](contracts/flip-wheel-install-2026-10-23.md)
-records an Editor projection defect separately.
 The seven-engine/four-leg configuration is source-backed; current metric
 dimensions, mass properties and propulsion ratings remain reconstruction or
 integration-study inputs.
@@ -317,9 +298,9 @@ Sources:
 | scenes/griffin_flip_visual.usda | Componentized headful review composition for Griffin and FLIP |
 | scenes/griffin_1_editor.usda | Clean derived headful Editor scene containing only the Griffin lander reference |
 | vehicles/griffin_1.usda | Canonical integrated Griffin study lander composing the LunCoSim descent model and Griffin components |
-| vehicles/flip.usda | Canonical FLIP study vehicle with mobility, chassis collision geometry, referenced visual components, EPS, and thermal networks |
+| vehicles/flip.usda | FLIP vehicle: CAD visual layers over the catalogue skid rover, physical wheels and suspension, hinged solar panel, EPS and thermal network |
 | components/lander/ | Griffin bus, landing-leg visuals and dynamics, body collision geometry, tanks, panels, bells, and compact egress tracks |
-| components/rover/ | Twin-local visual components for chassis, wheels, mast, and solar array |
+| components/rover/flip/ | FLIP CAD visual layers, Modelica controllers and the METAL imager payload |
 | behaviors/griffin_1_flip_patrol.btxml | Griffin-local route tree targeting the deck approach, egress exit, waypoints, and base site |
 | environments/south_pole_surrogate.usda | DEM-backed NOBILE03 South-Pole environment |
 | .cache/terrain/nobile03/ | Generated artifact bundle, reproduced by the native manifest recipe |
@@ -333,14 +314,9 @@ Sources:
 | scenarios/tests/griffin_propulsion_requirements.rhai | Component-owned Rhai gate for the seven-engine bell cluster |
 | scenarios/tests/griffin_tank_requirements.rhai | Component-owned Rhai gate for the four propellant tanks |
 | scenarios/tests/griffin_solar_requirements.rhai | Component-owned Rhai gate for solar geometry; mission-window placement and transit attitude/power evidence are tracked in the implementation gap report |
-| scenarios/tests/flip_requirements.rhai | Rhai observer for the standalone four-wheel FLIP contract |
-| scenarios/tests/flip_chassis_requirements.rhai | Component-owned Rhai gate for the FLIP chassis |
-| scenarios/tests/flip_wheel_requirements.rhai | Component-owned Rhai gate for the four directional wheel stations |
-| scenarios/tests/flip_sensor_power_requirements.rhai | Component-owned Rhai gate for the FLIP sensor mast and solar array |
 | LunCoSim `sysml_requirement_checks` | Shared typed observation records, SysML source helpers, provenance linking, and structured verdict formatting |
 | tests/griffin_requirements.usda | Minimal composed fixture for the Griffin contract test |
 | tests/griffin_lander_requirements.usda | Minimal Griffin-only fixture for the lander-component gate |
-| tests/flip_requirements.usda | Minimal FLIP-only fixture for the rover-component gate |
 | tests/griffin_*_requirements.usda | Editor-authored, one-component lander verification fixtures |
 | tests/flip_*_requirements.usda | Editor-authored, one-component FLIP verification fixtures |
 | requirements/griffin_requirements.sysml | Griffin integration subjects, system requirement usages, mission context, and aggregate verification |
@@ -360,10 +336,7 @@ Sources:
 | tools/verify_requirement_sources.sh | Read-only authoring/CI gate for catalog coverage and complete typed evidence records |
 | tests/check_power_failure_rejection.py | External process/API driver for four deliberately broken power/thermal connections |
 | tests/check_bus_failure_rejection.py | External process/API driver proving bus collision, mass-ownership and visibility fault rejection |
-| requirements/flip_requirements.sysml | Rover-owned FLIP SysML v2 values and visual verification case |
-| requirements/flip_chassis_requirements.sysml | Chassis-owned SysML v2 requirements and verification case |
-| requirements/flip_wheel_requirements.sysml | Wheel-owned SysML v2 requirements and verification case |
-| requirements/flip_sensor_power_requirements.sysml | Sensor/power-owned SysML v2 requirements and verification case |
+| requirements/flip_requirements.sysml | FLIP vehicle facts (mass properties, wheel stations, power) and its presentation and operator-route requirements |
 | twin.toml `[verification]` | Single registry binding each qualified SysML verification to its Twin scene, Rhai observer, and verdict channel |
 | contracts/ | Part contracts, verification boundary, standards/gap audit, and typed authoring procedure |
 | contracts/implementation_gaps.md | SysML standards alignment, workaround inventory, Rust/Editor feature gaps, and Griffin migration order |
@@ -450,10 +423,9 @@ For Griffin work, open the integrated `vehicles/griffin_1.usda` source through
 `scenes/griffin_1_editor.usda`; its visual components remain replaceable assets
 under `components/lander/`. Edit one component at a time through a dry Rhai
 plan and typed Editor batch, then inspect the composed result. Open
-Open `vehicles/flip.usda` to edit the integrated FLIP vehicle. Its chassis,
-wheel, suspension, mast, and solar geometry are referenced component assets
-under `components/rover/`; vehicle-level physics and visual placements stay in
-the same composed FLIP stage.
+Open `vehicles/flip.usda` to edit the FLIP vehicle. Its CAD visual layers
+are referenced from `components/rover/flip/`; vehicle-level physics, wiring
+and visual placements stay in the same composed FLIP stage.
 Follow the repository-local
 [`interactive-component-authoring`](../../skills/interactive-component-authoring/SKILL.md)
 cycle: one component plan, one Editor batch, one projection/readback, one
@@ -497,7 +469,7 @@ The PATH change is process-local and does not change the repository.
 
 ### Parse/lint the Twin files
 
-    .\target\debug\luncosim.exe --validate twins\astrobotic-griffin-1\requirements\griffin_requirements.sysml twins\astrobotic-griffin-1\requirements\griffin_lander_requirements.sysml twins\astrobotic-griffin-1\requirements\flip_requirements.sysml twins\astrobotic-griffin-1\requirements\moonbase_project_requirements.sysml twins\astrobotic-griffin-1\vehicles\griffin_1.usda twins\astrobotic-griffin-1\vehicles\flip.usda twins\astrobotic-griffin-1\environments\south_pole_surrogate.usda twins\astrobotic-griffin-1\scenarios\griffin_1_surface_ops.rhai twins\astrobotic-griffin-1\scenarios\tests\griffin_lander_requirements.rhai twins\astrobotic-griffin-1\scenarios\tests\flip_requirements.rhai twins\astrobotic-griffin-1\tools\griffin_controls.rhai
+    .\target\debug\luncosim.exe --validate twins\astrobotic-griffin-1\requirements\griffin_requirements.sysml twins\astrobotic-griffin-1\requirements\griffin_lander_requirements.sysml twins\astrobotic-griffin-1\requirements\flip_requirements.sysml twins\astrobotic-griffin-1\requirements\moonbase_project_requirements.sysml twins\astrobotic-griffin-1\vehicles\griffin_1.usda twins\astrobotic-griffin-1\vehicles\flip.usda twins\astrobotic-griffin-1\environments\south_pole_surrogate.usda twins\astrobotic-griffin-1\scenarios\griffin_1_surface_ops.rhai twins\astrobotic-griffin-1\scenarios\tests\griffin_lander_requirements.rhai twins\astrobotic-griffin-1\tools\griffin_controls.rhai
 
 All supported source files listed above must report OK; `.btxml` is intentionally
 omitted because the current generic validator does not yet support that
@@ -568,10 +540,6 @@ Run the isolated component gates with the same fixed-clock settings:
     luncosim test --scene twins/astrobotic-griffin-1/tests/griffin_propulsion_requirements.usda --verification GriffinPropulsionRequirements::Verify_GriffinPropulsionRequirements --verdict-channel GRIFFIN_PROPULSION_REQUIREMENTS --max-ticks 120 --tick-hz 60 --threads 1 --jitter 0
     luncosim test --scene twins/astrobotic-griffin-1/tests/griffin_tank_requirements.usda --verification GriffinTankRequirements::Verify_GriffinTankRequirements --verdict-channel GRIFFIN_TANK_REQUIREMENTS --max-ticks 120 --tick-hz 60 --threads 1 --jitter 0
     luncosim test --scene twins/astrobotic-griffin-1/tests/griffin_solar_requirements.usda --verification GriffinSolarRequirements::Verify_GriffinSolarRequirements --verdict-channel GRIFFIN_SOLAR_REQUIREMENTS --max-ticks 120 --tick-hz 60 --threads 1 --jitter 0
-    luncosim test --scene twins/astrobotic-griffin-1/tests/flip_requirements.usda --verification FlipRequirements::Verify_FLIPComponentRequirements --verdict-channel FLIP_REQUIREMENTS --max-ticks 120 --tick-hz 60 --threads 1 --jitter 0
-    luncosim test --scene twins/astrobotic-griffin-1/tests/flip_chassis_requirements.usda --verification FlipChassisRequirements::Verify_FLIPChassisRequirements --verdict-channel FLIP_CHASSIS_REQUIREMENTS --max-ticks 120 --tick-hz 60 --threads 1 --jitter 0
-    luncosim test --scene twins/astrobotic-griffin-1/tests/flip_wheel_requirements.usda --verification FlipWheelRequirements::Verify_FLIPWheelRequirements --verdict-channel FLIP_WHEEL_REQUIREMENTS --max-ticks 120 --tick-hz 60 --threads 1 --jitter 0
-    luncosim test --scene twins/astrobotic-griffin-1/tests/flip_sensor_power_requirements.usda --verification FlipSensorPowerRequirements::Verify_FLIPSensorPowerRequirements --verdict-channel FLIP_SENSOR_POWER_REQUIREMENTS --max-ticks 120 --tick-hz 60 --threads 1 --jitter 0
 
 The fixtures deliberately load one vehicle at a time, while each registered
 observer scopes its checks to one component. A component gate is not replaced
@@ -629,10 +597,9 @@ to be present before submission. The live Editor remains open; after each
 small command is acknowledged, query the same document generation, inspect the
 focused preview, and run the owning component gate. The aggregate
 `griffin_flip_visual.rhai` gate verifies the canonical Griffin and FLIP vehicle
-references after component edits. Wheel FWW-006 checks the shared suspension
-component's type, metric offset/scale, render purpose, and disabled collision.
-FLIP wheel stations and their component visuals live in `vehicles/flip.usda`;
-the typed station identities and dimensions come from FlipRover SysML.
+references after component edits. FLIP wheel stations live in
+`vehicles/flip.usda`; the typed station identities and dimensions come from
+FlipRover SysML.
 
 Assembly identities are read from typed SysML enumerations (`landingLegInstances`,
 `tankInstances`, `solarArrayInstances`, and

@@ -1,6 +1,6 @@
 # CAD FLIP runtime acceptance — 2026-10-26
 
-The active Griffin surface-operations and visual scenes use `vehicles/flip_v5.usda`.
+The active Griffin surface-operations and visual scenes use `vehicles/flip.usda`.
 Its CAD meshes and source mechanical topology are preserved. The vehicle selects
 the shipped physical drivetrain and finite battery variants, references the
 existing FLIP thermal subassembly, and mounts a photovoltaic electrical component

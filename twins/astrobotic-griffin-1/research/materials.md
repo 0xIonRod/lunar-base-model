@@ -12,8 +12,7 @@ photographic appearance and renderer assumptions. A material's appearance does
 not establish its composition or qualified mechanical/thermal properties.
 
 The typed catalogue is `requirements/griffin_material_catalog.sysml`. Existing
-wheel selections remain in `flip_airless_wheel_requirements.sysml` and are
-referenced by the catalogue. Grade and qualified-property availability flags
+FLIP wheel selections are part of the catalogue. Grade and qualified-property availability flags
 remain false where the public sources do not release those data. No density,
 strength, temperature-dependent modulus, solar absorptance or IR emittance is
 invented for this visual pass. Units and operating ranges belong beside such

@@ -113,7 +113,7 @@ package GriffinPresentationStudy {
         attribute DarkHousingGrain : Real = 0.025;
         attribute DarkHousingScale : Real = 100;
         attribute DarkHousingBrush : Real = 2;
-        // Muted ochre yellow selected for the active CAD FLIP v5 outer tread.
+        // Muted ochre yellow selected for the FLIP outer tread.
         // Presentation study only; no physical material or contact-property change.
         attribute TreadColor : Real[3] = (0.12, 0.09, 0.035);
         attribute TreadMetallic : Real = 0.0;

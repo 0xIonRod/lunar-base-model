@@ -9,7 +9,7 @@ package FlipCadRequirements {
         https://www.hou.usra.edu/meetings/lpsc2026/pdf/1874.pdf .
         Side hinge orientation: official rendering
         https://www.astrolab.space/wp-content/uploads/2025/06/Picture1-1.jpg .
-        30 kg is historical payload capacity, not measured CAD mass.
+        30 kg is the published payload capacity, not measured CAD mass.
         Actual mass, component masses, center of mass, inertia and dynamics TBD. */
         attribute millimetresPerMetre : Real = 1000.0;
         attribute wheelCount : Integer = 4;
@@ -38,8 +38,7 @@ package FlipCadRequirements {
         attribute panelHingeRotationZDeg : Real = 90.0;
         attribute panelSolarRotationSign : Real = -1.0;
         attribute launchMassConstraintKg : Real = 480.0;
-        attribute legacyRuntimeMassKg : Real = 450.0;
-        attribute historicalPayloadCapacityKg : Real = 30.0;
+        attribute payloadCapacityKg : Real = 30.0;
         attribute gapToleranceMm : Real = 0.01;
         attribute penetrationToleranceMm3 : Real = 1.0;
         attribute frame : String = "right-handed mm; X lateral; Y longitudinal; front -Y; Z up";
@@ -97,7 +96,7 @@ package FlipCadRequirements {
     requirement <'FR-009'> fr009 : FR009 { subject redefines model = cadStudy; }
     requirement def FR010 {
         subject model : CadStudy;
-        doc /* Mass records shall distinguish the source launch constraint, unknown actual CAD mass and separate legacy simulation mass. No physical mass compliance is claimed. Verification allocation: ReviewProvenance. */
+        doc /* Mass records shall distinguish the source launch constraint, unknown actual CAD mass and the simulation mass owned by FlipRequirements::FlipRover. No physical mass compliance is claimed. Verification allocation: ReviewProvenance. */
     }
     requirement <'FR-010'> fr010 : FR010 { subject redefines model = cadStudy; }
     requirement def FR011 {

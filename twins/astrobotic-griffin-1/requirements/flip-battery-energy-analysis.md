@@ -75,14 +75,6 @@ complete discharge/recharge/shunt cycle closes within 1.77e-7 J; connected
 motor regeneration closes within 3.70e-11 J. The native solver tolerance is
 1e-9; the gate's energy allowance is 1 microjoule plus 1e-7 of initial energy.
 
-For reproduction from `tutorials`:
-
-```sh
-python3 scripts/api/test_battery_energy.py --port 4291 --output /tmp/battery-energy \
-  --scene /home/rod/Documents/models/lunar-base-model/twins/astrobotic-griffin-1/tests/flip_sensor_power_requirements.usda \
-  --battery-path /World/FLIP/Battery
-```
-
 Hardware validation remains open until pack-level data supplies the missing
-operating conditions and curve. FSP-007 remains explicitly a source-configuration
-check; its SysML status alone must not be presented as hardware energy qualification.
+operating conditions and curve. The 6.22 kWh value in `FlipRequirements::FlipRover` is a source
+configuration, not hardware energy qualification.

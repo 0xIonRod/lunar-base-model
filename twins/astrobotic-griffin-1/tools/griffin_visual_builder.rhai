@@ -262,42 +262,6 @@ fn griffin_bus_frame_finish_plan(doc, edit_target, root) {
     #{ok:true,ops:ops}
 }
 
-fn flip_chassis_size_plan(doc, edit_target, root) {
-    let model=sysml_requirements::model();
-    let prefix="FlipRequirements::FlipRover::";
-    let x=f64_from(model.value(prefix+"chassisLengthM"));
-    let y=f64_from(model.value(prefix+"chassisHeightM"));
-    let z=f64_from(model.value(prefix+"chassisWidthM"));
-    let ex=f64_from(model.value(prefix+"equipmentBoxDepthM"));
-    let ey=f64_from(model.value(prefix+"equipmentBoxHeightM"));
-    let ez=f64_from(model.value(prefix+"equipmentBoxWidthM"));
-    let cy=f64_from(model.value(prefix+"equipmentBoxCenterYM"));
-    let dx=f64_from(model.value(prefix+"payloadDeckDepthM"));
-    let dy=f64_from(model.value(prefix+"payloadDeckThicknessM"));
-    let dz=f64_from(model.value(prefix+"payloadDeckWidthM"));
-    let dc=f64_from(model.value(prefix+"payloadDeckCenterYM"));
-    if x==() || y==() || z==() || ex==() || ey==() || ez==() || cy==()
-        || dx==() || dy==() || dz==() || dc==() {return support::plan_error("griffin_visual_component_assembly", "FLIP chassis source incomplete");}
-    let ops=[];
-    let details=model.value("FlipChassisRequirements::FlipChassisComponent::detailDimensions");
-    let centers=model.value("FlipChassisRequirements::FlipChassisComponent::detailCenters");
-    if !array_is(details) || !array_is(centers) || details.len()!=2 || centers.len()!=2 {
-        return support::plan_error("griffin_visual_component_assembly", "FLIP bumper/service-panel typed datums missing");
-    }
-    let specs=[#{name:"LowerFrame",size:[x,y,z],center:[0.0,0.0,0.0]},
-        #{name:"WhiteEquipmentBox",size:[ex,ey,ez],center:[0.0,cy,0.0]},
-        #{name:"PayloadDeck",size:[dx,dy,dz],center:[0.0,dc,0.0]},
-        #{name:"FrontBumper",size:vec3_array(details[0]),center:vec3_array(centers[0])},
-        #{name:"ServicePanel",size:vec3_array(details[1]),center:vec3_array(centers[1])}];
-    for spec in specs {
-        let path=root+"/"+spec.name;
-        let record=support::component_query(doc,path);
-        if !record.ok || record.type_name!="Cube" {return support::plan_error("griffin_visual_component_assembly", path+": expected existing chassis Cube");}
-        for op in _resize_cube_ops(edit_target,path,spec.size,spec.center,2.0) {ops.push(op);}
-    }
-    #{ok:true,ops:ops}
-}
-
 // The orbit focus follows the source payload-interface datum; it does not
 // change the vehicle's control owner or physical root.
 fn griffin_camera_focus_plan(doc, edit_target, root) {
@@ -306,51 +270,6 @@ fn griffin_camera_focus_plan(doc, edit_target, root) {
     if height==() || !controls.ok {return support::plan_error("griffin_visual_component_assembly", "Griffin camera source or control surface missing");}
     #{ok:true,ops:[#{SetAttribute:#{edit_target:edit_target,path:root+"/Controls",
         name:"lunco:cameraFollowHeight",type_name:"double",value:height.to_string()}}]}
-}
-
-fn flip_vehicle_size_plan(doc, edit_target, root) {
-    let names=griffin_spec::rover_wheel_station_names();
-    let xs=griffin_spec::rover_wheel_station_x();
-    let ys=griffin_spec::rover_wheel_station_y();
-    let zs=griffin_spec::rover_wheel_station_z();
-    if names.len()!=4 || xs.len()!=4 || ys.len()!=4 || zs.len()!=4 {return support::plan_error("griffin_visual_component_assembly", "FLIP station source incomplete");}
-    let width=griffin_spec::_sysml_attribute("wheelWidthM");
-    let radius=griffin_spec::rover_wheel_radius_m();
-    let rest=griffin_spec::_sysml_attribute("suspensionRestLengthM");
-    if width==() || radius==() || rest==() || width<=0.0 || radius<=0.0 || rest<=0.0 {
-        return support::plan_error("griffin_visual_component_assembly", "FLIP wheel dimensions are incomplete");
-    }
-    let ops=[];
-    for i in 0..names.len() {
-        let carrier=root+"/Suspension_"+names[i];
-        let wheel=carrier+"/Wheel_"+names[i];
-        let record=support::component_query(doc,wheel);
-        if !record.ok || record.type_name!="Cylinder" {return support::plan_error("griffin_visual_component_assembly", wheel+": wheel Cylinder missing");}
-        ops.push(#{SetTranslate:#{edit_target:edit_target,path:carrier,value:[xs[i],ys[i],zs[i]]}});
-        for a in [#{name:"axis",type_name:"token",value:"\"Z\""},
-            #{name:"radius",type_name:"double",value:radius.to_string()},
-            #{name:"physxVehicleWheel:radius",type_name:"float",value:radius.to_string()},
-            #{name:"height",type_name:"double",value:width.to_string()},
-            #{name:"physxVehicleWheel:width",type_name:"float",value:width.to_string()},
-            #{name:"lunco:suspension:restLength",type_name:"float",value:rest.to_string()}] {
-            ops.push(#{SetAttribute:#{edit_target:edit_target,path:wheel,name:a.name,type_name:a.type_name,value:a.value}});
-        }
-        // Shared suspension arm is +X in its component; point it inboard
-        // along the revised Z lateral axis, preserving the reusable component.
-        ops.push(#{SetRotate:#{edit_target:edit_target,path:carrier+"/Visual",value:[0.0,if zs[i]<0.0 {-90.0}else{90.0},0.0]}});
-        ops.push(#{SetAttribute:#{edit_target:edit_target,path:carrier+"/Visual",name:"xformOpOrder",type_name:"token[]",value:"[\"xformOp:rotateXYZ\"]"}});
-    }
-    let offset=griffin_spec::_sysml_attribute("forwardYawOffsetRad");
-    if offset==() {return support::plan_error("griffin_visual_component_assembly", "FLIP travel heading source missing");}
-    ops.push(#{SetAttribute:#{edit_target:edit_target,path:root+"/Drivetrain",
-        name:"parameters:forward_yaw_offset",type_name:"double",value:offset.to_string()}});
-    let surface = flip_wheel_surface_plan(doc, edit_target, root);
-    if !surface.ok { return surface; }
-    for op in surface.ops { ops.push(op); }
-    let solar=sysml_requirements::model().value("FlipRequirements::FlipRover::solarArrayMount");
-    if solar.len()!=3 {return support::plan_error("griffin_visual_component_assembly", "FLIP solar mount incomplete");}
-    ops.push(#{SetTranslate:#{edit_target:edit_target,path:root+"/SolarArray",value:solar}});
-    #{ok:true,ops:ops}
 }
 
 fn remove_legacy_semantic_string_ops(doc, edit_target, path) {
@@ -749,7 +668,8 @@ fn apply_isolated_griffin_component(doc, edit_target, root, task, parent_gen) {
 // proxy. Keep the perimeter open and support the two source wheel tracks.
 fn _griffin_payload_frame_geometry(model, width, depth, thickness) {
     let profile = _griffin_model_value(model, "outerBodyProfileCoordinates");
-    let wheel_z = _griffin_model_number_list(model, "wheelStationZ");
+    // FLIP's lateral wheel stations (X) place its two tracks across the deck.
+    let wheel_z = _griffin_model_number_list(model, "wheelStationX");
     let track_width = f64_from(model.value("GriffinVisualConfigurationRequirements::GriffinVisualConfiguration::payloadDeckTrackWidthM"));
     if profile == () || profile.len() != 8 || wheel_z.len() != 4
         || track_width == () || track_width <= 0.0 || thickness <= 0.0
@@ -2541,135 +2461,6 @@ fn _native_vec3_axis(value, axis) {
     ()
 }
 
-// Read the payload deck mesh and both linked assembly roots back from the
-// composed Editor document. The check measures tire-to-deck contact and the
-// wheel footprint from SysML wheel stations, so a matching scene transform
-// alone cannot pass when the adapter geometry or source wheel envelope drifts.
-fn flip_payload_interface_observation(doc, root) {
-    if doc == () || !support::absolute_root(root) {
-        return #{ok: false, state: "invalid", error: "payload observation requires a document and absolute scene root"};
-    }
-    let source = sysml_requirements::source();
-    let adapter = assembly_builder::composed_query(doc, #{
-        path: root + "/Griffin1/Bus/RoverPayloadDeck", children: false,
-        attrs: ["points", "xformOp:translate"]});
-    let bus = assembly_builder::composed_query(doc, #{
-        path: root + "/Griffin1/Bus", children: false,
-        attrs: ["xformOp:translate"]});
-    let lander = assembly_builder::composed_query(doc, #{
-        path: root + "/Griffin1", children: false,
-        attrs: ["xformOp:translate"]});
-    let rover = assembly_builder::composed_query(doc, #{
-        path: root + "/FLIP", children: false,
-        attrs: ["xformOp:translate"]});
-    if !support::query_ok(adapter) || adapter.type_name != "Mesh" || adapter.attrs == ()
-        || !support::query_ok(bus) || bus.attrs == () || !support::query_ok(lander) || lander.attrs == ()
-        || !support::query_ok(rover) || rover.attrs == () {
-        return #{ok: false, state: "unavailable", error: "composed payload adapter or linked vehicle transforms are unavailable"};
-    }
-    let points = adapter.attrs["points"];
-    let adapter_t = adapter.attrs["xformOp:translate"];
-    let bus_t = bus.attrs["xformOp:translate"];
-    let lander_t = lander.attrs["xformOp:translate"];
-    let rover_t = rover.attrs["xformOp:translate"];
-    if points == () || points.len() < 8 || adapter_t == () || bus_t == ()
-        || lander_t == () || rover_t == () {
-        return #{ok: false, state: "unavailable", error: "adapter mesh or composed translations are incomplete"};
-    }
-    let min_x = 1.0e30;
-    let max_x = -1.0e30;
-    let min_y = 1.0e30;
-    let max_y = -1.0e30;
-    let min_z = 1.0e30;
-    let max_z = -1.0e30;
-    for point in points {
-        let x = _native_vec3_axis(point, 0);
-        let y = _native_vec3_axis(point, 1);
-        let z = _native_vec3_axis(point, 2);
-        if x == () || y == () || z == () {
-            return #{ok: false, state: "unavailable", error: "adapter mesh points are not native 3D vectors"};
-        }
-        if x < min_x { min_x = x; }
-        if x > max_x { max_x = x; }
-        if y < min_y { min_y = y; }
-        if y > max_y { max_y = y; }
-        if z < min_z { min_z = z; }
-        if z > max_z { max_z = z; }
-    }
-    let wheel_x = griffin_spec::rover_wheel_station_x();
-    let wheel_y = griffin_spec::rover_wheel_station_y();
-    let wheel_z = griffin_spec::rover_wheel_station_z();
-    let radius = griffin_spec::rover_wheel_radius_m();
-    let width = griffin_spec::rover_wheel_width_m();
-    let tolerance = sysml_requirements::number(source,
-        griffin_spec::qualified_attribute_name("geometryVerificationToleranceM"));
-    if wheel_x.len() != 4 || wheel_y.len() != 4 || wheel_z.len() != 4
-        || radius == () || width == () || tolerance == () {
-        return #{ok: false, state: "invalid", error: "FLIP wheel geometry or shared tolerance is missing from SysML"};
-    }
-    let minimum_wheel_y = wheel_y[0];
-    for index in 1..wheel_y.len() {
-        if wheel_y[index] < minimum_wheel_y { minimum_wheel_y = wheel_y[index]; }
-    }
-    let adapter_top = _native_vec3_axis(lander_t, 1)
-        + _native_vec3_axis(bus_t, 1) + _native_vec3_axis(adapter_t, 1) + max_y;
-    let wheel_bottom = _native_vec3_axis(rover_t, 1) + minimum_wheel_y - radius;
-    let vertical_error = wheel_bottom - adapter_top;
-    let deck_center_x = _native_vec3_axis(lander_t, 0)
-        + _native_vec3_axis(bus_t, 0) + _native_vec3_axis(adapter_t, 0);
-    let deck_center_z = _native_vec3_axis(lander_t, 2)
-        + _native_vec3_axis(bus_t, 2) + _native_vec3_axis(adapter_t, 2);
-    let deck_min_x = deck_center_x + min_x;
-    let deck_max_x = deck_center_x + max_x;
-    let deck_min_z = deck_center_z + min_z;
-    let deck_max_z = deck_center_z + max_z;
-    let rover_x = _native_vec3_axis(rover_t, 0);
-    let rover_z = _native_vec3_axis(rover_t, 2);
-    let footprint_fits = true;
-    for index in 0..4 {
-        if rover_x + wheel_x[index] - radius < deck_min_x - tolerance
-            || rover_x + wheel_x[index] + radius > deck_max_x + tolerance
-            || rover_z + wheel_z[index] - width / 2.0 < deck_min_z - tolerance
-            || rover_z + wheel_z[index] + width / 2.0 > deck_max_z + tolerance {
-            footprint_fits = false;
-        }
-    }
-    #{ok: true, state: if vertical_error.abs() <= tolerance && footprint_fits { "pass" } else { "fail" },
-      path: root + "/Griffin1/Bus/RoverPayloadDeck", tire_bottom_y_m: wheel_bottom,
-      adapter_top_y_m: adapter_top, vertical_error_m: vertical_error,
-      adapter_bounds_x_m: [deck_min_x, deck_max_x],
-      adapter_bounds_z_m: [deck_min_z, deck_max_z],
-      wheel_footprint_fits: footprint_fits, tolerance_m: tolerance}
-}
-
-// Seat the source-sized tires on the source-owned adapter, including the
-// fixed dock's rover-side datum. This keeps radius changes out of scene literals.
-fn hosted_flip_interface_plan(doc, edit_target, lander, rover, joint) {
-    let l=assembly_builder::composed_query(doc,#{path:lander,attrs:["xformOp:translate"]});
-    let r=assembly_builder::composed_query(doc,#{path:rover,attrs:["xformOp:translate"]});
-    let dimensions=sysml_requirements::model().value("GriffinVisualConfigurationRequirements::GriffinVisualConfiguration::payloadAdapterDimensions");
-    let y=griffin_spec::_sysml_attribute("payloadAdapterCenterYM");
-    let ys=griffin_spec::rover_wheel_station_y();let radius=griffin_spec::rover_wheel_radius_m();
-    if !support::query_ok(l) || !support::query_ok(r) || !vec3_is_native(dimensions) || y==() || ys.len()!=4 || radius==() {
-        return support::plan_error("griffin_visual_component_assembly", "hosted FLIP interface datums unavailable");
-    }
-    let lt=l.attrs["xformOp:translate"];let rt=r.attrs["xformOp:translate"];
-    if !array_is(lt) || !array_is(rt) || lt.len()!=3 || rt.len()!=3 || lt[0]!=rt[0] || lt[2]!=rt[2] {
-        return support::plan_error("griffin_visual_component_assembly", "hosted FLIP roots must share their horizontal station");
-    }
-    let lowest=ys[0];for v in ys {lowest=min(lowest,v);}
-    let deck=y+dimensions.y/2.0;let bottom=lowest-radius;
-    let ops=[#{SetTranslate:#{edit_target:edit_target,path:rover,value:[rt[0],lt[1]+deck-bottom,rt[2]]}}];
-    if joint!="" {
-        let j=support::component_query(doc,joint);
-        if !j.ok || j.type_name!="PhysicsFixedJoint" {return support::plan_error("griffin_visual_component_assembly", "hosted FLIP dock unavailable");}
-        for a in [#{name:"physics:localPos0",v:[0.0,deck,0.0]},#{name:"physics:localPos1",v:[0.0,bottom,0.0]}] {
-            ops.push(#{SetAttribute:#{edit_target:edit_target,path:joint,name:a.name,type_name:"point3f",value:assembly_edit::tuple3_literal(a.v)}});
-        }
-    }
-    #{ok:true,ops:ops}
-}
-
 // Update the eight assembly-owned corner posts in-place. These posts are not
 // part of the replaceable bus asset: they are visual-review detail geometry
 // authored in the vehicle document, so their metric contract must be applied
@@ -4208,24 +3999,6 @@ fn griffin_payload_installation_plan(doc, edit_target, root) {
     frame
 }
 
-// The shared wheel projector owns the render child and its animated pose.
-// Keep one authored cylinder per station, rather than a second tire subtree.
-fn flip_wheel_surface_plan(doc, edit_target, root) {
-    let names = griffin_spec::rover_wheel_station_names();
-    if names.len() != 4 { return support::plan_error("griffin_visual_component_assembly", "FLIP requires four typed wheel stations"); }
-    let ops = [];
-    for name in names {
-        let path = root + "/Suspension_" + name + "/Wheel_" + name;
-        let wheel = support::component_query(doc, path);
-        if !wheel.ok || wheel.type_name != "Cylinder" { return support::plan_error("griffin_visual_component_assembly", path + ": wheel Cylinder missing"); }
-        let visual = support::component_query(doc, path + "/Visual");
-        if visual.ok { ops.push(#{RemovePrim: #{edit_target:edit_target,path:path+"/Visual"}}); }
-        ops.push(#{SetAttribute: #{edit_target:edit_target,path:path,name:"purpose",
-            type_name:"token",value:"\"default\""}});
-    }
-    #{ok:true, ops:ops}
-}
-
 // One standard material network can bind several members of a component.
 // Appearance has no physics authority; preserve existing schemas on each prim.
 fn griffin_surface_material_plan(doc, edit_target, root, name, paths, color, metallic, roughness) {
@@ -4262,45 +4035,6 @@ fn griffin_surface_material_plan(doc, edit_target, root, name, paths, color, met
         ops.push(#{SetRelationship:#{edit_target:edit_target,path:path,name:"material:binding",targets:[mat]}});
     }
     #{ok:true,ops:ops}
-}
-
-// FLIP owns its component finishes; the renderer consumes standard USD
-// materials. Geometry, collision, mass and thermal parameters remain separate.
-fn flip_chassis_finish_plan(doc, edit_target, root) {
-    let model=sysml_requirements::model();
-    let own="FlipChassisRequirements::FlipChassisComponent::";
-    let source=sysml_requirements::source_with_attributes([own+"usdPath",own+"childNames",own+"appearanceRoles"]);
-    let owner=sysml_requirements::attribute(source,own+"usdPath").record.owner_handle;
-    let silver=sysml_requirements::vector_from_reference(source,owner,"metalDisplayColor");
-    if !silver.ok {return support::plan_error("griffin_visual_component_assembly", silver.error);}
-    let ops=[];
-    let looks_planned=false;
-    let members=sysml_requirement_checks::source_enum_identifiers(source,own+"childNames");
-    let roles=sysml_requirement_checks::source_enum_identifiers(source,own+"appearanceRoles");
-    if members.is_empty() || members.len()!=roles.len() {return support::plan_error("griffin_visual_component_assembly", "FLIP appearance role/member counts disagree");}
-    for role in roles {if role!="Metal" && role!="Enclosure" {return support::plan_error("griffin_visual_component_assembly", "Unknown FLIP finish role: "+role);}}
-    for prefix in ["metal","enclosure"] {
-        let material_name=model.value(own+prefix+"MaterialName");
-        if !sysml_enum_is(material_name) {return support::plan_error("griffin_visual_component_assembly", "FLIP material identity is unavailable");}
-        let selected=[];
-        for index in 0..members.len() {if roles[index].to_lower()==prefix {selected.push(members[index]);}}
-        let profile=#{name:material_name.literal,prefix:prefix,members:selected};
-        let color=if profile.prefix=="metal" {silver.value} else {model.value(own+profile.prefix+"DisplayColor")};
-        let metallic=support::source_number(model,own+profile.prefix+"Metallic");
-        let roughness=support::source_number(model,own+profile.prefix+"Roughness");
-        if color==() || metallic==() || roughness==() {return support::plan_error("griffin_visual_component_assembly", "FLIP finish source unavailable");}
-        let paths=[];for member in profile.members {paths.push(root+"/"+member);}
-        let plan=griffin_surface_material_plan(doc,edit_target,root,profile.name,paths,color,metallic,roughness);
-        if !plan.ok {return plan;}
-        for op in plan.ops {
-            if op.AddPrim!=() && op.AddPrim.parent_path==root && op.AddPrim.name=="Looks" {
-                if looks_planned {continue;}
-                looks_planned=true;
-            }
-            ops.push(op);
-        }
-    }
-    #{ok:true,doc_id:doc,source_revision:model.source_revision,ops:ops}
 }
 
 

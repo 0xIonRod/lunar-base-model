@@ -1,4 +1,4 @@
-// Exercise the manual intent binding on the mission terrain and physical V5 rover.
+// Exercise the manual intent binding on the mission terrain and physical FLIP rover.
 import "lunco://scripting/tools/sysml_requirements" as source;
 const PACKAGE = "FlipMotionRequirements::";
 const TEST_KIND = "headless";

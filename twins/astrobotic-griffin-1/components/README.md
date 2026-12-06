@@ -8,8 +8,8 @@ fixture; this README describes the ownership rules without duplicating that
 registry.
 
 Griffin's visual pieces, body collision geometry, and reusable physical landing
-leg are separate component assets under `lander/`. FLIP's chassis, wheels,
-suspension, and solar hardware are under `rover/`. `vehicles/griffin_1.usda`
+leg are separate component assets under `lander/`. FLIP's CAD visual layers,
+controllers and imager payload are under `rover/flip/`. `vehicles/griffin_1.usda`
 and `vehicles/flip.usda` compose those component assets into their complete
 vehicle assemblies.
 
@@ -38,15 +38,6 @@ dimensions, and behavior.  A missing or cardinality-mismatched station list
 is a failed source check, not a default.  This makes a component fixture
 independently reviewable and prevents a combined lander/rover scene from
 masking a misplaced subassembly.
-
-The suspension module demonstrates the detached-subcomponent rule: the wheel
-assembly verifies only the reference identity, station placement and handed
-mirror; `flip_suspension_requirements.sysml` and its Rhai gate own the arm,
-knuckle, strut dimensions and render-only collision policy.  The same split is
-required for every reusable or articulated mission component.  The gate loads
-`components/rover/flip_suspension_visual.usda` from the SysML `componentAsset`
-datum through `assembly_builder::referenced_instance_plan` at runtime, using
-the document handle discovered from the active workspace.
 
 For a fast focused gate, run the fixture and its qualified verification from
 the `[[verification.cases]]` entry in `twin.toml`; all component gates use the

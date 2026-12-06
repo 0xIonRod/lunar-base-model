@@ -31,9 +31,9 @@ def main():
         return result['data']
 
     docs = command('ListOpenDocuments')['open_documents']
-    matches = [d for d in docs if d['title'] == 'flip_v5' and d['kind'] == 'usd']
+    matches = [d for d in docs if d['title'] == 'flip' and d['kind'] == 'usd']
     if len(matches) != 1:
-        raise RuntimeError('Open exactly one canonical flip_v5 document')
+        raise RuntimeError('Open exactly one canonical flip document')
     doc = matches[0]['doc_id']
 
     def read(path, names):

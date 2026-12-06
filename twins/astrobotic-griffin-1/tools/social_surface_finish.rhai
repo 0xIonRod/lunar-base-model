@@ -24,7 +24,7 @@ fn shader(ops,root,name,asset) {
 }
 fn materials_plan(doc) {
     let q=query("InspectUsdDocument",#{doc_id:doc,path:"/FLIP"});
-    if !q.prim.exists {throw("Open the canonical FLIP v5 vehicle");}
+    if !q.prim.exists {throw("Open the FLIP vehicle");}
     let root="/FLIP/PresentationLooks";
     if query("QueryUsdPrim",#{doc_id:doc,path:root,attrs:[]}).type_name!=() {throw("Presentation materials already exist; inspect before revising");}
     let ops=[add("/FLIP","PresentationLooks","Scope")];

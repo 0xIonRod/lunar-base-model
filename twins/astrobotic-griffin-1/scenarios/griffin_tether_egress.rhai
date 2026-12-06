@@ -142,7 +142,7 @@ fn geometry_rate(geometry,index) {
 
 fn rail_attitude(rover,exit_axis,config) {
     let up=world_up3(rover);
-    // The retained flip_v5 assembly uses native -Z travel and X wheel axles.
+    // FLIP uses native -Z travel and X wheel axles.
     let forward=qrot(world_rotation_quat(rover),vec3(0.0,0.0,-1.0));
     let horizontal=vec3(exit_axis[0],0.0,exit_axis[2]);
     horizontal=horizontal*(1.0/vlen(horizontal));

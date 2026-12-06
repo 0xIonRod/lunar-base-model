@@ -3,7 +3,7 @@
 ## Active simulator panel holding drive — 2026-11-04
 
 **Status: study proxy; native driving qualification pending.** The active
-`vehicles/flip_v5.usda` retains a separate 15 kg panel body and its named
+`vehicles/flip.usda` retains a separate 15 kg panel body and its named
 Z-axis revolute `PanelHinge`. Its torque-limited angular force drive now uses
 20 N·m/degree stiffness and 3.5 N·m·s/degree damping, retaining the 60 N·m cap,
 -90…0 degree travel and the existing slew-limited Modelica deployment controller.

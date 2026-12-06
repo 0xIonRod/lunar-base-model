@@ -19,8 +19,7 @@ It references the route scene and replaces its observer. Run the production gate
 ```
 
 See [CAD FLIP acceptance](../contracts/flip-cad-runtime-2026-10-26.md) for the
-active CAD rover. The [2026-10-23 receipt](../contracts/flip-runtime-2026-10-23.md)
-records the earlier proxy rover only.
+rover.
 
 [Motion acceptance](../contracts/flip-motion-runtime.md) defines the current
 test boundary. Qualify its negative case with an owned authoring session and
@@ -103,7 +102,7 @@ cargo test -p lunco-mobility --lib soil_tire::tests
 
 ## CAD FLIP v5 acceptance
 
-The operator route and motion fixtures now reference `vehicles/flip_v5.usda`.
+The operator route and motion fixtures now reference `vehicles/flip.usda`.
 Use `scenes/flip_cad_drive.usda` for interactive driving: it disables the test
 observer and starts the avatar near the rover in the terrain frame.
 

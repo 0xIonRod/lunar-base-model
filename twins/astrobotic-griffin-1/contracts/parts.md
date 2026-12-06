@@ -53,33 +53,15 @@ independently through the runtime authoring tools.
 | `components/lander/griffin_tank_visual.usda` | MLI tank and three bands | horizontal gold tank study; render-only |
 | `components/lander/griffin_solar_panel_visual.usda` | frame, cells, dividers, hinge, paired brackets, paired support links | shared render-only component referenced by the three independently placed panel roots |
 | `components/lander/griffin_engine_bell_visual.usda` | bell, throat, expanding-volume outer plume and hot core, and a per-nozzle point light | referenced by each of the seven engines; gas field, metric observation bounds, and light output are connected to the shared Modelica photometry result; all geometry is render-only |
-| `components/rover/flip_chassis_visual.usda` | lower frame, equipment box, bumper, payload deck, service panel | four structural shapes provide visible chassis geometry and wheel-filtered rigid-body collision; the decorative service panel explicitly disables collision |
 | Shared `lunco://components/mobility/wheel.usda` and selected tire | wheel cylinder, tire material and dynamics | one geometry source per station; the simulator transfers its mesh to a physics-driven runtime render child |
-| `components/rover/flip_sensor_mast_visual.usda` | mast post, sensor head, antenna | front sensor silhouette; render-only |
-| `components/rover/flip_solar_panel_visual.usda` | white backsheet, blue cells, fold hinge | rear collapsible-array proxy; render-only |
 
-`vehicles/flip.usda` is the only FLIP vehicle assembly. It composes the dynamic
-wheel and drivetrain model with the chassis, wheel, suspension, mast, and solar
-visual components. SysML owns wheel identities, station datums, and dimensions;
-the references keep repeated geometry in one component source.
+`vehicles/flip.usda` is the only FLIP vehicle assembly. It composes the CAD
+visual layers in `components/rover/flip/` over the catalogue skid rover's
+physical wheels, drivetrain and suspension. SysML owns wheel identities,
+station datums, and dimensions.
 
-FCC-006 binds two reusable standard USD materials to the five chassis shapes:
-`PaleEnclosure` is the equipment box's dielectric display finish;
-`ExposedMetal` uses the shared silver palette on the lower frame, bumper,
-deck and service panel. Astrolab's [FLIP reference page](https://www.astrolab.space/flip-rover/)
-informs the pale/silver distinction. Colors, metallic and roughness controls
-are display estimates; these bindings do not assign a structural alloy,
-coating stack or measured optical property. The component's geometry and
-collision representations are unchanged. See the [finish review](griffin-chassis-finish-2026-10-22.md).
-
-FLIP's battery uses the shared electrical-storage component, including its
-existing 50 kg study mass and 6.22 kWh nameplate allocation. FSP-009 owns an
-internal packaging study: a 1.684 × 0.20 × 1.36 m case centered at rover-local
-(0, 0.258, 0) m, leaving 50 mm horizontal margins and 98 mm vertical margins
-inside the equipment box. These are derived enclosure allocations, not
-released Astrolab battery dimensions. The visible case and collision shape
-share the explicit translate/scale order. The sensor/power fixture declares
-SI metres and Y-up so its composed bounds can verify the allocation directly.
+FLIP's battery uses the shared electrical-storage component with its 50 kg
+study mass and the 6.22 kWh nameplate from `FlipRequirements::FlipRover`.
 
 The dry feed-authoring gate is `tests/check_main_engine_authoring.rhai`.
 In a mounted Griffin Twin with its SysML source set ready, create an untitled USD

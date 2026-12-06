@@ -4,7 +4,7 @@ This change integrates the retained FLIP v5 CAD assembly with the latest
 `origin/main` model at `2b3c0a9`. It preserves the upstream four-track/twelve-
 hinge ramp mechanism, contact-validity policy and terrain-fitted route markers.
 
-The production surface-operations and visual scenes reference `vehicles/flip_v5.usda`.
+The production surface-operations and visual scenes reference `vehicles/flip.usda`.
 Four native wheel hinges, suspension sliders and the solar-panel hinge retain
 their CAD geometry and mechanical topology. The finite battery, moving-panel
 photovoltaic/environment probe, shared drivetrain/tire thermal network, operator

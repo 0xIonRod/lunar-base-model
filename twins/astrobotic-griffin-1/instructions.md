@@ -1,7 +1,7 @@
 # Griffin-1 Twin setup and verification
 
 The active study composes `vehicles/griffin_1.usda`, the CAD-based
-`vehicles/flip_v5.usda`, the NOBILE03 terrain, and the landing and restrained
+`vehicles/flip.usda`, the NOBILE03 terrain, and the landing and restrained
 FLIP deployment controllers. The exit tracks are fixed. DEPLOY FLIP starts
 balanced tether preload, adapter release, controlled descent and ground
 transfer; DISCONNECT TETHERS releases unloaded lines before manual drive.

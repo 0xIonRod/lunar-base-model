@@ -1,8 +1,5 @@
 # Griffin contract architecture
 
-The [interface and internal battery checkpoint](griffin-interface-validation-2026-10-22.md)
-records current mounted preflight and focused verification after the
-[integrated packaging correction](griffin-integrated-packaging-review.md).
 The [contact-model validity contract](griffin-contact-validity.md) records
 high-energy impact containment and its nominal-descent control against GR-040.
 The [CAD FLIP integration checkpoint](flip-cad-integration-2026-10-27.md)

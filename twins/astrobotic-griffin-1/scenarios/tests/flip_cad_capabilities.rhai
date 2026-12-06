@@ -1,4 +1,4 @@
-// CAD v5: native panel motion and finite electrical power, observed together.
+// FLIP: native panel motion and finite electrical power, observed together.
 const R="/Griffin1SurfaceOps/FLIP";
 fn simulation_dependencies(me,ctx) {
     let rover=find_path(R);let controller=find_path(R+"/SolarMechanism/Controller");

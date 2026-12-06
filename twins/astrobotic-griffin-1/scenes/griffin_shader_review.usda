@@ -136,7 +136,7 @@ def Xform "GriffinFlipVisual" (
         }
     }
     def Xform "FLIP" (
-        references = @twin:/vehicles/flip_v5.usda@</FLIP>
+        references = @twin:/vehicles/flip.usda@</FLIP>
     )
     {
         bool physics:rigidBodyEnabled = false
