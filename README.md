@@ -83,11 +83,18 @@ It rejects a mismatched or dirty engine and leaves evidence under
 `runs/qualification/`. It never builds LunCoSim, edits USD, or publishes a
 release. On a headless host, run the second command under `xvfb-run`.
 
-During development, `tools/run_verification.py` runs selected registered cases on
-any local LunCoSim build. With `--jitter` it can repeat them over several
-frame-timing seeds, and `--threads 0` uses the GUI's thread count:
+During development, `tools/run_verification.py` runs registered cases headless
+(no window, manual time stepping) on any local LunCoSim build. Name cases by
+scene stem, or pass `--all`. `--jobs N` runs N cases at once; each starts only
+when `--min-free-mb` (default 2500) of memory is free, since one run takes about
+2 GB. With `--jitter` it repeats cases over several frame-timing seeds, and
+`--threads 0` uses the GUI's thread count:
 
 ```sh
+python3 tools/run_verification.py --engine /path/to/lunco-sim \
+  --binary /path/to/luncosim griffin_tether_descent griffin_pilot_attitude
+python3 tools/run_verification.py --engine /path/to/lunco-sim \
+  --binary /path/to/luncosim --all --jobs 2
 python3 tools/run_verification.py --engine /path/to/lunco-sim \
   --binary /path/to/luncosim griffin_tether_descent --jitter 0.3 --seeds 1 2 3
 ```
