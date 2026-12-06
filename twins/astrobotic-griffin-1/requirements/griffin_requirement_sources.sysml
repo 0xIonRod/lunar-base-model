@@ -1025,10 +1025,6 @@ package GriffinRequirementSources {
         ref sources = (source_flip_cad_study);
     }
 
-    part evidence_fr_016 : RequirementEvidence {
-        ref targetRequirement = FlipCadRequirements::fr016;
-        ref sources = (source_flip_cad_study);
-    }
 
     part evidence_gll_010 : RequirementEvidence {
         ref targetRequirement = GriffinLandingLegRequirements::gll010;
@@ -1231,6 +1227,17 @@ package GriffinRequirementSources {
     part evidence_fmr_001 : RequirementEvidence {
         ref targetRequirement = FlipMotionRequirements::fmr001;
         ref sources = (source_flip_motion_study);
+    }
+
+    part source_flip_first_night_model : EvidenceSource {
+        doc /* Reduced post-egress thermal and power study; its limits are
+         * engineering assumptions for this comparison. */
+        attribute role : EvidenceSourceRole = "Reference";
+        attribute locator : SourceLocator = "twin:/models/FlipFirstNight.mo";
+    }
+    part evidence_fln_001 : RequirementEvidence {
+        ref targetRequirement = FlipFirstNightRequirements::recover;
+        ref sources = (source_flip_first_night_model);
     }
 
     part source_astrolab_flip_mobility : EvidenceSource {

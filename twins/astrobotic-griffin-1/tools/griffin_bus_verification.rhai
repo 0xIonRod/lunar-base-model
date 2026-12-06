@@ -239,49 +239,53 @@ fn _max_vertical_band_error(points, center_y, half_section) {
 
 /// Face and index facts of a collar mesh: its indices match its face
 /// sizes, every face has at least three vertices and every index exists.
+/// Sorted copies give the extremes natively, keeping the check within the
+/// script operation budget of the single-tick bus gate.
 fn _opening_mesh_facts(points, counts, indices) {
+    let sorted_counts = counts;
+    sorted_counts.sort();
+    let sorted_indices = indices;
+    sorted_indices.sort();
     let sum = 0;
-    let degenerate = 0;
-    for count in counts {
-        sum += count;
-        if count < 3 { degenerate += 1; }
-    }
-    let out_of_range = 0;
-    for index in indices {
-        if index < 0 || index >= points.len() { out_of_range += 1; }
-    }
+    for count in counts { sum += count; }
+    let degenerate = if sorted_counts.len() > 0 && sorted_counts[0] < 3 { 1 } else { 0 };
+    let out_of_range = if sorted_indices.len() > 0
+        && (sorted_indices[0] < 0 || sorted_indices[sorted_indices.len() - 1] >= points.len()) { 1 } else { 0 };
     #{index_count: indices.len(), count_sum: sum, degenerate: degenerate, out_of_range: out_of_range}
 }
 
-/// Bore of a collar about its tank station. Points nearer the bore than the
-/// mid-radius trace the bore circle; clipping only ever removes outer coverage.
-/// Returns the bore centre offset, the worst bore-radius error and how far any
-/// point lies beyond the outer radius; unknown values stay `()`.
-fn _opening_bore(points, station, inner_radius, outer_radius) {
-    let middle = 0.5 * (inner_radius + outer_radius);
+/// Bore of a collar about its tank station. The bore is a polygon of
+/// `segments` sides: its points lie between the edge-midpoint radius and the
+/// bore radius (clipping a shared overlap adds vertices along its edges), and
+/// no point may lie inside it. Clipping only ever removes outer coverage.
+/// Returns the bore centre offset from the extent of the bore points, how far
+/// the worst point intrudes into the bore (or the bore is missing points), and
+/// how far any point lies beyond the outer radius; unknown values stay `()`.
+fn _opening_bore(points, station, inner_radius, outer_radius, segments, tolerance) {
+    let edge_radius = inner_radius * cos(PI() / segments.to_float());
     let count = 0;
-    let sum_x = 0.0;
-    let sum_z = 0.0;
-    let radius_error = 0.0;
+    let min_x = 1.0e30; let max_x = -1.0e30;
+    let min_z = 1.0e30; let max_z = -1.0e30;
+    let intrusion = 0.0;
     let farthest = 0.0;
     for point in points {
         let dx = _point_component(point, 0) - station.x;
         let dz = _point_component(point, 2) - station.z;
         let radius = sqrt(dx * dx + dz * dz);
         farthest = _max_number(farthest, radius);
-        if radius < middle {
+        intrusion = _max_number(intrusion, edge_radius - radius);
+        if radius <= inner_radius + tolerance {
             count += 1;
-            sum_x += dx;
-            sum_z += dz;
-            radius_error = _max_number(radius_error, (radius - inner_radius).abs());
+            if dx < min_x { min_x = dx; } if dx > max_x { max_x = dx; }
+            if dz < min_z { min_z = dz; } if dz > max_z { max_z = dz; }
         }
     }
-    if count == 0 {
+    if count < segments {
         return #{center_error: (), radius_error: (), outer_overrun: ()};
     }
-    let cx = sum_x / count.to_float();
-    let cz = sum_z / count.to_float();
-    #{center_error: sqrt(cx * cx + cz * cz), radius_error: radius_error,
+    let cx = 0.5 * (min_x + max_x);
+    let cz = 0.5 * (min_z + max_z);
+    #{center_error: sqrt(cx * cx + cz * cz), radius_error: intrusion,
       outer_overrun: _max_number(0.0, farthest - outer_radius)}
 }
 
@@ -670,6 +674,7 @@ fn bus_checks(doc, source, bus_root) {
     let tanks = model.value(visual("tankStations"));
     let tank_names = _model_names(model, "tankInstances");
     let support_planes = model.value(visual("tankSupportPlanes"));
+    let segments = model.value(visual("tankSupportOpeningSegments"));
     let inner_radius = model.value(visual("tankSupportOpeningInnerRadiusM"));
     let outer_radius = model.value(visual("tankSupportOpeningOuterRadiusM"));
     let support_profile = model.value(visual("outerBodyProfileCoordinates"));
@@ -718,7 +723,7 @@ fn bus_checks(doc, source, bus_root) {
                 #{indexCount: mesh.index_count, faceVertexCountSum: mesh.count_sum,
                   degenerateFaceCount: mesh.degenerate, outOfRangeIndexCount: mesh.out_of_range},
                 "derived"));
-            let bore = _opening_bore(points, tanks[index], inner_radius, outer_radius);
+            let bore = _opening_bore(points, tanks[index], inner_radius, outer_radius, segments, geometry_tolerance);
             checks.push(_tolerance_constraint("GBC-011-opening-center-" + label,
                 "gbc011", bore.center_error, geometry_tolerance));
             checks.push(_tolerance_constraint("GBC-011-opening-radii-" + label,
@@ -784,7 +789,7 @@ fn bus_checks(doc, source, bus_root) {
     let finish_error=1.0;
     if _query_ok(surface) && surface.type_name=="Shader"
         && surface.attrs["info:implementationSource"]=="sourceAsset"
-        && surface.attrs["info:wesl:sourceAsset"]=="lunco://shaders/mli_foil.wesl"
+        && surface.attrs["info:wesl:sourceAsset"]=="twin:/shaders/thermal_blanket.wesl"
         && surface.attrs["info:id"]==() {
         finish_error=0.0;
         for input in griffin_spec::bus_foil_shader_inputs() {

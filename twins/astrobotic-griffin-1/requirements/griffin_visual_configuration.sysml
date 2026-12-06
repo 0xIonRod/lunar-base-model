@@ -120,9 +120,10 @@ package GriffinVisualConfigurationRequirements {
         attribute visualReviewLegDisplacementM : Real = 0.0;
         attribute visualReviewLegVelocityMps : Real = 0.0;
         // FLIP is mounted on the payload adapter. Its wheel bottoms (station
-        // -0.05 m minus 0.465 m tire radius) meet the adapter top at 2.12 m.
+        // -0.235 m minus 0.465 m tire radius) meet the adapter top 2.12 m above
+        // the Griffin station: 0.44 + 2.12 + 0.70 = 3.26 m.
         // This station is the one review-scene placement source.
-        attribute visualReviewFlipStation : Position = (0.0, 3.075, 0.0);
+        attribute visualReviewFlipStation : Position = (0.0, 3.26, 0.0);
 
         /* SIZE ESTIMATE; rationale and uncertainties are in
          * requirements/griffin-size-evidence.md. NASA MSS 2024, slide 8
@@ -160,9 +161,9 @@ package GriffinVisualConfigurationRequirements {
          * Display-only values are owned once by GriffinPresentationStudy. */
         attribute busFoilValleyColor : Real[3] = (.24, .27, .30);
         attribute busFoilCrinkleDensity : Real = 12.0;
-        attribute busFoilFacetContrast : Real = .62;
-        attribute busFoilSheen : Real = .80;
-        attribute busFoilAxialPatternScale : Real = .8;
+        attribute busFoilFacetContrast : Real = .16;
+        attribute busFoilSheen : Real = .62;
+        attribute busFoilAxialPatternScale : Real = 1.4;
         attribute bodyGroundClearanceM : Real = 0.20;
         attribute lowerSkirtDimensions : Dimensions = (4.30, 0.24, 4.30);
         attribute lowerSkirtCenter : Position = (0.0, -0.36, 0.0);
@@ -231,6 +232,15 @@ package GriffinVisualConfigurationRequirements {
         /* The current photographic presentation shares the typed insulation
          * palette with the bus. These are display estimates, not flight optics. */
 
+
+        /* Tank insulation blanket shared by the four tank components. Display
+         * estimates, not flight optics. */
+        attribute tankFoilBrightColor : Real[3] = (.76, .79, .82);
+        attribute tankFoilValleyColor : Real[3] = (.24, .27, .30);
+        attribute tankFoilCrinkleDensity : Real = 12.0;
+        attribute tankFoilFacetContrast : Real = .62;
+        attribute tankFoilSheen : Real = .8;
+        attribute tankFoilAxialPatternScale : Real = .8;
 
         /* Normalized (X, -Z) clipped-square octagon profile. CartesianVectorValue
          * remains a typed native Vec2 in the runtime bridge. The tank support

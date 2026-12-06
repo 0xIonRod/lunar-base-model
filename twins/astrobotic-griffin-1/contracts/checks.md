@@ -46,8 +46,4 @@ This index does not claim that a structural pass qualifies landing dynamics or
 FLIP egress. Those claims require their own current
 verification case and runtime evidence.
 
-The CAD FR-016 baseline is `freecad/flip_v3/audited_source.FCStd`; the SysML
-statement records its artifact hash.
-`compare_published.py` measures component and pose counts from the native
-comparison instead of printing assumed counts. External CAD evidence remains
-separate from the runnable Twin suite.
+External CAD evidence is separate from the runnable Twin suite.

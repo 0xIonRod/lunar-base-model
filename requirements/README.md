@@ -9,7 +9,7 @@ build requirements.
 
 - [FLIP Rover](flip-rover.md) — rover body, mobility, power, solar articulation,
   payload interface, and visual/engineering boundaries.
-- [Griffin Lander](griffin-lander.md) — lander structure, ramps, payload
+- [Griffin Lander](griffin-lander.md) — lander structure, egress tracks, payload
   adapter, deployment sequence, and flight-data boundaries.
 
 The executable Twin adds an explicit ownership record for every reusable
@@ -41,18 +41,13 @@ Any moving mounted part requires a separate rigid body plus an explicit named
 joint. Record the parent body, child body, joint type, axis, limits, stowed and
 deployed poses, actuator/lock behavior, and an acceptance check. A hierarchy or
 visual parent alone is not a physical attachment. This applies to the FLIP
-solar panel and Griffin ramps, and to future articulated parts.
+solar panel and to future articulated parts.
 
 ## Current implementation anchors
 
-- FreeCAD study macro: `freecad/FLIP_Rover.py`
+- CAD sources: [freecad/README.md](../freecad/README.md)
 - FLIP USD asset: `twins/astrobotic-griffin-1/vehicles/flip.usda`
 - Griffin USD asset: `twins/astrobotic-griffin-1/vehicles/griffin_1.usda`
 - Griffin surface sequence: `twins/astrobotic-griffin-1/scenes/griffin_1_surface_ops.usda`
 - Source records: `research/flip_rover.md` and
   `twins/astrobotic-griffin-1/research/griffin_1_assumptions.md`
-
-## Change log
-
-- 2026-09-01 — created the shared requirements index and initial FLIP/Griffin
-  creation records; added the user-provided FLIP visual as visual-only evidence.

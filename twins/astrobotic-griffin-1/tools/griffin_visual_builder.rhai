@@ -230,7 +230,7 @@ fn griffin_bus_finish_plan(doc, edit_target, root) {
         ops.push(#{RemoveAttribute:#{edit_target:edit_target,path:shader,name:name}});
     }
     for attr in [#{name:"info:implementationSource",kind:"token",value:"\"sourceAsset\""},
-        #{name:"info:wesl:sourceAsset",kind:"asset",value:"@lunco://shaders/mli_foil.wesl@"}] {
+        #{name:"info:wesl:sourceAsset",kind:"asset",value:"@twin:/shaders/thermal_blanket.wesl@"}] {
         ops.push(#{SetAttribute:#{edit_target:edit_target,path:shader,name:attr.name,type_name:attr.kind,value:attr.value}});
     }
     #{ok:true,ops:ops}

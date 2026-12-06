@@ -198,7 +198,18 @@ fn run_visual_review(batch_index) {
         checks.push(#{id: "GV-002-" + name + "-foil-material", component: "propellant_tanks",
             requirement: "gv002", verification: "Verify_GriffinVisualRequirements",
             kind: "relationship", path: root + "/Griffin1/" + name + "/MliTank",
-            rel: "material:binding", targets: [root + "/Griffin1/" + name + "/MliTank/Looks/MachinedAluminum"]});
+            rel: "material:binding", targets: [root + "/Griffin1/" + name + "/MliTank/Looks/TankInsulation"]});
+        for field in [#{input:"crinkle",source:"tankFoilCrinkleDensity"},
+                      #{input:"facet_depth",source:"tankFoilFacetContrast"},
+                      #{input:"sheen",source:"tankFoilSheen"},
+                      #{input:"v_scale",source:"tankFoilAxialPatternScale"}] {
+            checks.push(#{id:"GV-002-"+name+"-foil-"+field.input,component:"propellant_tanks",
+                requirement:"gv002",verification:"Verify_GriffinVisualRequirements",
+                kind:"attribute",path:root+"/Griffin1/"+name+"/MliTank/Looks/TankInsulation/Surface",
+                attr:"inputs:"+field.input,
+                expected_attr:"GriffinVisualConfigurationRequirements::GriffinVisualConfiguration::"+field.source,
+                tolerance:0.000001});
+        }
     }
     let solar_names = _sysml_list(source, "solarArrayInstances");
     let solar_member_names = sysml_requirement_checks::source_enum_identifiers(source,

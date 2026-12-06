@@ -1,6 +1,6 @@
-// Presentation study only: no measured optical/thermal flight properties.
-// Pure, generation-checked plan for the canonical reusable tank component.
-// Materials live beneath MliTank so the mechanical direct-child inventory stays intact.
+// Shared finish-authoring helpers: typed edit ops, presentation-study values
+// and standard materials. Presentation study only: no measured optical or
+// thermal flight properties.
 fn add(parent,name,kind) {
     #{AddPrim:#{edit_target:"@root@",parent_path:parent,name:name,type_name:kind,reference:(),reference_prim_path:()}}
 }
@@ -49,66 +49,4 @@ fn material(ops,root,name,color,metallic,roughness) {
     ops.push(attr(p+"/Surface","inputs:roughness","float",roughness));
     ops.push(#{SetConnection:#{edit_target:"@root@",path:p,name:"outputs:surface",type_name:"token",sources:[p+"/Surface.outputs:surface"]}});
     ops
-}
-fn plan(doc) {
-    let q=query("InspectUsdDocument",#{doc_id:doc,path:"/PropellantTank/MliTank"});
-    if !q.prim.exists {throw("Open the canonical PropellantTank component first");}
-    let existing=query("QueryUsdPrim",#{doc_id:doc,path:"/PropellantTank/MliTank/Looks",attrs:[]});
-    if existing.type_name!=(){throw("Tank finish is already authored; inspect before revising");}
-    let root="/PropellantTank/MliTank/Looks";
-    let foil=root+"/TankInsulation";
-    let ops=[add("/PropellantTank/MliTank","Looks","Scope"),add(root,"TankInsulation","Material"),add(foil,"Surface","Shader")];
-    ops.push(attr(foil+"/Surface","info:implementationSource","token","\"sourceAsset\""));
-    ops.push(attr(foil+"/Surface","info:wesl:sourceAsset","asset","@lunco://shaders/mli_foil.wesl@"));
-    ops.push(attr(foil+"/Surface","outputs:surface","token","\"\""));
-    ops.push(attr(foil+"/Surface","inputs:foil_color","color3f",color_text(study("insulationColor"))));
-    ops.push(attr(foil+"/Surface","inputs:shade_color","color3f",color_text(study("insulationShade"))));
-    ops.push(attr(foil+"/Surface","inputs:crinkle","float",study("insulationCrinkle").to_string()));
-    ops.push(attr(foil+"/Surface","inputs:facet_depth","float",study("insulationFoldDepth").to_string()));
-    ops.push(attr(foil+"/Surface","inputs:sheen","float",study("insulationSheen").to_string()));
-    ops.push(attr(foil+"/Surface","inputs:v_scale","float",study("insulationVerticalScale").to_string()));
-    ops.push(#{SetConnection:#{edit_target:"@root@",path:foil,name:"outputs:surface",type_name:"token",sources:[foil+"/Surface.outputs:surface"]}});
-    ops=study_material(ops,root,"RetentionMetal","retention");
-    ops=study_material(ops,root,"MachinedAluminum","aluminum");
-    ops=study_material(ops,root,"ValveMetal","valve");
-    ops.push(binding("/PropellantTank/MliTank",foil));
-    for name in ["TankBandA","TankBandB","TankBandC","TankShoulderTop","TankShoulderBottom"] {
-        ops.push(binding("/PropellantTank/"+name,root+"/RetentionMetal"));
-    }
-    for name in ["TankNeckTop","TankNeckBottom","TankCradle","TankSupportPost","TankCradlePad"] {
-        ops.push(binding("/PropellantTank/"+name,root+"/MachinedAluminum"));
-    }
-    for name in ["TankValveTop","TankValveBottom","TankValveCapTop","TankValveCapBottom","TankTransitionTop","TankTransitionBottom"] {
-        ops.push(binding("/PropellantTank/"+name,root+"/ValveMetal"));
-    }
-    #{ok:true,doc_id:doc,generation:q.generation,ops:ops,
-      scope:"Presentation study; geometry, collision, mass, interfaces and thermal parameters unchanged"}
-}
-
-// Readback gate: reuse the existing mechanical source, not another dimension table.
-fn check(doc) {
-    let m=sysml_requirements::model();
-    let owner="GriffinTankRequirements::GriffinPropellantTankAssembly::";
-    let measurements=[];
-    for item in [
-        ["MliTank","radius","bodyRadiusM"],
-        ["TankNeckTop","radius","neckRadiusM"],
-        ["TankNeckBottom","radius","neckRadiusM"],
-        ["TankValveTop","radius","valveRadiusM"],
-        ["TankValveBottom","radius","valveRadiusM"],
-        ["TankCradle","radius","cradleRadiusM"],
-        ["TankCradle","height","cradleHeightM"],
-        ["TankBandA","height","bandHeightM"],
-        ["TankBandB","height","bandHeightM"],
-        ["TankBandC","height","bandHeightM"]] {
-        let path="/PropellantTank/"+item[0];
-        let q=query("QueryUsdPrim",#{doc_id:doc,path:path,attrs:[item[1]],relationships:true});
-        let expected=m.value(owner+item[2]);
-        if q.attrs==() || q.attrs[item[1]]==() || expected==() {throw("Missing mechanical source or readback: "+path);}
-        if abs(q.attrs[item[1]]-expected)>0.000001 {throw("Mechanical datum changed: "+path);}
-        if q.relationships["material:binding"]==() || q.relationships["material:binding"].len()!=1 {throw("Missing finish binding: "+path);}
-        measurements.push(#{path:path,attribute:item[1],actual:q.attrs[item[1]],expected:expected});
-    }
-    #{ok:true,source_revision:m.source_revision,checks:measurements.len(),measurements:measurements,
-      scope:"Existing source-owned tank dimensions and new material bindings; no flight optical validation"}
 }
