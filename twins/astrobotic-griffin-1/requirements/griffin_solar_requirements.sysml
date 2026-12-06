@@ -132,7 +132,11 @@ package GriffinSolarRequirements {
     part def GriffinDescentSunPointingStudy {
         doc /* Operator-requested simulation acceptance for solar heading during descent. These are study limits, not supplier flight-GNC tolerances. Thrust-vector tilt, manual authority and native contact handoff retain priority. */
         attribute azimuthToleranceRad : Real = 0.08726646259971647;
-        attribute acquisitionTimeS : Real = 2.0;
+        // From the authored 172.483 deg start the heading error is about 1.38 rad.
+        // At the 377 N.m RCS yaw authority on about 7700 kg.m2, a rest-to-rest
+        // slew needs at least 2*sqrt(1.38/0.049) = 10.6 s; the controller keeps
+        // half that authority in reserve for braking, so allow 15 s.
+        attribute acquisitionTimeS : Real = 15.0;
         // Authored final-approach start yaw. It is deliberately not Sun-aligned at the
         // site epoch: the descent must acquire the Sun with its sun sensor.
         attribute initialYawDeg : Real = 172.483;
