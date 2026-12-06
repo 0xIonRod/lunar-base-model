@@ -980,6 +980,10 @@ package GriffinRampRequirements {
     requirement <'GRR-011'> grr011 : GRR011_PhysicalDeploymentLifecycle { subject ramp : GriffinEgressRamp; }
     requirement <'GRR-012'> grr012 : GRR012_PhysicalDeckTransition { subject ramp : GriffinEgressRamp; }
 
+    // The twelve-hinge installation is inactive in the vehicle since the
+    // compact egress tracks replaced it (contracts/griffin-compact-egress-2026-10-28.md),
+    // so no Twin case runs this verification. The general requirements lint
+    // still evaluates the ramp source constraints under it.
     verification def Verify_GriffinRampRequirements {
         subject ramp : GriffinEgressRamp;
         objective {
@@ -999,42 +1003,6 @@ package GriffinRampRequirements {
             verify grr015;
             verify grr016;
         }
-    }
-
-    verification def Verify_GriffinRampFlightStow {
-        doc /* Verifies the descent stow pose and upper-side rail placement independently of the still-unverified landing and rover-egress sequence. */
-        subject ramp : GriffinEgressRamp;
-        objective {
-            verify grr017;
-            verify grr018;
-            verify grr019;
-            verify grr020;
-        }
-    }
-
-    verification def Verify_GriffinRampPostLanding {
-        doc /* Production descent followed by measured root-clear, middle,
-         * opposite-toe and final root-lowering settlement, actual toe contact
-         * and deck-entry tire-corridor continuity. No pose overrides. */
-        subject ramp : GriffinEgressRamp;
-        verify grr017;
-    }
-
-    verification def Verify_GriffinRampToeContactRejection {
-        doc /* Shortened native toe stock must block release despite settled hinges. */
-        subject ramp : GriffinEgressRamp;
-        verify grr017;
-    }
-    verification def Verify_GriffinRampDeckContactRejection {
-        doc /* Lowered bridge stock must block release despite settled hinges. */
-        subject ramp : GriffinEgressRamp;
-        verify grr017;
-    }
-
-    verification def Verify_GriffinRampTouchdownGeometry {
-        doc /* Verifies source-owned physical-ramp deployment angles against the composed ramp hinge and mount data, then checks both mitered toe edges against the authored terrain plane at the touchdown reference height. This geometry check is separate from dynamic deployment and rover traversal. */
-        subject ramp : GriffinEgressRamp;
-        verify grr010;
     }
 
 }

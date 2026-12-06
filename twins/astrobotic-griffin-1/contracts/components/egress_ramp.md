@@ -64,12 +64,11 @@ commands. Automatic egress requires landed state, terrain-fitted targets and
 the source-owned hinge settlement dwell. Opening during flight is a mechanism
 pose, not terrain contact or traversable egress.
 
-The production Rhai observers are `griffin_ramp_requirements.rhai`,
-`griffin_ramp_flight_stow.rhai` and `griffin_ramp_touchdown_geometry.rhai` under
-`scenarios/tests/`. They read typed USD facts and bind SysML constraints.
-Their source-conformance, panel and leg checks have bounded coverage. Full
-folded-bundle clearance, deployment-path clearance, runtime landing and loaded
-rover traversal require their own passing evidence after a mechanism repair.
+This installation is inactive in the vehicle since the compact egress tracks
+replaced it on 2026-10-28 (see `contracts/griffin-compact-egress-2026-10-28.md`).
+Its verification cases were retired on 2026-12-06: their scenes looked for ramp
+banks that no longer compose. The requirements remain for the general
+requirements lint and the retained section components.
 
 The standalone `components/lander/griffin_ramp_visual.usda` remains a compact
 presentation asset. Integrated geometry comes from the reusable section and

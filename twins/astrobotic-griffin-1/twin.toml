@@ -110,30 +110,6 @@ script = "scenarios/tests/griffin_flip_visual.rhai"
 verdict_channel = "GRIFFIN_FLIP_VISUAL"
 
 [[verification.cases]]
-name = "GriffinRampRequirements::Verify_GriffinRampRequirements"
-scene = "tests/griffin_ramp_requirements.usda"
-script = "scenarios/tests/griffin_ramp_requirements.rhai"
-verdict_channel = "GRIFFIN_RAMP_REQUIREMENTS"
-
-[[verification.cases]]
-name = "GriffinRampRequirements::Verify_GriffinRampPostLanding"
-scene = "tests/griffin_ramp_postlanding.usda"
-script = "scenarios/tests/griffin_ramp_postlanding.rhai"
-verdict_channel = "GRIFFIN_RAMP_POSTLANDING"
-
-[[verification.cases]]
-name = "GriffinRampRequirements::Verify_GriffinRampFlightStow"
-scene = "tests/griffin_ramp_flight_stow.usda"
-script = "scenarios/tests/griffin_ramp_flight_stow.rhai"
-verdict_channel = "GRIFFIN_RAMP_FLIGHT_STOW"
-
-[[verification.cases]]
-name = "GriffinRampRequirements::Verify_GriffinRampTouchdownGeometry"
-scene = "tests/griffin_ramp_touchdown_geometry.usda"
-script = "scenarios/tests/griffin_ramp_touchdown_geometry.rhai"
-verdict_channel = "GRIFFIN_RAMP_TOUCHDOWN_GEOMETRY"
-
-[[verification.cases]]
 name = "GriffinLanderRequirements::Verify_GriffinLanderRequirements"
 scene = "tests/griffin_lander_requirements.usda"
 script = "scenarios/tests/griffin_lander_requirements.rhai"
@@ -296,24 +272,6 @@ script = "scenarios/tests/griffin_rover_leg_collision.rhai"
 verdict_channel = "GRIFFIN_ROVER_LEG_COLLISION"
 
 [[verification.cases]]
-name = "GriffinRampRequirements::Verify_GriffinRampToeContactRejection"
-scene = "tests/griffin_ramp_toe_gap.usda"
-script = "scenarios/tests/griffin_ramp_contact_rejection.rhai"
-verdict_channel = "GRIFFIN_RAMP_CONTACT_REJECTION"
-
-[[verification.cases]]
-name = "GriffinRampRequirements::Verify_GriffinRampDeckContactRejection"
-scene = "tests/griffin_ramp_deck_gap.usda"
-script = "scenarios/tests/griffin_ramp_contact_rejection.rhai"
-verdict_channel = "GRIFFIN_RAMP_CONTACT_REJECTION"
-
-[[verification.cases]]
-name = "GriffinFunctionalRequirements::Verify_GriffinProductionPayloadRelease"
-scene = "tests/griffin_flip_v5_payload_release.usda"
-script = "scenarios/tests/griffin_payload_release.rhai"
-verdict_channel = "GRIFFIN_PAYLOAD_RELEASE"
-
-[[verification.cases]]
 name = "GriffinWinchRequirements::Verify_GriffinWinchPower"
 scene = "tests/griffin_winch_power.usda"
 script = "scenarios/tests/griffin_winch_power.rhai"
@@ -365,12 +323,6 @@ usd_path = "/World/Griffin1"
 name = "griffin.solar"
 requirements = "requirements/griffin_solar_requirements.sysml"
 verification = "GriffinSolarRequirements::Verify_GriffinSolarRequirements"
-usd_path = "/World/Griffin1"
-
-[[components]]
-name = "griffin.egress_ramps"
-requirements = "requirements/griffin_ramp_requirements.sysml"
-verification = "GriffinRampRequirements::Verify_GriffinRampRequirements"
 usd_path = "/World/Griffin1"
 
 [[components]]

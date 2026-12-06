@@ -578,24 +578,24 @@ def Xform "FLIP" (
     }
     def Scope "Thermal" (
         prepend apiSchemas = ["CollectionAPI:components"]
-        doc = "Lumped drivetrain/hub/brake and wheel thermal banks; contact heat enters a passive wheel/ground conduction network. Capacities and conductances are explicit study assumptions, not calibrated FLIP data."
+        doc = "Lumped drivetrain/hub/brake and wheel thermal banks; contact heat enters a passive wheel/ground conduction network. Capacities, conductances and the 250 K radiator sink are explicit study assumptions, not calibrated FLIP data."
         active = true
     )
     {
         uniform token collection:components:expansionRule = "explicitOnly"
         rel collection:components:includes = [</FLIP/Thermal/ThermalBridge>, </FLIP/Thermal/MotorHeat_FL>, </FLIP/Thermal/MotorHeat_RL>, </FLIP/Thermal/MotorThermalLeft>, </FLIP/Thermal/MotorRadiatorLeft>, </FLIP/Thermal/MotorHeat_FR>, </FLIP/Thermal/MotorHeat_RR>, </FLIP/Thermal/MotorThermalRight>, </FLIP/Thermal/MotorRadiatorRight>, </FLIP/Thermal/GearHeat_FL>, </FLIP/Thermal/GearHeat_FR>, </FLIP/Thermal/GearHeat_RL>, </FLIP/Thermal/GearHeat_RR>, </FLIP/Thermal/TireThermalLeft>, </FLIP/Thermal/GroundThermalLeft>, </FLIP/Thermal/ContactToTireLeft>, </FLIP/Thermal/TireToHubLeft>, </FLIP/Thermal/TireRadiatorLeft>, </FLIP/Thermal/TireThermalRight>, </FLIP/Thermal/GroundThermalRight>, </FLIP/Thermal/ContactToTireRight>, </FLIP/Thermal/TireToHubRight>, </FLIP/Thermal/TireRadiatorRight>, </FLIP/Thermal/BearingHeat_FL>, </FLIP/Thermal/BrakeHeat_FL>, </FLIP/Thermal/TireHeat_FL>, </FLIP/Thermal/BearingHeat_FR>, </FLIP/Thermal/BrakeHeat_FR>, </FLIP/Thermal/TireHeat_FR>, </FLIP/Thermal/BearingHeat_RL>, </FLIP/Thermal/BrakeHeat_RL>, </FLIP/Thermal/TireHeat_RL>, </FLIP/Thermal/BearingHeat_RR>, </FLIP/Thermal/BrakeHeat_RR>, </FLIP/Thermal/TireHeat_RR>, </FLIP/Thermal/ContactToGround_FL>, </FLIP/Thermal/ContactToGround_FR>, </FLIP/Thermal/ContactToGround_RL>, </FLIP/Thermal/ContactToGround_RR>]
-        float inputs:motor_heat_FL
-        float inputs:motor_heat_FL.connect = </FLIP/Motor_FL.outputs:heat>
-        float inputs:motor_heat_FR
-        float inputs:motor_heat_FR.connect = </FLIP/Motor_FR.outputs:heat>
-        float inputs:motor_heat_RL
-        float inputs:motor_heat_RL.connect = </FLIP/Motor_RL.outputs:heat>
-        float inputs:motor_heat_RR
-        float inputs:motor_heat_RR.connect = </FLIP/Motor_RR.outputs:heat>
-        float outputs:motor_temp_left
-        float outputs:motor_temp_left.connect = </FLIP/Thermal/MotorThermalLeft.outputs:temp_k>
-        float outputs:motor_temp_right
-        float outputs:motor_temp_right.connect = </FLIP/Thermal/MotorThermalRight.outputs:temp_k>
+        double inputs:motor_heat_FL
+        double inputs:motor_heat_FL.connect = </FLIP/Motor_FL.outputs:heat>
+        double inputs:motor_heat_FR
+        double inputs:motor_heat_FR.connect = </FLIP/Motor_FR.outputs:heat>
+        double inputs:motor_heat_RL
+        double inputs:motor_heat_RL.connect = </FLIP/Motor_RL.outputs:heat>
+        double inputs:motor_heat_RR
+        double inputs:motor_heat_RR.connect = </FLIP/Motor_RR.outputs:heat>
+        double outputs:motor_temp_left
+        double outputs:motor_temp_left.connect = </FLIP/Thermal/MotorThermalLeft.outputs:temp_k>
+        double outputs:motor_temp_right
+        double outputs:motor_temp_right.connect = </FLIP/Thermal/MotorThermalRight.outputs:temp_k>
         custom double inputs:gear_heat_FL
         double inputs:gear_heat_FL.connect = </FLIP/Gearbox_FL.outputs:heat>
         custom double inputs:gear_heat_FR
@@ -604,14 +604,14 @@ def Xform "FLIP" (
         double inputs:gear_heat_RL.connect = </FLIP/Gearbox_RL.outputs:heat>
         custom double inputs:gear_heat_RR
         double inputs:gear_heat_RR.connect = </FLIP/Gearbox_RR.outputs:heat>
-        custom float outputs:tire_temp_left
-        float outputs:tire_temp_left.connect = </FLIP/Thermal/TireThermalLeft.outputs:temp_k>
-        custom float outputs:ground_temp_left
-        float outputs:ground_temp_left.connect = </FLIP/Thermal/GroundThermalLeft.outputs:temp_k>
-        custom float outputs:tire_temp_right
-        float outputs:tire_temp_right.connect = </FLIP/Thermal/TireThermalRight.outputs:temp_k>
-        custom float outputs:ground_temp_right
-        float outputs:ground_temp_right.connect = </FLIP/Thermal/GroundThermalRight.outputs:temp_k>
+        custom double outputs:tire_temp_left
+        double outputs:tire_temp_left.connect = </FLIP/Thermal/TireThermalLeft.outputs:temp_k>
+        custom double outputs:ground_temp_left
+        double outputs:ground_temp_left.connect = </FLIP/Thermal/GroundThermalLeft.outputs:temp_k>
+        custom double outputs:tire_temp_right
+        double outputs:tire_temp_right.connect = </FLIP/Thermal/TireThermalRight.outputs:temp_k>
+        custom double outputs:ground_temp_right
+        double outputs:ground_temp_right.connect = </FLIP/Thermal/GroundThermalRight.outputs:temp_k>
         custom double inputs:bearing_heat_FL
         double inputs:bearing_heat_FL.connect = </FLIP/Suspension_FL/Wheel_FL.outputs:bearing_heat>
         custom double inputs:brake_heat_FL
@@ -665,8 +665,8 @@ def Xform "FLIP" (
             prepend references = @lunco://components/thermal/motor_thermal.usda@</MotorHeatLoad>
         )
         {
-            float inputs:heat_w
-            float inputs:heat_w.connect = </FLIP/Thermal.inputs:motor_heat_FL>
+            double inputs:heat_w
+            double inputs:heat_w.connect = </FLIP/Thermal.inputs:motor_heat_FL>
             custom token connectors:port
             token connectors:port.connect = </FLIP/Thermal/MotorThermalLeft.connectors:port>
         }
@@ -674,8 +674,8 @@ def Xform "FLIP" (
             prepend references = @lunco://components/thermal/motor_thermal.usda@</MotorHeatLoad>
         )
         {
-            float inputs:heat_w
-            float inputs:heat_w.connect = </FLIP/Thermal.inputs:motor_heat_RL>
+            double inputs:heat_w
+            double inputs:heat_w.connect = </FLIP/Thermal.inputs:motor_heat_RL>
             custom token connectors:port
             token connectors:port.connect = </FLIP/Thermal/MotorThermalLeft.connectors:port>
         }
@@ -688,6 +688,7 @@ def Xform "FLIP" (
             prepend references = @lunco://components/thermal/motor_thermal.usda@</MotorRadiator>
         )
         {
+            double inputs:sink_temperature_k = 250.0
             custom token connectors:port
             token connectors:port.connect = </FLIP/Thermal/MotorThermalLeft.connectors:port>
         }
@@ -695,8 +696,8 @@ def Xform "FLIP" (
             prepend references = @lunco://components/thermal/motor_thermal.usda@</MotorHeatLoad>
         )
         {
-            float inputs:heat_w
-            float inputs:heat_w.connect = </FLIP/Thermal.inputs:motor_heat_FR>
+            double inputs:heat_w
+            double inputs:heat_w.connect = </FLIP/Thermal.inputs:motor_heat_FR>
             custom token connectors:port
             token connectors:port.connect = </FLIP/Thermal/MotorThermalRight.connectors:port>
         }
@@ -704,8 +705,8 @@ def Xform "FLIP" (
             prepend references = @lunco://components/thermal/motor_thermal.usda@</MotorHeatLoad>
         )
         {
-            float inputs:heat_w
-            float inputs:heat_w.connect = </FLIP/Thermal.inputs:motor_heat_RR>
+            double inputs:heat_w
+            double inputs:heat_w.connect = </FLIP/Thermal.inputs:motor_heat_RR>
             custom token connectors:port
             token connectors:port.connect = </FLIP/Thermal/MotorThermalRight.connectors:port>
         }
@@ -718,6 +719,7 @@ def Xform "FLIP" (
             prepend references = @lunco://components/thermal/motor_thermal.usda@</MotorRadiator>
         )
         {
+            double inputs:sink_temperature_k = 250.0
             custom token connectors:port
             token connectors:port.connect = </FLIP/Thermal/MotorThermalRight.connectors:port>
         }
@@ -773,21 +775,21 @@ def Xform "FLIP" (
             prepend references = @lunco://components/thermal/motor_thermal.usda@</MotorThermalMass>
         )
         {
-            float inputs:c_th = 45000.0
-            float inputs:T_init = 250.0
+            double inputs:c_th = 45000.0
+            double inputs:T_init = 250.0
         }
         def Xform "GroundThermalLeft" (
             prepend references = @lunco://components/thermal/motor_thermal.usda@</MotorThermalMass>
         )
         {
-            float inputs:c_th = 60000.0
-            float inputs:T_init = 250.0
+            double inputs:c_th = 60000.0
+            double inputs:T_init = 250.0
         }
         def Xform "ContactToTireLeft" (
             prepend references = @lunco://components/thermal/motor_thermal.usda@</ThermalConductor>
         )
         {
-            float inputs:G = 10.0
+            double inputs:G = 10.0
             custom double outputs:heat_flow_w = 0.0
             custom token connectors:port_b
             token connectors:port_b.connect = </FLIP/Thermal/TireThermalLeft.connectors:port>
@@ -796,7 +798,7 @@ def Xform "FLIP" (
             prepend references = @lunco://components/thermal/motor_thermal.usda@</ThermalConductor>
         )
         {
-            float inputs:G = 1.0
+            double inputs:G = 1.0
             custom double outputs:heat_flow_w = 0.0
             custom token connectors:port_a
             token connectors:port_a.connect = </FLIP/Thermal/TireThermalLeft.connectors:port>
@@ -807,9 +809,9 @@ def Xform "FLIP" (
             prepend references = @lunco://components/thermal/motor_thermal.usda@</MotorRadiator>
         )
         {
-            float inputs:area = 1.0
-            float inputs:emissivity = 0.8999999761581421
-            float inputs:T_sink = 250.0
+            double inputs:area = 1.0
+            double inputs:emissivity = 0.8999999761581421
+            double inputs:sink_temperature_k = 250.0
             custom token connectors:port
             token connectors:port.connect = </FLIP/Thermal/TireThermalLeft.connectors:port>
         }
@@ -817,21 +819,21 @@ def Xform "FLIP" (
             prepend references = @lunco://components/thermal/motor_thermal.usda@</MotorThermalMass>
         )
         {
-            float inputs:c_th = 45000.0
-            float inputs:T_init = 250.0
+            double inputs:c_th = 45000.0
+            double inputs:T_init = 250.0
         }
         def Xform "GroundThermalRight" (
             prepend references = @lunco://components/thermal/motor_thermal.usda@</MotorThermalMass>
         )
         {
-            float inputs:c_th = 60000.0
-            float inputs:T_init = 250.0
+            double inputs:c_th = 60000.0
+            double inputs:T_init = 250.0
         }
         def Xform "ContactToTireRight" (
             prepend references = @lunco://components/thermal/motor_thermal.usda@</ThermalConductor>
         )
         {
-            float inputs:G = 10.0
+            double inputs:G = 10.0
             custom double outputs:heat_flow_w = 0.0
             custom token connectors:port_b
             token connectors:port_b.connect = </FLIP/Thermal/TireThermalRight.connectors:port>
@@ -840,7 +842,7 @@ def Xform "FLIP" (
             prepend references = @lunco://components/thermal/motor_thermal.usda@</ThermalConductor>
         )
         {
-            float inputs:G = 1.0
+            double inputs:G = 1.0
             custom double outputs:heat_flow_w = 0.0
             custom token connectors:port_a
             token connectors:port_a.connect = </FLIP/Thermal/TireThermalRight.connectors:port>
@@ -851,9 +853,9 @@ def Xform "FLIP" (
             prepend references = @lunco://components/thermal/motor_thermal.usda@</MotorRadiator>
         )
         {
-            float inputs:area = 1.0
-            float inputs:emissivity = 0.8999999761581421
-            float inputs:T_sink = 250.0
+            double inputs:area = 1.0
+            double inputs:emissivity = 0.8999999761581421
+            double inputs:sink_temperature_k = 250.0
             custom token connectors:port
             token connectors:port.connect = </FLIP/Thermal/TireThermalRight.connectors:port>
         }
@@ -1005,7 +1007,7 @@ def Xform "FLIP" (
             prepend references = @lunco://components/thermal/motor_thermal.usda@</ThermalConductor>
         )
         {
-            float inputs:G = 0.05000000074505806
+            double inputs:G = 0.05000000074505806
             custom double outputs:heat_flow_w = 0.0
             custom double inputs:conductance_scale
             double inputs:conductance_scale.connect = </FLIP/Thermal.inputs:contact_FL>
@@ -1018,7 +1020,7 @@ def Xform "FLIP" (
             prepend references = @lunco://components/thermal/motor_thermal.usda@</ThermalConductor>
         )
         {
-            float inputs:G = 0.05000000074505806
+            double inputs:G = 0.05000000074505806
             custom double outputs:heat_flow_w = 0.0
             custom double inputs:conductance_scale
             double inputs:conductance_scale.connect = </FLIP/Thermal.inputs:contact_FR>
@@ -1031,7 +1033,7 @@ def Xform "FLIP" (
             prepend references = @lunco://components/thermal/motor_thermal.usda@</ThermalConductor>
         )
         {
-            float inputs:G = 0.05000000074505806
+            double inputs:G = 0.05000000074505806
             custom double outputs:heat_flow_w = 0.0
             custom double inputs:conductance_scale
             double inputs:conductance_scale.connect = </FLIP/Thermal.inputs:contact_RL>
@@ -1044,7 +1046,7 @@ def Xform "FLIP" (
             prepend references = @lunco://components/thermal/motor_thermal.usda@</ThermalConductor>
         )
         {
-            float inputs:G = 0.05000000074505806
+            double inputs:G = 0.05000000074505806
             custom double outputs:heat_flow_w = 0.0
             custom double inputs:conductance_scale
             double inputs:conductance_scale.connect = </FLIP/Thermal.inputs:contact_RR>

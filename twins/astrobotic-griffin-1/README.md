@@ -366,14 +366,12 @@ Sources:
 | scenarios/tests/flip_chassis_requirements.rhai | Component-owned Rhai gate for the FLIP chassis |
 | scenarios/tests/flip_wheel_requirements.rhai | Component-owned Rhai gate for the four directional wheel stations |
 | scenarios/tests/flip_sensor_power_requirements.rhai | Component-owned Rhai gate for the FLIP sensor mast and solar array |
-| scenarios/tests/griffin_ramp_requirements.rhai | Rhai observer for independent port/starboard ramp topology, placement, geometry, and deployment checks |
 | LunCoSim `sysml_requirement_checks` | Shared typed observation records, SysML source helpers, provenance linking, and structured verdict formatting |
 | tests/griffin_requirements.usda | Minimal composed fixture for the Griffin contract test |
 | tests/griffin_lander_requirements.usda | Minimal Griffin-only fixture for the lander-component gate |
 | tests/flip_requirements.usda | Minimal FLIP-only fixture for the rover-component gate |
 | tests/griffin_*_requirements.usda | Editor-authored, one-component lander verification fixtures |
 | tests/flip_*_requirements.usda | Editor-authored, one-component FLIP verification fixtures |
-| tests/griffin_ramp_requirements.usda | Griffin-only fixture for the independent ramp gate |
 | requirements/griffin_requirements.sysml | Griffin integration subjects, system requirement usages, mission context, and aggregate verification |
 | requirements/griffin_functional_requirements.sysml | Functional and mission-interface requirements, including payload and adapter-release constraints |
 | requirements/griffin_visual_requirements.sysml | Griffin visual presentation and evidence requirements |
@@ -395,7 +393,7 @@ Sources:
 | requirements/flip_chassis_requirements.sysml | Chassis-owned SysML v2 requirements and verification case |
 | requirements/flip_wheel_requirements.sysml | Wheel-owned SysML v2 requirements and verification case |
 | requirements/flip_sensor_power_requirements.sysml | Sensor/power-owned SysML v2 requirements and verification case |
-| requirements/griffin_ramp_requirements.sysml | Dedicated Griffin ramp subsystem requirements, metric envelope, hinge contract, and independent verification case |
+| requirements/griffin_ramp_requirements.sysml | Requirements of the retired twelve-hinge ramp installation; the general requirements lint still reads its dimensions and constraints |
 | twin.toml `[verification]` | Single registry binding each qualified SysML verification to its Twin scene, Rhai observer, and verdict channel |
 | contracts/ | Part contracts, verification boundary, standards/gap audit, and typed authoring procedure |
 | contracts/implementation_gaps.md | SysML standards alignment, workaround inventory, Rust/Editor feature gaps, and Griffin migration order |
@@ -606,9 +604,6 @@ Run the isolated component gates with the same fixed-clock settings:
     luncosim test --scene twins/astrobotic-griffin-1/tests/flip_chassis_requirements.usda --verification FlipChassisRequirements::Verify_FLIPChassisRequirements --verdict-channel FLIP_CHASSIS_REQUIREMENTS --max-ticks 120 --tick-hz 60 --threads 1 --jitter 0
     luncosim test --scene twins/astrobotic-griffin-1/tests/flip_wheel_requirements.usda --verification FlipWheelRequirements::Verify_FLIPWheelRequirements --verdict-channel FLIP_WHEEL_REQUIREMENTS --max-ticks 120 --tick-hz 60 --threads 1 --jitter 0
     luncosim test --scene twins/astrobotic-griffin-1/tests/flip_sensor_power_requirements.usda --verification FlipSensorPowerRequirements::Verify_FLIPSensorPowerRequirements --verdict-channel FLIP_SENSOR_POWER_REQUIREMENTS --max-ticks 120 --tick-hz 60 --threads 1 --jitter 0
-    luncosim test --scene twins/astrobotic-griffin-1/tests/griffin_ramp_requirements.usda --verification GriffinRampRequirements::Verify_GriffinRampRequirements --verdict-channel GRIFFIN_RAMP_REQUIREMENTS --max-ticks 120 --tick-hz 60 --threads 1 --jitter 0
-    luncosim test --scene twins/astrobotic-griffin-1/tests/griffin_ramp_flight_stow.usda --verification GriffinRampRequirements::Verify_GriffinRampFlightStow --verdict-channel GRIFFIN_RAMP_FLIGHT_STOW --max-ticks 120 --tick-hz 60 --threads 1 --jitter 0
-    luncosim test --scene twins/astrobotic-griffin-1/tests/griffin_ramp_touchdown_geometry.usda --verification GriffinRampRequirements::Verify_GriffinRampTouchdownGeometry --verdict-channel GRIFFIN_RAMP_TOUCHDOWN_GEOMETRY --max-ticks 120 --tick-hz 60 --threads 1 --jitter 0
 
 The fixtures deliberately load one vehicle at a time, while each registered
 observer scopes its checks to one component. A component gate is not replaced

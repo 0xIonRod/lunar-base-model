@@ -2671,6 +2671,15 @@ def Xform "FLIP" (
         def "Body"
         {
             token visibility = "invisible"
+            bool physics:collisionEnabled = false
+        }
+    }
+    over "Gearbox_FL"
+    {
+        over "Housing"
+        {
+            token visibility = "invisible"
+            bool physics:collisionEnabled = false
         }
     }
     over "Motor_FR"
@@ -2679,6 +2688,15 @@ def Xform "FLIP" (
         def "Body"
         {
             token visibility = "invisible"
+            bool physics:collisionEnabled = false
+        }
+    }
+    over "Gearbox_FR"
+    {
+        over "Housing"
+        {
+            token visibility = "invisible"
+            bool physics:collisionEnabled = false
         }
     }
     over "Motor_RL"
@@ -2687,6 +2705,15 @@ def Xform "FLIP" (
         def "Body"
         {
             token visibility = "invisible"
+            bool physics:collisionEnabled = false
+        }
+    }
+    over "Gearbox_RL"
+    {
+        over "Housing"
+        {
+            token visibility = "invisible"
+            bool physics:collisionEnabled = false
         }
     }
     over "Motor_RR"
@@ -2695,6 +2722,15 @@ def Xform "FLIP" (
         def "Body"
         {
             token visibility = "invisible"
+            bool physics:collisionEnabled = false
+        }
+    }
+    over "Gearbox_RR"
+    {
+        over "Housing"
+        {
+            token visibility = "invisible"
+            bool physics:collisionEnabled = false
         }
     }
     over "WifiRadio"
