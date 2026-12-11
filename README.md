@@ -101,3 +101,8 @@ python3 tools/run_verification.py --engine /path/to/lunco-sim \
 
 It reads the scene and verdict channel from `twin.toml` and writes logs under
 `runs/verification/`. It is not release evidence.
+
+## License
+
+[Apache License 2.0](LICENSE). The lunar terrain comes from NASA's LRO
+(LROC NAC DTMs), which is public domain.
