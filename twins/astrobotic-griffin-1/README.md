@@ -445,7 +445,7 @@ The Griffin-specific structural lint is a Rhai tool owned by this Twin. It
 checks the composed wrapper rather than parsing USDA text, and the test fixture
 does not load terrain, FLIP, guidance, or the mission timeline:
 
-    target/debug/luncosim test --scene /home/rod/Documents/models/lunar-base-model/twins/astrobotic-griffin-1/tests/griffin_requirements.usda --verification Griffin1Requirements::Verify_GriffinRequirements --max-ticks 120 --tick-hz 60 --threads 1 --jitter 0
+    target/debug/luncosim test --scene /path/to/lunar-base-model/twins/astrobotic-griffin-1/tests/griffin_requirements.usda --verification Griffin1Requirements::Verify_GriffinRequirements --max-ticks 120 --tick-hz 60 --threads 1 --jitter 0
 
 The `[verification]` registry in `twin.toml` is the only execution binding:
 the qualified SysML verification name selects the Twin-relative `.usda` scene,
@@ -717,7 +717,7 @@ release acceptance is available while FLIP is possessed:
 
 ```sh
 python3 scripts/api/test_flip_manual_controls.py --api 4117 \
-  --twin /home/rod/Documents/models/lunar-base-model/twins/astrobotic-griffin-1
+  --twin /path/to/lunar-base-model/twins/astrobotic-griffin-1
 ```
 
 Run the command from the LunCoSim checkout against your own ready session. Its
