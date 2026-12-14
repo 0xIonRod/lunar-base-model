@@ -141,8 +141,14 @@ fn finish_dual(me) {
  }else{report_verdict(checks,"SIMULTANEOUS ROUTE COMPARISON","DUAL_ROUTE_COMPARISON");}
  cmd("StepSimulation",#{hold:true});emit("route-comparison-finished");
 }
-fn task(me,ctx) {seq([wait(3.0),wait(0.25),once(Fn("start_dual")),wait_until(Fn("finished")),once(Fn("finish_dual"))])}
-fn on_tick(me,ctx) {
+// Contact, energy and pose are integrated every tick while the comparison runs.
+// The observer never completes; the race ends with the comparison.
+fn comparison_running(me) {false}
+fn task(me,ctx) {par_race([
+ seq([wait(3.0),wait(0.25),once(Fn("start_dual")),wait_until(Fn("finished")),once(Fn("finish_dual"))]),
+ step(Fn("observe_run"),Fn("comparison_running"))
+])}
+fn observe_run(me) {
  if this.done {return;}
  for path in this.blue_bodies {
   let contact=contact_debug(find_path_in_document(this.scene_doc,path),this.cases[1].rover);

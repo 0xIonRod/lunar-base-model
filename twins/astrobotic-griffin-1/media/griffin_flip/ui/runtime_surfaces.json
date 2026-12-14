@@ -3,6 +3,7 @@
   "surfaces": [
     {
       "id": "energy-blue",
+      "title": "Energy, blue case",
       "template": "media/griffin_flip/ui/energy.html",
       "stylesheet": "media/griffin_flip/ui/energy.css",
       "namespace": "energy-blue",
@@ -60,6 +61,7 @@
     },
     {
       "id": "energy-amber",
+      "title": "Energy, amber case",
       "template": "media/griffin_flip/ui/energy.html",
       "stylesheet": "media/griffin_flip/ui/energy.css",
       "namespace": "energy-amber",
@@ -117,6 +119,7 @@
     },
     {
       "id": "drive-power",
+      "title": "Drive power",
       "template": "media/griffin_flip/ui/drive_power.html",
       "stylesheet": "media/griffin_flip/ui/drive_power.css",
       "namespace": "drive-power",
@@ -155,6 +158,7 @@
     },
     {
       "id": "route-short",
+      "title": "Short route",
       "template": "media/griffin_flip/ui/route.html",
       "stylesheet": "media/griffin_flip/ui/route.css",
       "namespace": "route-short",
@@ -198,6 +202,7 @@
     },
     {
       "id": "route-long",
+      "title": "Long route",
       "template": "media/griffin_flip/ui/route.html",
       "stylesheet": "media/griffin_flip/ui/route.css",
       "namespace": "route-long",
@@ -241,6 +246,7 @@
     },
     {
       "id": "film-motor",
+      "title": "Motor power",
       "template": "media/griffin_flip/ui/reading.html",
       "stylesheet": "media/griffin_flip/ui/reading.css",
       "namespace": "film-motor",
@@ -267,6 +273,7 @@
     },
     {
       "id": "film-solar",
+      "title": "Solar power",
       "template": "media/griffin_flip/ui/reading.html",
       "stylesheet": "media/griffin_flip/ui/reading.css",
       "namespace": "film-solar",
@@ -293,6 +300,7 @@
     },
     {
       "id": "film-map",
+      "title": "Moon map",
       "template": "media/griffin_flip/ui/moon_map.html",
       "stylesheet": "media/griffin_flip/ui/moon_map.css",
       "namespace": "film-map",

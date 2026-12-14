@@ -8,7 +8,7 @@ fn clean_view() {
 fn on_start(me,ctx) {
  if !set_physics_substeps(32) || !set_physics_joint_velocity_iterations(128) {throw "Native contact solver quality rejected";}
  print("PHYSICS_PROFILE|"+physics_substeps()+"|"+physics_joint_velocity_iterations()+"|"+solver_configuration_fingerprint());
- this.done=false;this.samples=0;drive(0.0,0.0,1.0);
+ this.samples=0;drive(0.0,0.0,1.0);
  cmd("StepSimulation",#{hold:true});cmd("SetTimeTransport",#{playing:true,rate:1.0});clean_view();cmd("ActivatePerspective",#{id:"sandbox_view"});cmd("SetUserCamera",#{name:"PanelHero"});
 }
 fn drive(throttle,steer,brake) {
@@ -73,11 +73,12 @@ fn begin_away(me) {
  if h<0.1 {throw "Panel camera requires a deployed panel";}
  cmd("SetCameraLookAt",#{camera:find_path("/Griffin1SurfaceOps/Avatar"),eye:[p[0]+7.0*normal.x/h+2.0*f.x,p[1]+3.0,p[2]+7.0*normal.z/h+2.0*f.z],target:[p[0],p[1]+0.7,p[2]]});cmd("SetUserCamera",#{name:"Avatar"});
 }
+// The sampler never completes; the race ends with the maneuver.
+fn maneuver_running(me) {false}
 fn task(me,ctx) {
- seq([wait(3.0),once(Fn("wait_for_capture")),wait_until(Fn("capture_is_running")),once(Fn("begin_turn")),wait_until(Fn("sun_facing")),once(|m|{phase("sun_facing");drive(0.0,0.0,1.0);}),wait(1.0),once(Fn("begin_away")),wait(20.0),once(|m|{drive(0.0,0.0,1.0);phase("finish");this.done=true;emit("film-maneuver-finished");})])
+ par_race([step(Fn("record_sample"),Fn("maneuver_running")),seq([wait(3.0),once(Fn("wait_for_capture")),wait_until(Fn("capture_is_running")),once(Fn("begin_turn")),wait_until(Fn("sun_facing")),once(|m|{phase("sun_facing");drive(0.0,0.0,1.0);}),wait(1.0),once(Fn("begin_away")),wait(20.0),once(|m|{drive(0.0,0.0,1.0);phase("finish");emit("film-maneuver-finished");})])])
 }
-fn on_tick(me,ctx) {
- if this.done {return;}
+fn record_sample(me) {
  if this.samples%6==0 {
   let r=find_path(R);let p=world_pos(r);let motor=0.0;
   for side in ["FL","FR","RL","RR"] {let v=get(r,"__member_Motor_"+side+"_electrical_power");if v==() || !v.is_finite() {throw "Native motor power unavailable";}motor+=v;}

@@ -1,0 +1,39 @@
+#usda 1.0
+(
+    defaultPrim = "Griffin1SurfaceOps"
+    upAxis = "Y"
+    metersPerUnit = 1.0
+)
+
+def "Griffin1SurfaceOps" (
+    prepend references = @./flip_route_follow.usda@</Griffin1SurfaceOps>
+    doc = "FLIP handling on the soil-backed Nobile surface: straight run, steady skid turn and braking stop through the generic LunCoSim vehicle-handling acceptance."
+)
+{
+    over "Scenario"
+    {
+        over "Test"
+        {
+            uniform asset info:sourceAsset = @lunco://scenarios/tests/vehicle_handling.rhai@
+            custom rel inputs:subject = </Griffin1SurfaceOps/FLIP>
+            custom double inputs:settleTime = 2.0
+            custom double inputs:straightThrottle = 0.8
+            custom double inputs:straightTime = 8.0
+            custom double inputs:turnThrottle = 0.6
+            custom double inputs:turnSteer = 0.6
+            custom double inputs:turnTime = 10.0
+            custom double inputs:brakeTime = 6.0
+            custom double inputs:minSpeed = 1.0
+            custom double inputs:maxStraightHeadingDeg = 3.0
+            custom double inputs:maxStraightSideslipDeg = 2.0
+            custom double inputs:minTurnYawRate = 0.1
+            custom double inputs:minYawRatio = 0.0
+            custom double inputs:maxTurnSideslipDeg = 25.0
+            custom double inputs:maxPivotOffset = 0.85
+            custom double inputs:maxStopTime = 2.5
+            custom double inputs:maxBrakeHeadingDeg = 3.0
+            custom double inputs:axleOffset = 0.0
+            custom double inputs:wheelbase = 0.0
+        }
+    }
+}
