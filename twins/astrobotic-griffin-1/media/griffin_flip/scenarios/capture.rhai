@@ -6,9 +6,9 @@ fn clean() {
  for n in ["FLIP","FLIP_Amber"] {clear_guided_hud_actions("flip-panel:"+ROOT+"/"+n);clear_hint("flip-panel:"+ROOT+"/"+n);}
  clear_guided_hud_actions("griffin-controls");clear_hint("griffin-controls");objectives_hud("griffin-controls",[]);
 }
-fn on_start(me,unused) {cmd("StepSimulation",#{hold:true});this.phase=0;}
+fn on_start(me,unused) {cmd("StepSimulation",#{hold:true});this.listening=false;this.take_over=false;}
 fn on_event(me,event,unused) {
- if this.phase<2 || this.phase==9 {return;}
+ if !this.listening {return;}
  if event.name=="film-climb-started" && this.config.scene=="drive-slope" {
   cmd("SetUserCamera",#{name:"SlopeWide"});
   cmd("SetTerrainOverlay",#{enabled:true});this.slope_start=shot_frame();
@@ -44,52 +44,54 @@ fn record_sample(f) {
   let values=#{};for v in p.ports {values[v.name]=v.value;}let line="V14_POWER|"+f+"|"+clock_snapshot().sim_tick;for name in ["__member_Motor_FL_electrical_power","solar_power","bus_power","battery_soc","__member_Motor_FL_terminal_current_a","__member_Shaft_FL_speed_rad_s","bus_voltage","battery_net_power","motor_electrical_power","equipment_power"] {let v=values[name];if v==() || !v.is_finite() {throw "Missing native power observation: "+name;}line+="|"+v;}print(line);
  }
 }
-fn on_tick(me,unused) {
- if this.phase==9 {return;}
- if this.phase==0 {
-  if !query("GetReadiness",#{}).ready {return;}
-  let q=query("QueryUsdPrim",#{path:ROOT+"/FilmCapture",attrs:["film:scene","film:output_path","film:frames","film:pre_steps","film:rate","film:preroll_frames","film:postroll_frames","film:camera","film:clock_scale","film:slope_min_deg","film:slope_max_deg","film:slope_opacity"]});
-  this.doc=q.doc_id;this.config=#{};
-  for k in ["scene","output_path","frames","pre_steps","rate","preroll_frames","postroll_frames","camera","clock_scale"] {
-   let v=q.attrs["film:"+k];if v==() {throw "Missing V14 capture field: "+k;}this.config[k]=v;
-  }
-  if this.config.scene=="drive-slope" {
-   for k in ["slope_min_deg","slope_max_deg","slope_opacity"] {
-    let v=q.attrs["film:"+k];if v==() || !v.is_finite() {throw "Missing native slope-view setting: "+k;}this.config[k]=v;
-   }
-   let lo=this.config.slope_min_deg;let hi=this.config.slope_max_deg;let opacity=this.config.slope_opacity;
-   if lo<0.0 || hi<=lo || hi>90.0 || opacity<0.0 || opacity>1.0 {throw "Invalid native slope-view range";}
-   cmd("SetTerrainOverlay",#{enabled:false,safe_deg:lo,cliff_deg:hi,opacity:opacity,lod_depth:false});
-   print("SLOPE_VIEW|"+lo+"|"+hi+"|"+opacity);
-  }else{cmd("SetTerrainOverlay",#{enabled:false});}
-  let c=this.config;if c.frames<=0 || c.rate<=0.0 || c.clock_scale<=0.0 {throw "Invalid V14 capture budget";}
-  this.finished=();this.slope_start=();this.released=false;this.previous_image= -1;this.previous_tick=();this.previous_mode="held";this.previous_frame= -1;
-  cmd("SetTheme",#{mode:"dark",persist:false});clean();cmd("ActivatePerspective",#{id:"sandbox_view"});
-  cmd("SetTerrainRenderingQuality",#{tile_resolution:65,cinematic_resolution:2049,tile_budget:256,pixel_error:2.0,max_depth:9});
-  if c.pre_steps<0 {throw "V14 pre_steps must be nonnegative";}
-  if c.pre_steps>0 {cmd("StepSimulation",#{hold:true,steps:c.pre_steps});}else{cmd("StepSimulation",#{hold:true});}
-  this.phase=1;return;
+fn scene_ready(me) {query("GetReadiness",#{}).ready}
+fn configure_take(me) {
+ let q=query("QueryUsdPrim",#{path:ROOT+"/FilmCapture",attrs:["film:scene","film:output_path","film:frames","film:pre_steps","film:rate","film:preroll_frames","film:postroll_frames","film:camera","film:clock_scale","film:slope_min_deg","film:slope_max_deg","film:slope_opacity"]});
+ this.doc=q.doc_id;this.config=#{};
+ for k in ["scene","output_path","frames","pre_steps","rate","preroll_frames","postroll_frames","camera","clock_scale"] {
+  let v=q.attrs["film:"+k];if v==() {throw "Missing V14 capture field: "+k;}this.config[k]=v;
  }
- if this.phase==1 {
-  if clock_snapshot().queued_simulation_steps!=0 || !query("GetReadiness",#{}).ready {return;}
-  cmd("SetUserCamera",#{name:this.config.camera});cmd("SetCelestialClock",#{scale:this.config.clock_scale});
-  if this.config.scene=="nobile" || this.config.scene=="closing" || this.config.scene=="leg" {
-   cmd("CameraPathTransport",#{path:ROOT+"/FilmPath",action:"Rewind"});cmd("CameraPathTransport",#{path:ROOT+"/FilmPath",action:"Play"});
+ if this.config.scene=="drive-slope" {
+  for k in ["slope_min_deg","slope_max_deg","slope_opacity"] {
+   let v=q.attrs["film:"+k];if v==() || !v.is_finite() {throw "Missing native slope-view setting: "+k;}this.config[k]=v;
   }
-  if this.config.scene=="landing" {cmd("CameraPathTransport",#{path:ROOT+"/HeroTripod",action:"Rewind"});cmd("CameraPathTransport",#{path:ROOT+"/HeroTripod",action:"Play"});}
-  if this.config.scene=="routes" {
-   let hud=cmd_data("InspectRuntimeHuds",#{}).huds; this.inset_enabled=();
-   for row in hud {if row.id=="film-map" {this.inset_enabled=row.enabled;}}
-   if this.inset_enabled==() {throw "Route capture requires the film-map runtime HUD";}
-   let r=cmd("SetCameraFeed",#{source:find_path_in_document(this.doc,ROOT+"/MissionMoonView"),label:"Mission location",width:600,height:600,minimum_scene_items:1});if r.ok!=true {throw "Mission camera selection failed";}
-  }
-  this.phase=2;return;
+  let lo=this.config.slope_min_deg;let hi=this.config.slope_max_deg;let opacity=this.config.slope_opacity;
+  if lo<0.0 || hi<=lo || hi>90.0 || opacity<0.0 || opacity>1.0 {throw "Invalid native slope-view range";}
+  cmd("SetTerrainOverlay",#{enabled:false,safe_deg:lo,cliff_deg:hi,opacity:opacity,lod_depth:false});
+  print("SLOPE_VIEW|"+lo+"|"+hi+"|"+opacity);
+ }else{cmd("SetTerrainOverlay",#{enabled:false});}
+ let c=this.config;if c.frames<=0 || c.rate<=0.0 || c.clock_scale<=0.0 {throw "Invalid V14 capture budget";}
+ this.finished=();this.slope_start=();this.released=false;this.previous_image= -1;this.previous_tick=();this.previous_mode="held";this.previous_frame= -1;
+ cmd("SetTheme",#{name:"dark",persist:false});clean();cmd("ActivatePerspective",#{id:"sandbox_view"});
+ cmd("SetTerrainRenderingQuality",#{tile_resolution:65,cinematic_resolution:2049,tile_budget:256,pixel_error:2.0,max_depth:9});
+ if c.pre_steps<0 {throw "V14 pre_steps must be nonnegative";}
+ if c.pre_steps>0 {cmd("StepSimulation",#{hold:true,steps:c.pre_steps});}else{cmd("StepSimulation",#{hold:true});}
+}
+fn pre_steps_done(me) {clock_snapshot().queued_simulation_steps==0 && query("GetReadiness",#{}).ready}
+fn frame_shot(me) {
+ cmd("SetUserCamera",#{name:this.config.camera});cmd("SetCelestialClock",#{scale:this.config.clock_scale});
+ if this.config.scene=="nobile" || this.config.scene=="closing" || this.config.scene=="leg" {
+  cmd("CameraPathTransport",#{path:ROOT+"/FilmPath",action:"Rewind"});cmd("CameraPathTransport",#{path:ROOT+"/FilmPath",action:"Play"});
  }
- if this.phase==2 {
-  if !query("GetReadiness",#{}).ready {return;}
-  if this.config.scene=="routes" {let feeds=cmd_data("InspectCameraFeeds",#{}).views;let ready=false;for v in feeds {if v.feed==1 {ready=v.ready;}}if !ready {return;}}
-  cmd("StartOfflineRecording",#{output_dir:this.config.output_path,fps:30});this.phase=3;return;
+ if this.config.scene=="landing" {cmd("CameraPathTransport",#{path:ROOT+"/HeroTripod",action:"Rewind"});cmd("CameraPathTransport",#{path:ROOT+"/HeroTripod",action:"Play"});}
+ if this.config.scene=="routes" {
+  let hud=cmd_data("InspectRuntimeHuds",#{}).huds; this.inset_enabled=();
+  for row in hud {if row.id=="film-map" {this.inset_enabled=row.enabled;}}
+  if this.inset_enabled==() {throw "Route capture requires the film-map runtime HUD";}
+  let r=cmd("SetCameraFeed",#{source:find_path_in_document(this.doc,ROOT+"/MissionMoonView"),label:"Mission location",width:600,height:600,minimum_scene_items:1});if r.ok!=true {throw "Mission camera selection failed";}
  }
+ this.listening=true;
+}
+fn picture_ready(me) {
+ if !query("GetReadiness",#{}).ready {return false;}
+ if this.config.scene=="routes" {
+  let ready=false;for v in cmd_data("InspectCameraFeeds",#{}).views {if v.feed==1 {ready=v.ready;}}
+  return ready;
+ }
+ true
+}
+fn start_recording(me) {cmd("StartOfflineRecording",#{output_dir:this.config.output_path,fps:30});}
+fn observe_take(me) {
  let s=query("GetOfflineRecordingStatus",#{});if !s.active {return;}
  let f=s.frame_index.to_int();if s.last_capture_sim_tick==() {if f!=0 {throw "Captured V14 image has no native tick";}return;}
  let image=if s.is_waiting_for_frame {f}else{f-1};let tick=s.last_capture_sim_tick.to_int();
@@ -127,7 +129,18 @@ fn on_tick(me,unused) {
    let restored=cmd("SetRuntimeHudVisibility",#{id:"film-map",visible:this.inset_enabled});
    if restored.status!="applied" {throw "Could not restore the capture HUD: "+restored;}
   }
-  cmd("SetCelestialClock",#{scale:1.0});cmd("SetTerrainOverlay",#{enabled:false});this.phase=9;
+  cmd("SetCelestialClock",#{scale:1.0});cmd("SetTerrainOverlay",#{enabled:false});this.listening=false;this.take_over=true;
   print("V14_CAPTURE_PASS|"+this.config.scene+"|"+f+"|"+tick);
  }
+}
+fn take_finished(me) {this.take_over}
+// Commands issued by one step take effect before the next presentation frame.
+fn next_frame() {wait(0.001)}
+fn task(me,ctx) {
+ seq([
+  wait_until(Fn("scene_ready")),once(Fn("configure_take")),next_frame(),
+  wait_until(Fn("pre_steps_done")),once(Fn("frame_shot")),next_frame(),
+  wait_until(Fn("picture_ready")),once(Fn("start_recording")),next_frame(),
+  step(Fn("observe_take"),Fn("take_finished"))
+ ])
 }

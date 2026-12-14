@@ -20,7 +20,6 @@ fn prepare_capture(me,unused) {
  }
  if ctx.scene=="" || ctx.output_path=="" || ctx.frames<=0 || ctx.rate<=0 {throw "Invalid authored film capture configuration";}
  ctx.doc_id=scene_document;this.capture_config=ctx;
- this.capture_phase=0;
  this.finished_frame=();this.started=false;this.previous_frame=0;this.previous_tick=();this.previous_image= -1;this.previous_mode="held";
  this.drop_contact=false;this.drop_samples=0;
  this.nozzle_cooling_shown=false;
@@ -223,35 +222,38 @@ fn finish(me,ctx) {
  if ctx.scene=="sun" || ctx.scene=="moon-day" {cmd("SetCelestialClock",#{scale:1.0});}
  print("CAPTURE_CADENCE_PASS|"+ctx.scene+"|"+this.previous_frame);
 }
-fn on_start(me,unused) {cmd("StepSimulation",#{hold:true});this.capture_phase=-1;}
-fn on_tick(me,unused) {
- if this.capture_phase== -1 {if !query("GetReadiness",#{}).ready {return;}this.prepare_capture(me,unused);return;}
+fn on_start(me,unused) {cmd("StepSimulation",#{hold:true});}
+fn scene_ready(me) {query("GetReadiness",#{}).ready}
+fn pre_steps_done(me) {clock_snapshot().queued_simulation_steps==0 && query("GetReadiness",#{}).ready}
+fn frame_picture(me) {initialize_picture(me,this.capture_config);}
+fn picture_ready(me) {
+ if this.capture_config.scene=="routes" {
+  let ready=false;for feed in cmd_data("InspectCameraFeeds",#{}).views {if feed.feed==1 {ready=feed.ready;}}
+  if !ready {return false;}
+ }
+ query("GetReadiness",#{}).ready
+}
+fn start_recording(me) {
  let ctx=this.capture_config;
- // Scenario hooks bind the persistent receiver. Task closures do not carry
- // that receiver; keep recorder state in this presentation hook explicitly.
- if this.capture_phase==3 {return;}
- if this.capture_phase==0 {
-  if clock_snapshot().queued_simulation_steps!=0 || !query("GetReadiness",#{}).ready {return;}
-  initialize_picture(me,ctx);
-  this.capture_phase=4;return;
+ if ctx.scene=="routes" {
+  let marker=cmd_data("ProjectCameraFeedSubject",#{feed:1,subject:find_path_in_document(ctx.doc_id,ROOT)});
+  if marker.projected!=true || marker.inside_frame!=true {throw "Native mission marker is outside the Moon map";}
+  print("MISSION_MAP_PROJECTION|"+marker);
  }
- if this.capture_phase==4 {
-  if ctx.scene=="routes" {
-   let ready=false;for feed in cmd_data("InspectCameraFeeds",#{}).views {if feed.feed==1 {ready=feed.ready;}}
-   if !ready {return;}
-   let marker=cmd_data("ProjectCameraFeedSubject",#{feed:1,subject:find_path_in_document(ctx.doc_id,ROOT)});
-   if marker.projected!=true || marker.inside_frame!=true {throw "Native mission marker is outside the Moon map";}
-   print("MISSION_MAP_PROJECTION|"+marker);
-  }
-  if !query("GetReadiness",#{}).ready {return;}
-  print("CAPTURE_CLOCK_ARM|"+clock_snapshot());
-  cmd("StartOfflineRecording",#{output_dir:ctx.output_path,fps:30});
-  this.capture_phase=1;return;
- }
- if this.capture_phase==1 {
-  if !query("GetOfflineRecordingStatus",#{}).active {return;}
-  this.capture_phase=2;
- }
- this.picture_step(me,ctx);
- if this.done(me,ctx) {this.finish(me,ctx);this.capture_phase=3;}
+ print("CAPTURE_CLOCK_ARM|"+clock_snapshot());
+ cmd("StartOfflineRecording",#{output_dir:ctx.output_path,fps:30});
+}
+fn recording_active(me) {query("GetOfflineRecordingStatus",#{}).active}
+fn observe_take(me) {this.picture_step(me,this.capture_config);}
+fn take_complete(me) {this.done(me,this.capture_config)}
+fn finish_take(me) {this.finish(me,this.capture_config);}
+// Commands issued by one step take effect before the next presentation frame.
+fn next_frame() {wait(0.001)}
+fn task(me,unused) {
+ seq([
+  wait_until(Fn("scene_ready")),once(|m|this.prepare_capture(m,())),next_frame(),
+  wait_until(Fn("pre_steps_done")),once(Fn("frame_picture")),next_frame(),
+  wait_until(Fn("picture_ready")),once(Fn("start_recording")),next_frame(),
+  wait_until(Fn("recording_active")),step(Fn("observe_take"),Fn("take_complete")),once(Fn("finish_take"))
+ ])
 }
