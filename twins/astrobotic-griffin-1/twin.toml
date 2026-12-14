@@ -2,6 +2,10 @@ name = "astrobotic-griffin-1"
 description = "Astrobotic Griffin-1 surface-operations study Twin"
 version = "0.1.0"
 
+[requires]
+engine = "0.6.0-dev"
+"modelica.LunCo" = "1.0.0"
+
 [usd]
 default_scene = "scenes/griffin_1_surface_ops.usda"
 scenes = [
