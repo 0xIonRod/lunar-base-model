@@ -2,6 +2,10 @@ name = "astrobotic-griffin-1"
 description = "Astrobotic Griffin-1 surface-operations study Twin"
 version = "0.1.0"
 
+[requires]
+engine = "0.6.0-dev"
+"modelica.LunCo" = "1.0.0"
+
 [usd]
 default_scene = "scenes/griffin_1_surface_ops.usda"
 scenes = [
@@ -285,11 +289,7 @@ usd_path = "/World/WinchPower"
 "numerics.comparison.length_abs_m" = 0.000001
 "numerics.comparison.scalar_abs" = 0.000000001
 "numerics.solver.residual_abs" = 0.000000001
-"ui.camera_status" = false
+"ui.camera_status" = true
 "ui.mission_notifications" = false
-"ui.vehicle_controls" = false
+"ui.vehicle_controls" = true
 "usd.runtime_persistence" = false
-
-[requires]
-engine = "0.6.0-dev"
-"modelica.LunCo" = "1.0.0"
