@@ -11,9 +11,27 @@ def Xform "World"
         prepend references = @twin:/vehicles/griffin_1.usda@</Griffin1>
     )
     {
+        bool physics:rigidBodyEnabled = false
+        over "LegPX"
+        {
+            bool physics:rigidBodyEnabled = false
+        }
+        over "LegNX"
+        {
+            bool physics:rigidBodyEnabled = false
+        }
+        over "LegPZ"
+        {
+            bool physics:rigidBodyEnabled = false
+        }
+        over "LegNZ"
+        {
+            bool physics:rigidBodyEnabled = false
+        }
     }
     def DistantLight "Sun" (
         doc = "Scene Sun for this review scene: Griffin's solar arrays and sun sensor read their probe Sun outputs from it. Fixed review lighting, not an ephemeris position; inputs:angle is the Sun's 0.53 degree apparent diameter."
+        prepend references = @lunco://lighting/sun.usda@</Sun>
     )
     {
         float inputs:intensity = 128000.0

@@ -13,6 +13,7 @@ def Xform "World"
     {
         custom double3 xformOp:translate = (0.0, 0.0, 0.0)
         uniform token[] xformOpOrder = ["xformOp:translate"]
+        bool physics:rigidBodyEnabled = false
         over "Nozzle"
         {
             over "MainEngineCluster"
@@ -71,6 +72,7 @@ def Xform "World"
         }
         over "LegPX"
         {
+            bool physics:rigidBodyEnabled = false
             over "LandingLegVisual"
             {
                 over "StrutOuter"
@@ -111,6 +113,7 @@ def Xform "World"
         }
         over "LegNX"
         {
+            bool physics:rigidBodyEnabled = false
             over "LandingLegVisual"
             {
                 over "StrutOuter"
@@ -151,6 +154,7 @@ def Xform "World"
         }
         over "LegPZ"
         {
+            bool physics:rigidBodyEnabled = false
             over "LandingLegVisual"
             {
                 over "StrutOuter"
@@ -191,6 +195,7 @@ def Xform "World"
         }
         over "LegNZ"
         {
+            bool physics:rigidBodyEnabled = false
             over "LandingLegVisual"
             {
                 over "StrutOuter"
@@ -235,6 +240,7 @@ def Xform "World"
     )
     {
         double3 xformOp:translate = (5.7, 0.7, -3.0)
+        bool physics:rigidBodyEnabled = false
         over "CADVisuals"
         {
             over "TopDeck"
@@ -261,6 +267,7 @@ def Xform "World"
     }
     def DistantLight "Sun" (
         doc = "Scene Sun for this review scene: Griffin's solar arrays and sun sensor read their probe Sun outputs from it. Fixed review lighting, not an ephemeris position; inputs:angle is the Sun's 0.53 degree apparent diameter."
+        prepend references = @lunco://lighting/sun.usda@</Sun>
     )
     {
         float inputs:intensity = 128000.0
