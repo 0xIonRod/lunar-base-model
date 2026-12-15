@@ -141,8 +141,7 @@ fn on_tick(me, ctx) {
         }
         // An operator clicks FLIP (selection arms its unique route program),
         // then Alt+left-clicks each point once the previous one has projected.
-        let selected = cmd("SelectSceneEntity", #{ entity_id: this.flip,
-            extend: false, toggle: false, remove_only: false });
+        let selected = cmd("SelectEntities", #{ entity_ids: [this.flip] });
         this.select_ok = selected.ok;
         this.doc = doc;
         this.origin = origin;
