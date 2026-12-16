@@ -598,4 +598,8 @@ def Xform "Griffin1SurfaceOps" (
             custom bool inputs:verification_mode = false
         }
     }
+    def LunCoEnvironment "RenderSettings"
+    {
+        float lunco:env:exposureEv100 = 14.5
+    }
 }
