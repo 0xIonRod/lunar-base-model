@@ -2,6 +2,9 @@ name = "astrobotic-griffin-1"
 description = "Astrobotic Griffin-1 surface-operations study Twin"
 version = "0.1.0"
 
+[documents]
+runtime_ui = "media/griffin_flip/ui/runtime_surfaces.json"
+
 [requires]
 engine = "0.6.0-dev"
 "modelica.LunCo" = "1.0.0"
