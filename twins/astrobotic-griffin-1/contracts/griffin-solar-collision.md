@@ -17,10 +17,11 @@ The production `Verify_GriffinSolarCollision` case passes **15 checks**: native
 moving probes are stopped on both sides of all three panel surfaces, and
 three further probes pass through the intended openings. The deliberate
 disabled-surface fixture fails exactly the two opposing-face obstruction
-checks, with signed centre gaps of -0.441667 m. The fixture attaches the panels
-to stationary kinematic carrier bodies, matching the compound-collider
-ownership used by the lander. The small spheres are test probes, confined to
-these test fixtures; they are not added to Griffin's components or vehicle.
+checks, with signed centre gaps of -0.441667 m. Both fixtures keep the panels
+as static colliders with no rigid body, so no probe is an unjointed body
+nested inside another body. The small spheres
+are test probes, confined to these test fixtures; they are not added to
+Griffin's components or vehicle.
 
 Run the mapped `GriffinSolarRequirements::Verify_GriffinSolarCollision` case
 with channel `GRIFFIN_SOLAR_COLLISION`, 60 Hz, eight standard substeps,

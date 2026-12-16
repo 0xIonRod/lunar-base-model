@@ -171,10 +171,6 @@ def Xform "Griffin1" (
         float outputs:propellant_fraction.connect = </Griffin1/MainPropulsion/PropellantStatus.outputs:propellant_fraction>
         float outputs:propellant_used
         float outputs:propellant_used.connect = </Griffin1/MainPropulsion/PropellantStatus.outputs:propellant_used_kg>
-        float outputs:low_fuel
-        float outputs:low_fuel.connect = </Griffin1/MainPropulsion/PropellantStatus.outputs:low_fuel>
-        float outputs:depleted
-        float outputs:depleted.connect = </Griffin1/MainPropulsion/PropellantStatus.outputs:depleted>
         float outputs:vehicle_mass_kg
         float outputs:vehicle_mass_kg.connect = </Griffin1/MainPropulsion/PropellantStatus.outputs:vehicle_mass_kg>
         float outputs:vehicle_com_x_m
@@ -342,6 +338,10 @@ def Xform "Griffin1" (
         double outputs:engine07_exhaust_velocity_mps.connect = </Griffin1/MainPropulsion/Engine07/Chamber.outputs:exhaust_velocity_mps>
         custom double outputs:engine07_mixture_ratio
         double outputs:engine07_mixture_ratio.connect = </Griffin1/MainPropulsion/Engine07/Chamber.outputs:mixture_ratio>
+        custom double outputs:low_fuel
+        double outputs:low_fuel.connect = </Griffin1/MainPropulsion/PropellantStatus.outputs:low_fuel>
+        custom double outputs:depleted
+        double outputs:depleted.connect = </Griffin1/MainPropulsion/PropellantStatus.outputs:depleted>
         def Scope "FuelRemainingTelemetry" (
             prepend apiSchemas = ["LunCoTelemetryAPI"]
         )
@@ -442,8 +442,6 @@ def Xform "Griffin1" (
             float outputs:propellant_mass_kg
             float outputs:propellant_used_kg
             float outputs:propellant_fraction
-            float outputs:low_fuel
-            float outputs:depleted
             float outputs:vehicle_mass_kg
             float outputs:vehicle_com_x_m
             float outputs:vehicle_com_y_m
@@ -478,6 +476,10 @@ def Xform "Griffin1" (
             custom double inputs:fuel_specific_inertia_zz_m2 = 0.7224999999999999
             custom double inputs:oxidizer_position_z_m = 0.0
             custom double inputs:oxidizer_specific_inertia_zz_m2 = 0.0
+            custom double outputs:low_fuel
+            double outputs:low_fuel.connect = None
+            custom double outputs:depleted
+            double outputs:depleted.connect = None
         }
         def Scope "Engine01" (
             references = @lunco://components/propulsion/pressure_fed_engine.usda@</PressureFedEngine>
@@ -2215,16 +2217,16 @@ def Xform "Griffin1" (
         uniform token lunco:event:name = "lander_low_fuel"
         uniform token lunco:event:severity = "warning"
         uniform double lunco:event:qualificationTime = 0.0
-        float inputs:trigger
-        float inputs:trigger.connect = </Griffin1/MainPropulsion.outputs:low_fuel>
+        double inputs:trigger
+        double inputs:trigger.connect = </Griffin1/MainPropulsion.outputs:low_fuel>
     }
     def LunCoEvent "Depleted"
     {
         uniform token lunco:event:name = "lander_depleted"
         uniform token lunco:event:severity = "warning"
         uniform double lunco:event:qualificationTime = 0.0
-        float inputs:trigger
-        float inputs:trigger.connect = </Griffin1/MainPropulsion.outputs:depleted>
+        double inputs:trigger
+        double inputs:trigger.connect = </Griffin1/MainPropulsion.outputs:depleted>
     }
     def LunCoEvent "EngineCutoff"
     {
@@ -2232,8 +2234,8 @@ def Xform "Griffin1" (
         uniform token lunco:event:severity = "info"
         uniform bool lunco:event:latched = true
         uniform double lunco:event:qualificationTime = 0.0
-        float inputs:trigger
-        float inputs:trigger.connect = </Griffin1/GNC.outputs:landing_engine_cutoff_request>
+        double inputs:trigger
+        double inputs:trigger.connect = </Griffin1/GNC.outputs:landing_engine_cutoff_request>
     }
     def LunCoEvent "FlightHandoff"
     {
@@ -2241,13 +2243,13 @@ def Xform "Griffin1" (
         uniform token lunco:event:severity = "info"
         uniform bool lunco:event:latched = true
         uniform double lunco:event:qualificationTime = 0.0
-        float inputs:trigger
-        float inputs:trigger.connect = </Griffin1/GNC.outputs:landing_handoff_request>
+        double inputs:trigger
+        double inputs:trigger.connect = </Griffin1/GNC.outputs:landing_handoff_request>
     }
     def Scope "GNC"
     {
-        float outputs:landing_engine_cutoff_request = 0.0
-        float outputs:landing_handoff_request = 0.0
+        custom double outputs:landing_engine_cutoff_request = 0.0
+        custom double outputs:landing_handoff_request = 0.0
     }
     def LunCoEvent "Touchdown"
     {
@@ -7255,16 +7257,16 @@ def Xform "Griffin1" (
         custom double inputs:leg_nz_speed_mps = 0.0
         double inputs:leg_nz_speed_mps.connect = </Griffin1/LegNZ.outputs:contact_approach_speed>
         custom double inputs:maximum_speed_mps = 5.0
-        custom float outputs:exceedance_ratio = 0.0
         custom double outputs:speed_limit_mps = 0.0
+        custom double outputs:exceedance_ratio = 0.0
         def LunCoEvent "Exceeded"
         {
             uniform token lunco:event:name = "griffin.contact-validity-exceeded"
             uniform token lunco:event:severity = "warning"
             uniform bool lunco:event:latched = true
             uniform double lunco:event:qualificationTime = 0.0
-            float inputs:trigger
-            float inputs:trigger.connect = </Griffin1/ContactValidity.outputs:exceedance_ratio>
+            double inputs:trigger
+            double inputs:trigger.connect = </Griffin1/ContactValidity.outputs:exceedance_ratio>
         }
     }
     def Xform "CompactEgress" (

@@ -17,16 +17,6 @@ def Xform "FLIP" (
     point3f physics:centerOfMass = (0.0, -0.13500000536441803, 0.0)
     custom string lunco:ui:surfaceId = "vessel-hud"
     custom string lunco:ui:visibilityMode = "possessed"
-    custom float outputs:bus_voltage
-    float outputs:bus_voltage.connect = </FLIP/Battery.outputs:terminal_voltage_v>
-    custom float outputs:bus_current
-    float outputs:bus_current.connect = </FLIP/Battery.outputs:terminal_current_a>
-    custom float outputs:bus_power
-    float outputs:bus_power.connect = </FLIP/Battery.outputs:net_power_w>
-    custom float outputs:battery_soc
-    float outputs:battery_soc.connect = </FLIP/Battery.outputs:soc_out>
-    float outputs:battery_drained
-    float outputs:battery_drained.connect = </FLIP/Battery.outputs:drained>
     rel collection:components:includes = [</FLIP/ManualSteering>, </FLIP/Drivetrain>, </FLIP/Battery>, </FLIP/SolarMechanism/Photovoltaics>, </FLIP/Motor_FL>, </FLIP/TorqueSource_FL>, </FLIP/Gearbox_FL>, </FLIP/Shaft_FL>, </FLIP/Motor_FR>, </FLIP/TorqueSource_FR>, </FLIP/Gearbox_FR>, </FLIP/Shaft_FR>, </FLIP/Motor_RL>, </FLIP/TorqueSource_RL>, </FLIP/Gearbox_RL>, </FLIP/Shaft_RL>, </FLIP/Motor_RR>, </FLIP/TorqueSource_RR>, </FLIP/Gearbox_RR>, </FLIP/Shaft_RR>, </FLIP/SolarCharger>, </FLIP/Equipment>]
     custom double outputs:solar_power
     double outputs:solar_power.connect = </FLIP/SolarCharger.outputs:output_power_w>
@@ -54,6 +44,16 @@ def Xform "FLIP" (
     double outputs:charger_heat_w.connect = </FLIP/SolarCharger.outputs:heat_w>
     float physxRigidBody:linearDamping = 0.0
     float physxRigidBody:angularDamping = 0.0
+    custom double outputs:bus_voltage
+    double outputs:bus_voltage.connect = </FLIP/Battery.outputs:terminal_voltage_v>
+    custom double outputs:bus_current
+    double outputs:bus_current.connect = </FLIP/Battery.outputs:terminal_current_a>
+    custom double outputs:bus_power
+    double outputs:bus_power.connect = </FLIP/Battery.outputs:net_power_w>
+    custom double outputs:battery_soc
+    double outputs:battery_soc.connect = </FLIP/Battery.outputs:soc_out>
+    double outputs:battery_drained
+    double outputs:battery_drained.connect = </FLIP/Battery.outputs:drained>
     def "Chassis"
     {
         double3 xformOp:scale = (1.476, 0.396, 2.116)
@@ -2642,21 +2642,21 @@ def Xform "FLIP" (
         uniform token info:implementationSource = "sourceAsset"
         uniform asset info:sourceAsset = @twin:/components/rover/flip/models/FlipManualSteering.mo@
         float outputs:demand
-        float inputs:steer
-        float inputs:steer.connect = </FLIP.inputs:steer>
-        float inputs:program_active
-        float inputs:program_active.connect = </FLIP.inputs:program_active>
         double inputs:velocity_x
         double inputs:velocity_x.connect = </FLIP.inputs:autopilot_velocity_x>
         double inputs:velocity_z
         double inputs:velocity_z.connect = </FLIP.inputs:autopilot_velocity_z>
-        float inputs:yaw_rate
-        float inputs:yaw_rate.connect = </FLIP.inputs:autopilot_yaw_rate>
         custom float outputs:throttle_demand = 0.0
-        custom float inputs:throttle
-        float inputs:throttle.connect = </FLIP.inputs:throttle>
-        custom float inputs:yaw
-        float inputs:yaw.connect = </FLIP.inputs:autopilot_yaw>
+        custom double inputs:steer
+        double inputs:steer.connect = </FLIP.inputs:steer>
+        custom double inputs:program_active
+        double inputs:program_active.connect = </FLIP.inputs:program_active>
+        custom double inputs:yaw_rate
+        double inputs:yaw_rate.connect = </FLIP.inputs:autopilot_yaw_rate>
+        custom double inputs:throttle
+        double inputs:throttle.connect = </FLIP.inputs:throttle>
+        custom double inputs:yaw
+        double inputs:yaw.connect = </FLIP.inputs:autopilot_yaw>
     }
     over "Drivetrain"
     {
