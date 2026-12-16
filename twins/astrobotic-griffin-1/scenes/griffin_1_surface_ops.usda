@@ -49,6 +49,27 @@ def Xform "Griffin1SurfaceOps" (
         custom token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
         custom double3 xformOp:rotateXYZ = (-31.65, 45.0, 0.0)
     }
+    def Scope "Navigation" (
+        doc = "Plan view with the mouse, 3D view (C), driving and sending FLIP (lunco://scenarios/twin_navigation.rhai). The box covers the landing zone, the ramp and the base site."
+    )
+    {
+        double3 lunco:navigation:boundsMin = (-150.0, -30.0, -150.0)
+        double3 lunco:navigation:boundsMax = (150.0, 90.0, 150.0)
+        double lunco:navigation:startDistance = 45.0
+        double lunco:navigation:minDistance = 3.0
+        double lunco:navigation:maxDistance = 400.0
+        double lunco:navigation:sendThrottle = 0.6
+        double lunco:navigation:arriveRadius = 1.5
+        def Scope "Program" (
+            prepend apiSchemas = ["LunCoProgramAPI", "LunCoUiSchemaAPI"]
+        )
+        {
+            uniform token info:implementationSource = "sourceAsset"
+            uniform asset info:sourceAsset = @lunco://scenarios/twin_navigation.rhai@
+            string lunco:ui:surfaceId = "twin-navigation"
+            string lunco:ui:visibilityMode = "always"
+        }
+    }
     def Xform "TrackingCameraStation" (
         prepend references = @twin:/components/cameras/object_tracking_camera.usda@</ObjectTrackingCamera>
         doc = "Ground-level virtual two-axis tracking camera at the marked south-east landing-site overlook; no rendered mast or camera body."
