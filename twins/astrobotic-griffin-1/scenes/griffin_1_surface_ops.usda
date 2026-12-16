@@ -51,6 +51,7 @@ def Xform "Griffin1SurfaceOps" (
     }
     def Scope "Navigation" (
         doc = "Plan view with the mouse, 3D view (C), driving and sending FLIP (lunco://scenarios/twin_navigation.rhai). The box covers the landing zone, the ramp and the base site."
+        prepend apiSchemas = ["LunCoNavigationAPI"]
     )
     {
         double3 lunco:navigation:boundsMin = (-150.0, -30.0, -150.0)
@@ -60,6 +61,7 @@ def Xform "Griffin1SurfaceOps" (
         double lunco:navigation:maxDistance = 400.0
         double lunco:navigation:sendThrottle = 0.6
         double lunco:navigation:arriveRadius = 1.5
+        rel lunco:navigation:focus = </Griffin1SurfaceOps/Lander>
         def Scope "Program" (
             prepend apiSchemas = ["LunCoProgramAPI", "LunCoUiSchemaAPI"]
         )
