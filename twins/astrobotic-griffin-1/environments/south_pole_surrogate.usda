@@ -68,6 +68,7 @@ def Xform "SouthPoleSurrogate" (
         custom double lunco:soil:frictionAngleDeg = 38.5
         custom double lunco:soil:unitWeight = 2468.88
         custom double lunco:soil:shearLength = 0.025
+        bool lunco:terrain:horizonShadows = true
         def Xform "dem" (
             prepend apiSchemas = ["LunCoTerrainLayerAPI"]
         )
