@@ -8206,6 +8206,7 @@ def Xform "Griffin1" (
                 double inputs:gas_gamma.connect = </Griffin1/MainEnginePresentation/Engine01.inputs:nozzle_gamma_out>
                 custom double inputs:nozzle_exit_radius_m
                 double inputs:nozzle_exit_radius_m.connect = </Griffin1/MainEnginePresentation/Engine01.inputs:nozzle_exit_radius_m>
+                uniform double lunco:program:communicationPeriod = 0.03333333333333333
             }
             def Scope "Wall" (
                 prepend apiSchemas = ["LunCoProgramAPI"]
@@ -8257,6 +8258,7 @@ def Xform "Griffin1" (
                 custom float outputs:render_middle_temperature_k = 0.0
                 custom float outputs:render_exit_temperature_k = 0.0
                 custom float outputs:render_nozzle_length_m = 0.0
+                uniform double lunco:program:communicationPeriod = 0.03333333333333333
             }
         }
         def Scope "Engine02" (
@@ -8381,6 +8383,7 @@ def Xform "Griffin1" (
                 double inputs:gas_gamma.connect = </Griffin1/MainEnginePresentation/Engine02.inputs:nozzle_gamma_out>
                 custom double inputs:nozzle_exit_radius_m
                 double inputs:nozzle_exit_radius_m.connect = </Griffin1/MainEnginePresentation/Engine02.inputs:nozzle_exit_radius_m>
+                uniform double lunco:program:communicationPeriod = 0.03333333333333333
             }
             def Scope "Wall" (
                 prepend apiSchemas = ["LunCoProgramAPI"]
@@ -8432,6 +8435,7 @@ def Xform "Griffin1" (
                 custom float outputs:render_middle_temperature_k = 0.0
                 custom float outputs:render_exit_temperature_k = 0.0
                 custom float outputs:render_nozzle_length_m = 0.0
+                uniform double lunco:program:communicationPeriod = 0.03333333333333333
             }
         }
         def Scope "Engine03" (
@@ -8556,6 +8560,7 @@ def Xform "Griffin1" (
                 double inputs:gas_gamma.connect = </Griffin1/MainEnginePresentation/Engine03.inputs:nozzle_gamma_out>
                 custom double inputs:nozzle_exit_radius_m
                 double inputs:nozzle_exit_radius_m.connect = </Griffin1/MainEnginePresentation/Engine03.inputs:nozzle_exit_radius_m>
+                uniform double lunco:program:communicationPeriod = 0.03333333333333333
             }
             def Scope "Wall" (
                 prepend apiSchemas = ["LunCoProgramAPI"]
@@ -8607,6 +8612,7 @@ def Xform "Griffin1" (
                 custom float outputs:render_middle_temperature_k = 0.0
                 custom float outputs:render_exit_temperature_k = 0.0
                 custom float outputs:render_nozzle_length_m = 0.0
+                uniform double lunco:program:communicationPeriod = 0.03333333333333333
             }
         }
         def Scope "Engine04" (
@@ -8731,6 +8737,7 @@ def Xform "Griffin1" (
                 double inputs:gas_gamma.connect = </Griffin1/MainEnginePresentation/Engine04.inputs:nozzle_gamma_out>
                 custom double inputs:nozzle_exit_radius_m
                 double inputs:nozzle_exit_radius_m.connect = </Griffin1/MainEnginePresentation/Engine04.inputs:nozzle_exit_radius_m>
+                uniform double lunco:program:communicationPeriod = 0.03333333333333333
             }
             def Scope "Wall" (
                 prepend apiSchemas = ["LunCoProgramAPI"]
@@ -8782,6 +8789,7 @@ def Xform "Griffin1" (
                 custom float outputs:render_middle_temperature_k = 0.0
                 custom float outputs:render_exit_temperature_k = 0.0
                 custom float outputs:render_nozzle_length_m = 0.0
+                uniform double lunco:program:communicationPeriod = 0.03333333333333333
             }
         }
         def Scope "Engine05" (
@@ -8906,6 +8914,7 @@ def Xform "Griffin1" (
                 double inputs:gas_gamma.connect = </Griffin1/MainEnginePresentation/Engine05.inputs:nozzle_gamma_out>
                 custom double inputs:nozzle_exit_radius_m
                 double inputs:nozzle_exit_radius_m.connect = </Griffin1/MainEnginePresentation/Engine05.inputs:nozzle_exit_radius_m>
+                uniform double lunco:program:communicationPeriod = 0.03333333333333333
             }
             def Scope "Wall" (
                 prepend apiSchemas = ["LunCoProgramAPI"]
@@ -8957,6 +8966,7 @@ def Xform "Griffin1" (
                 custom float outputs:render_middle_temperature_k = 0.0
                 custom float outputs:render_exit_temperature_k = 0.0
                 custom float outputs:render_nozzle_length_m = 0.0
+                uniform double lunco:program:communicationPeriod = 0.03333333333333333
             }
         }
         def Scope "Engine06" (
@@ -9081,6 +9091,7 @@ def Xform "Griffin1" (
                 double inputs:gas_gamma.connect = </Griffin1/MainEnginePresentation/Engine06.inputs:nozzle_gamma_out>
                 custom double inputs:nozzle_exit_radius_m
                 double inputs:nozzle_exit_radius_m.connect = </Griffin1/MainEnginePresentation/Engine06.inputs:nozzle_exit_radius_m>
+                uniform double lunco:program:communicationPeriod = 0.03333333333333333
             }
             def Scope "Wall" (
                 prepend apiSchemas = ["LunCoProgramAPI"]
@@ -9132,6 +9143,7 @@ def Xform "Griffin1" (
                 custom float outputs:render_middle_temperature_k = 0.0
                 custom float outputs:render_exit_temperature_k = 0.0
                 custom float outputs:render_nozzle_length_m = 0.0
+                uniform double lunco:program:communicationPeriod = 0.03333333333333333
             }
         }
         def Scope "Engine07" (
@@ -9256,6 +9268,7 @@ def Xform "Griffin1" (
                 double inputs:gas_gamma.connect = </Griffin1/MainEnginePresentation/Engine07.inputs:nozzle_gamma_out>
                 custom double inputs:nozzle_exit_radius_m
                 double inputs:nozzle_exit_radius_m.connect = </Griffin1/MainEnginePresentation/Engine07.inputs:nozzle_exit_radius_m>
+                uniform double lunco:program:communicationPeriod = 0.03333333333333333
             }
             def Scope "Wall" (
                 prepend apiSchemas = ["LunCoProgramAPI"]
@@ -9307,6 +9320,7 @@ def Xform "Griffin1" (
                 custom float outputs:render_middle_temperature_k = 0.0
                 custom float outputs:render_exit_temperature_k = 0.0
                 custom float outputs:render_nozzle_length_m = 0.0
+                uniform double lunco:program:communicationPeriod = 0.03333333333333333
             }
         }
     }

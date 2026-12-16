@@ -20,6 +20,11 @@ fn main_engine_presentation_path(root) { root + "/MainEnginePresentation" }
 fn main_engine_presentation_network(root, name) { main_engine_presentation_path(root) + "/" + name }
 fn main_engine_plume_path(root, name) { main_engine_presentation_network(root, name) + "/Plume" }
 fn main_engine_wall_path(root, name) { main_engine_presentation_network(root, name) + "/Wall" }
+// Both members of one presentation network exchange values every 1/30 s of
+// simulation time (two ticks at the default 60 Hz) and hold them between
+// exchanges. The glow and plume shape need no faster update, and the seven
+// networks were the largest Modelica cost in the surface-ops scene.
+fn main_engine_presentation_period_s() { 1.0 / 30.0 }
 // The presentation root's boundary input for one MainPropulsion producer.
 // Chamber signals arrive through the MainPropulsion root's published
 // `<engine>_<output>` ports: the chamber inherits its outputs from
@@ -453,6 +458,10 @@ fn griffin_main_engine_presentation_plan(doc, edit_target, root, name) {
         #{SetAttribute:#{edit_target:edit_target,path:presentation,name:"collection:components:expansionRule",
             type_name:"token",value:"\"explicitOnly\""}},
         #{SetRelationship:#{edit_target:edit_target,path:presentation,name:"collection:components:includes",targets:members}}];
+    for member in members {
+        ops.push(#{SetAttribute:#{edit_target:edit_target,path:member,name:"lunco:program:communicationPeriod",
+            type_name:"double",value:main_engine_presentation_period_s().to_string()}});
+    }
     let routes=network_boundary::route_external_inputs_plan(doc,edit_target,presentation,members,
         |prim,property| main_engine_presentation_input(prim,property));
     if !routes.ok {return support::plan_error("griffin_propulsion_assembly", routes.error);}
