@@ -7,7 +7,7 @@ runtime_ui = "media/griffin_flip/ui/runtime_surfaces.json"
 
 [requires]
 engine = "0.6.0-dev"
-"modelica.LunCo" = "1.0.0"
+"modelica.LunCo" = "2.0.0"
 
 [usd]
 default_scene = "scenes/griffin_1_surface_ops.usda"
