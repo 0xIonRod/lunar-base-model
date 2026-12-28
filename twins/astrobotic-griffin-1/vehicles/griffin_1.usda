@@ -38,6 +38,9 @@ def Xform "Griffin1" (
     float inputs:ang_authority = 0.6000000238418579
     float inputs:command_tilt_limit_rad = 0.3499999940395355
     float inputs:attitude_hold = 1.0
+    float inputs:touchdown_ground_speed_mps = 0.05 (
+        doc = "Horizontal speed below which four-pad contact counts as touchdown. It is GR-036's landingMaxGroundSpeedMps: Griffin reports a landing only once it moves no faster than the settling limit."
+    )
     float inputs:hold_kp = 4.0 (
         customData = {
     double max = 12.0
