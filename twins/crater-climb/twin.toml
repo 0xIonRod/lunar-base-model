@@ -1,0 +1,6 @@
+name = "crater-climb"
+version = "0.1.0"
+uuid = "9fa4c0d2-278c-41b4-a64c-0de50bf7358a"
+
+[usd]
+default_scene = "scenes/crater_climb.usda"

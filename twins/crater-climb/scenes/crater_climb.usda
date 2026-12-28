@@ -1,0 +1,69 @@
+#usda 1.0
+(
+    defaultPrim = "CraterClimb"
+    upAxis = "Y"
+    metersPerUnit = 1.0
+)
+
+def Xform "CraterClimb" (
+    prepend apiSchemas = ["LunCoEpochAPI"]
+    kind = "assembly"
+    doc = "Motor sizing study: two identical rovers climb out of a crater in lunar gravity. Only the drive motor size differs. Rover A's motor comes from a weight-and-slope formula; rover B's from a run that counts the loss inside the gearbox."
+)
+{
+    custom double lunco:anchor:lat = -84.72672255
+    custom double lunco:anchor:lon = 29.14428685
+    custom double lunco:anchor:height = 0.0
+    custom int lunco:anchor:body = 301
+    double lunco:time:epochJd = 2461395.5
+    def PhysicsScene "PhysicsScene"
+    {
+        vector3f physics:gravityDirection = (0.0, -1.0, 0.0)
+        float physics:gravityMagnitude = 1.6200000047683716
+    }
+    def DistantLight "Sun" (
+        prepend references = @lunco://lighting/sun.usda@</Sun>
+    )
+    {
+    }
+    def "SolarSystem" (
+        prepend references = @lunco://celestial/solar_system.usda@</SolarSystem>
+    )
+    {
+    }
+    def Xform "Environment" (
+        prepend references = @twin:/environments/crater_site.usda@</CraterSite>
+    )
+    {
+    }
+    def Camera "Avatar" (
+        prepend references = @lunco://components/cameras/lunar_surface_camera.usda@</LunarSurfaceCamera>
+        prepend apiSchemas = ["LunCoAvatarAPI"]
+    )
+    {
+        uniform bool lunco:avatar = true
+        custom token lunco:cameraMode = "freeflight"
+        custom double3 xformOp:translate = (30.0, 30.0, 30.0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        custom double3 xformOp:rotateXYZ = (-31.65, 45.0, 0.0)
+    }
+    def Xform "StarfieldSky" (
+        prepend references = @lunco://components/environment/starfield_sky.usda@</StarfieldSky>
+    )
+    {
+    }
+    def Xform "RoverA" (
+        prepend references = @lunco://vessels/rovers/variants/rover_easy.usda@</RoverEasy>
+    )
+    {
+        custom double3 xformOp:translate = (0.0, 2.0, -4.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def Xform "RoverB" (
+        prepend references = @lunco://vessels/rovers/variants/rover_easy.usda@</RoverEasy>
+    )
+    {
+        custom double3 xformOp:translate = (0.0, 2.0, 4.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+}

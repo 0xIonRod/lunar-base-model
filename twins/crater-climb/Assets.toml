@@ -1,0 +1,64 @@
+# Crater-climb study terrain: source declaration and reproducible native recipe.
+# Same LROC NAC source and window as the Griffin-1 Twin's NOBILE03 site, so the
+# ground is measured lunar south-pole relief. The study crater itself is an
+# authored terrain edit in environments/crater_site.usda, sized like the real
+# craters beside it, whose shadowed interiors are missing from this source.
+
+[nobile03_dem]
+name = "LROC NAC DTM NOBILE03 (4 m/pixel polar-stereographic DEM)"
+url = "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/NAC_DTM/NOBILE03/NAC_DTM_NOBILE03.TIF"
+dest = "sources/nobile03/NAC_DTM_NOBILE03.TIF"
+sha256 = "952f4b898e03fc10e7cdda5ee8e95c8f7c20ba669b7cd5d3e20589d489081f02"
+recommended = true
+
+[nobile03_dem.process]
+kind = "pipeline"
+output = "terrain/nobile03"
+output_root = "cache"
+center_lat = -84.72672255
+center_lon = 29.14428685
+window_m = 2048.0
+target_resolution = [513, 513]
+source_height_offset_m = -5187.322
+frame = "MOON_ME"
+
+[nobile03_dem.process.pipeline]
+artifacts = [
+  { from = "dem", source = "materials/textures/heightmap.tif", path = "materials/textures/heightmap.tif", kind = "dem", dimensions = [513, 513] },
+  { from = "albedo", path = "materials/textures/albedo.png", kind = "image", dimensions = [2048, 2048] },
+  { from = "coverage", path = "materials/textures/coverage.png", kind = "image", dimensions = [513, 513] },
+]
+
+[nobile03_dem.process.pipeline.sources.ortho]
+name = "LROC NOBILE03 M1101097181 orthophoto (0.90 m/pixel)"
+url = "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/EXTRAS/BROWSE/NAC_DTM/NOBILE03/NAC_DTM_NOBILE03_M1101097181_90CM.TIF"
+dest = "sources/nobile03/NAC_DTM_NOBILE03_M1101097181_90CM.TIF"
+sha256 = "bf825b560c796d8507f9d05f2e646b572b58369ca553d59f407dd305d7d22dbc"
+
+[nobile03_dem.process.pipeline.sources.label]
+name = "LROC NAC DTM NOBILE03 source provenance label"
+url = "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/NAC_DTM/NOBILE03/NAC_DTM_NOBILE03.LBL"
+dest = "sources/nobile03/NAC_DTM_NOBILE03.LBL"
+sha256 = "a208196171bfb777554e8e9ae840339135f99f28d7fe4ce0e3be60f9937e5906"
+
+[[nobile03_dem.process.pipeline.steps]]
+id = "dem"
+input = "source"
+kind = "dem"
+output = "dem"
+
+[[nobile03_dem.process.pipeline.steps]]
+id = "albedo"
+input = "ortho"
+kind = "albedo"
+output = "albedo.png"
+target_resolution = [2048, 2048]
+albedo_base_linear = 0.13
+albedo_detail_strength = 0.9
+albedo_illumination_radius_m = 40.0
+
+[[nobile03_dem.process.pipeline.steps]]
+id = "coverage"
+input = "source"
+kind = "coverage"
+output = "coverage.png"
