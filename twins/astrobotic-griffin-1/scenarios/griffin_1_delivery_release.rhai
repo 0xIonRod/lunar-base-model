@@ -13,6 +13,11 @@ const LANDER_PATH = ROOT + "/Lander";
 const ROVER_PATH = ROOT + "/Rover";
 const DOCK_PATH = ROOT + "/PayloadDock";
 
+fn simulation_dependencies(me, ctx) {
+    #{modelica_entities: [find_path(LANDER_PATH)], entity_reads: [], entity_writes: [],
+      query_reads: [], required_inputs: []}
+}
+
 fn on_start(me, ctx) {
     this.lander = find(LANDER_PATH);
     this.rover = find(ROVER_PATH);
