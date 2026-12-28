@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    defaultPrim = "Griffin1SurfaceOps"
+    upAxis = "Y"
+    metersPerUnit = 1.0
+    doc = "What-is-LunCoSim film: the dead rover in the lunar night (night_dead.usda) together with the two-run night model (NightCompare.mo), so the workbench shows the 3D scene and the battery comparison at once."
+)
+
+def Xform "Griffin1SurfaceOps" (
+    prepend references = @twin:/media/what_is_luncosim/night_dead.usda@</Griffin1SurfaceOps>
+)
+{
+    def Xform "Night" (
+        prepend apiSchemas = ["LunCoProgramAPI"]
+    )
+    {
+        uniform token info:implementationSource = "sourceAsset"
+        uniform asset info:sourceAsset = @twin:/media/what_is_luncosim/NightCompare.mo@
+        uniform token info:sourceAsset:subIdentifier = "NightCompare"
+        double inputs:run = 1.0
+        double outputs:rover_awake = 75.35
+        double outputs:rover_asleep = 75.35
+        double outputs:awake_battery_temp = 11.05
+        double outputs:asleep_battery_temp = 11.05
+        double outputs:day = 1.0
+    }
+}

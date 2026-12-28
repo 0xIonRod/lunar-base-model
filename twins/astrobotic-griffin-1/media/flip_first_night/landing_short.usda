@@ -1,0 +1,165 @@
+#usda 1.0
+(
+    defaultPrim = "Griffin1SurfaceOps"
+    upAxis = "Y"
+    metersPerUnit = 1.0
+)
+
+def Xform "World"
+{
+}
+
+def Xform "Griffin1SurfaceOps" (
+    prepend references = @twin:/scenes/griffin_1_surface_ops.usda@</Griffin1SurfaceOps>
+)
+{
+    def Camera "LandCam" (
+        prepend references = @lunco://components/cameras/lunar_surface_camera.usda@</LunarSurfaceCamera>
+    )
+    {
+        uniform token lunco:cameraRole = "viewport"
+        uniform token lunco:cameraPose = "authored"
+        float focalLength = 20.0
+        custom double3 xformOp:translate = (19.5, 4.05, 21.5)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def BasisCurves "LandPath" (
+        prepend apiSchemas = ["LunCoCameraPathAPI"]
+    )
+    {
+        uniform token type = "cubic"
+        uniform token basis = "catmullRom"
+        uniform token wrap = "nonperiodic"
+        int[] curveVertexCounts = [6]
+        point3f[] points = [(21.0, 4.25, 23.0), (19.5, 4.050000190734863, 21.5), (18.200000762939453, 3.8499999046325684, 20.0), (16.899999618530273, 3.6500000953674316, 18.5), (15.600000381469727, 3.5, 17.0), (14.300000190734863, 3.4000000953674316, 15.600000381469727)]
+        double lunco:path:duration = 16.0
+        token lunco:path:clock = "sim"
+        rel lunco:path:camera = </Griffin1SurfaceOps/LandCam>
+        rel lunco:path:lookAt = </Griffin1SurfaceOps/Lander>
+    }
+    over "LandingTarget"
+    {
+        token visibility = "invisible"
+    }
+    over "Lander"
+    {
+        over "Nozzle"
+        {
+            over "MainEngineCluster"
+            {
+                over "Engine01"
+                {
+                    over "Exhaust"
+                    {
+                        over "Looks"
+                        {
+                            over "Flame_Mat"
+                            {
+                                over "Surface"
+                                {
+                                    float inputs:flicker = 0.15000000596046448
+                                }
+                            }
+                        }
+                    }
+                }
+                over "Engine02"
+                {
+                    over "Exhaust"
+                    {
+                        over "Looks"
+                        {
+                            over "Flame_Mat"
+                            {
+                                over "Surface"
+                                {
+                                    float inputs:flicker = 0.15000000596046448
+                                }
+                            }
+                        }
+                    }
+                }
+                over "Engine03"
+                {
+                    over "Exhaust"
+                    {
+                        over "Looks"
+                        {
+                            over "Flame_Mat"
+                            {
+                                over "Surface"
+                                {
+                                    float inputs:flicker = 0.15000000596046448
+                                }
+                            }
+                        }
+                    }
+                }
+                over "Engine04"
+                {
+                    over "Exhaust"
+                    {
+                        over "Looks"
+                        {
+                            over "Flame_Mat"
+                            {
+                                over "Surface"
+                                {
+                                    float inputs:flicker = 0.15000000596046448
+                                }
+                            }
+                        }
+                    }
+                }
+                over "Engine05"
+                {
+                    over "Exhaust"
+                    {
+                        over "Looks"
+                        {
+                            over "Flame_Mat"
+                            {
+                                over "Surface"
+                                {
+                                    float inputs:flicker = 0.15000000596046448
+                                }
+                            }
+                        }
+                    }
+                }
+                over "Engine06"
+                {
+                    over "Exhaust"
+                    {
+                        over "Looks"
+                        {
+                            over "Flame_Mat"
+                            {
+                                over "Surface"
+                                {
+                                    float inputs:flicker = 0.15000000596046448
+                                }
+                            }
+                        }
+                    }
+                }
+                over "Engine07"
+                {
+                    over "Exhaust"
+                    {
+                        over "Looks"
+                        {
+                            over "Flame_Mat"
+                            {
+                                over "Surface"
+                                {
+                                    float inputs:flicker = 0.15000000596046448
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

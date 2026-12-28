@@ -1,0 +1,82 @@
+#usda 1.0
+(
+    defaultPrim = "Griffin1SurfaceOps"
+    upAxis = "Y"
+    metersPerUnit = 1.0
+)
+
+def Xform "World"
+{
+}
+
+def Xform "Griffin1SurfaceOps" (
+    prepend references = @twin:/scenes/flip_cad_drive.usda@</Griffin1SurfaceOps>
+)
+{
+    over "FLIP"
+    {
+        over "SolarMechanism"
+        {
+            over "Controller"
+            {
+                double inputs:command_deg = 0.0
+            }
+        }
+    }
+    over "Environment"
+    {
+        over "Terrain"
+        {
+            over "dem"
+            {
+                asset lunco:layer:demSource = @twin:/.cache/terrain/nobile_regional@
+                float lunco:layer:windowM = 16384.0
+                int lunco:layer:targetRes = 1025
+            }
+        }
+        over "Looks"
+        {
+            over "RegolithSurface"
+            {
+                over "Shader"
+                {
+                    custom float inputs:weight_albedo = 0.0
+                }
+            }
+        }
+    }
+    def Xform "Sky" (
+        prepend references = @lunco://components/environment/starfield_sky.usda@</StarfieldSky>
+    )
+    {
+    }
+    def Camera "OpeningCam" (
+        prepend references = @lunco://components/cameras/lunar_surface_camera.usda@</LunarSurfaceCamera>
+    )
+    {
+        uniform token lunco:cameraRole = "viewport"
+        uniform token lunco:cameraPose = "authored"
+        float focalLength = 25.0
+        custom double3 xformOp:translate = (2864.968, -212.837, -3025.388)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def Xform "OpeningAim"
+    {
+        custom double3 xformOp:translate = (-494.39, 310.93, -8011.3)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def BasisCurves "OpeningPath" (
+        prepend apiSchemas = ["LunCoCameraPathAPI"]
+    )
+    {
+        uniform token type = "cubic"
+        uniform token basis = "catmullRom"
+        uniform token wrap = "nonperiodic"
+        int[] curveVertexCounts = [6]
+        point3f[] points = [(2879.512939453125, -211.06100463867188, -2999.14990234375), (2864.968017578125, -212.83700561523438, -3025.387939453125), (2850.424072265625, -214.53199768066406, -3051.626953125), (2835.8798828125, -214.73199462890625, -3077.864990234375), (2821.3349609375, -214.1219940185547, -3104.10400390625), (2806.791015625, -213.8979949951172, -3130.343017578125)]
+        double lunco:path:duration = 10.0
+        token lunco:path:clock = "sim"
+        rel lunco:path:camera = </Griffin1SurfaceOps/OpeningCam>
+        rel lunco:path:lookAt = </Griffin1SurfaceOps/OpeningAim>
+    }
+}

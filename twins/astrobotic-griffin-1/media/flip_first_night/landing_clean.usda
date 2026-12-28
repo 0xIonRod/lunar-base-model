@@ -1,0 +1,54 @@
+#usda 1.0
+(
+    defaultPrim = "Griffin1SurfaceOps"
+    upAxis = "Y"
+    metersPerUnit = 1.0
+    doc = "landing_short with regional terrain behind the local tile and the altimeter hit ball and landing marker removed from the picture."
+)
+
+def Xform "World"
+{
+}
+
+def Xform "Griffin1SurfaceOps" (
+    prepend references = @twin:/media/flip_first_night/landing_short.usda@</Griffin1SurfaceOps>
+)
+{
+    over "LandingTarget"
+    {
+        over "Dome" (
+            active = false
+        )
+        {
+        }
+        over "SurfaceMark" (
+            active = false
+        )
+        {
+        }
+    }
+    over "Environment"
+    {
+        over "Terrain"
+        {
+            over "dem"
+            {
+                asset lunco:layer:regionalDemSource = @twin:/.cache/terrain/nobile_regional@
+                double lunco:layer:regionalBlendM = 300.0
+                double lunco:layer:regionalHeightOffsetM = 0.0
+                uniform token lunco:layer:localFrame = "MOON_ME"
+            }
+        }
+    }
+    over "Lander"
+    {
+        over "Altimeter"
+        {
+            over "Hit"
+            {
+                double radius = 0.001
+                token visibility = "invisible"
+            }
+        }
+    }
+}

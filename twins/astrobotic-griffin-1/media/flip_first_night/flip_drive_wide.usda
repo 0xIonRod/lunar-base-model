@@ -1,0 +1,26 @@
+#usda 1.0
+(
+    defaultPrim = "Griffin1SurfaceOps"
+    upAxis = "Y"
+    metersPerUnit = 1.0
+    doc = "flip_drive with the film camera further away, so the whole rover stays in a vertical frame."
+)
+
+def Xform "World"
+{
+}
+
+def Xform "Griffin1SurfaceOps" (
+    prepend references = @twin:/media/flip_first_night/flip_drive.usda@</Griffin1SurfaceOps>
+)
+{
+    over "MissionCam"
+    {
+        custom double3 xformOp:translate = (8.53, 1.28, -12.71)
+    }
+    over "MissionPath"
+    {
+        point3f[] points = [(8.68, 1.28, -13.33), (8.53, 1.28, -12.71), (8.37, 1.35, -11.78), (8.37, 1.42, -10.85), (8.53, 1.49, -9.92), (8.84, 1.49, -8.99)]
+        double lunco:path:duration = 13.0
+    }
+}

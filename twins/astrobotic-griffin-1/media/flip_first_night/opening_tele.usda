@@ -1,0 +1,25 @@
+#usda 1.0
+(
+    defaultPrim = "Griffin1SurfaceOps"
+    upAxis = "Y"
+    metersPerUnit = 1.0
+    doc = "Opening with a longer lens: the held camera of opening_static turned toward the part of the sky where the thinning Earth and the setting Sun meet over the ridge."
+)
+
+def Xform "World"
+{
+}
+
+def Xform "Griffin1SurfaceOps" (
+    prepend references = @twin:/media/flip_first_night/opening_static.usda@</Griffin1SurfaceOps>
+)
+{
+    over "OpeningCam"
+    {
+        float focalLength = 40.0
+    }
+    over "OpeningAim"
+    {
+        custom double3 xformOp:translate = (156.16, 814.11, -8346.7)
+    }
+}

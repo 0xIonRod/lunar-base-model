@@ -1,0 +1,364 @@
+#usda 1.0
+(
+    defaultPrim = "Griffin1SurfaceOps"
+    upAxis = "Y"
+    metersPerUnit = 1.0
+)
+
+def Xform "World"
+{
+}
+
+def Xform "Griffin1SurfaceOps" (
+    prepend references = @twin:/scenes/flip_cad_drive.usda@</Griffin1SurfaceOps>
+)
+{
+    over "FLIP"
+    {
+        over "SolarMechanism"
+        {
+            over "Controller"
+            {
+                double inputs:command_deg = 0.0
+            }
+        }
+    }
+    over "Environment"
+    {
+        over "Terrain"
+        {
+            over "dem"
+            {
+                asset lunco:layer:demSource = @twin:/.cache/terrain/nobile_regional@
+                float lunco:layer:windowM = 16384.0
+                int lunco:layer:targetRes = 1025
+            }
+            def Xform "FilmCraters" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "craters"
+                float lunco:layer:density = 0.800000011920929
+                float lunco:layer:sizeMode = 22.0
+                float lunco:layer:depthRatio = 0.20000000298023224
+                int64 lunco:layer:seed = 12345
+            }
+            def Xform "FilmOverzoom" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "overzoom"
+                float lunco:layer:amplitude = 0.05000000074505806
+                float lunco:layer:reliefScale = 2.0
+                float lunco:layer:maxFeature = 12.0
+                float lunco:layer:minFeature = 0.4000000059604645
+                float lunco:layer:density = 0.8999999761581421
+                int64 lunco:layer:seed = 424242
+            }
+            def Xform "FilmRock00" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "rock"
+                float lunco:layer:x = 2832.590087890625
+                float lunco:layer:z = -3062.5400390625
+                float lunco:layer:size = 0.6600000262260437
+                int64 lunco:layer:seed = 100
+            }
+            def Xform "FilmRock01" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "rock"
+                float lunco:layer:x = 2854.2099609375
+                float lunco:layer:z = -3043.25
+                float lunco:layer:size = 0.3199999928474426
+                int64 lunco:layer:seed = 101
+            }
+            def Xform "FilmRock02" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "rock"
+                float lunco:layer:x = 2854.429931640625
+                float lunco:layer:z = -3042.3798828125
+                float lunco:layer:size = 0.25
+                int64 lunco:layer:seed = 102
+            }
+            def Xform "FilmRock03" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "rock"
+                float lunco:layer:x = 2818.5
+                float lunco:layer:z = -3074.909912109375
+                float lunco:layer:size = 0.25
+                int64 lunco:layer:seed = 103
+            }
+            def Xform "FilmRock04" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "rock"
+                float lunco:layer:x = 2838.56005859375
+                float lunco:layer:z = -3086.1298828125
+                float lunco:layer:size = 0.25
+                int64 lunco:layer:seed = 104
+            }
+            def Xform "FilmRock05" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "rock"
+                float lunco:layer:x = 2848.050048828125
+                float lunco:layer:z = -3056.31005859375
+                float lunco:layer:size = 1.5299999713897705
+                int64 lunco:layer:seed = 105
+            }
+            def Xform "FilmRock06" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "rock"
+                float lunco:layer:x = 2809.860107421875
+                float lunco:layer:z = -3105.02001953125
+                float lunco:layer:size = 1.649999976158142
+                int64 lunco:layer:seed = 106
+            }
+            def Xform "FilmRock07" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "rock"
+                float lunco:layer:x = 2857.489990234375
+                float lunco:layer:z = -3043.300048828125
+                float lunco:layer:size = 0.28999999165534973
+                int64 lunco:layer:seed = 107
+            }
+            def Xform "FilmRock08" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "rock"
+                float lunco:layer:x = 2847.2099609375
+                float lunco:layer:z = -3045.159912109375
+                float lunco:layer:size = 0.28999999165534973
+                int64 lunco:layer:seed = 108
+            }
+            def Xform "FilmRock09" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "rock"
+                float lunco:layer:x = 2764.5400390625
+                float lunco:layer:z = -3143.81005859375
+                float lunco:layer:size = 0.550000011920929
+                int64 lunco:layer:seed = 109
+            }
+            def Xform "FilmRock10" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "rock"
+                float lunco:layer:x = 2800.929931640625
+                float lunco:layer:z = -3115.780029296875
+                float lunco:layer:size = 0.5
+                int64 lunco:layer:seed = 110
+            }
+            def Xform "FilmRock11" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "rock"
+                float lunco:layer:x = 2851.030029296875
+                float lunco:layer:z = -3040.10009765625
+                float lunco:layer:size = 0.25999999046325684
+                int64 lunco:layer:seed = 111
+            }
+            def Xform "FilmRock12" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "rock"
+                float lunco:layer:x = 2797.72998046875
+                float lunco:layer:z = -3125.52001953125
+                float lunco:layer:size = 0.30000001192092896
+                int64 lunco:layer:seed = 112
+            }
+            def Xform "FilmRock13" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "rock"
+                float lunco:layer:x = 2810.89990234375
+                float lunco:layer:z = -3107.9599609375
+                float lunco:layer:size = 0.28999999165534973
+                int64 lunco:layer:seed = 113
+            }
+            def Xform "FilmRock14" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "rock"
+                float lunco:layer:x = 2797.52001953125
+                float lunco:layer:z = -3158.77001953125
+                float lunco:layer:size = 0.27000001072883606
+                int64 lunco:layer:seed = 114
+            }
+            def Xform "FilmRock15" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "rock"
+                float lunco:layer:x = 2814.89990234375
+                float lunco:layer:z = -3107.60009765625
+                float lunco:layer:size = 1.2599999904632568
+                int64 lunco:layer:seed = 115
+            }
+            def Xform "FilmRock16" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "rock"
+                float lunco:layer:x = 2784.169921875
+                float lunco:layer:z = -3130.639892578125
+                float lunco:layer:size = 1.659999966621399
+                int64 lunco:layer:seed = 116
+            }
+            def Xform "FilmRock17" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "rock"
+                float lunco:layer:x = 2851.3798828125
+                float lunco:layer:z = -3045.43994140625
+                float lunco:layer:size = 0.8999999761581421
+                int64 lunco:layer:seed = 117
+            }
+            def Xform "FilmRock18" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "rock"
+                float lunco:layer:x = 2850.3701171875
+                float lunco:layer:z = -3048.489990234375
+                float lunco:layer:size = 0.25
+                int64 lunco:layer:seed = 118
+            }
+            def Xform "FilmRock19" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "rock"
+                float lunco:layer:x = 2815.010009765625
+                float lunco:layer:z = -3131.93994140625
+                float lunco:layer:size = 0.5299999713897705
+                int64 lunco:layer:seed = 119
+            }
+            def Xform "FilmRock20" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "rock"
+                float lunco:layer:x = 2762.090087890625
+                float lunco:layer:z = -3162.7099609375
+                float lunco:layer:size = 0.75
+                int64 lunco:layer:seed = 120
+            }
+            def Xform "FilmRock21" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "rock"
+                float lunco:layer:x = 2814.760009765625
+                float lunco:layer:z = -3112.6201171875
+                float lunco:layer:size = 0.38999998569488525
+                int64 lunco:layer:seed = 121
+            }
+            def Xform "FilmRock22" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "rock"
+                float lunco:layer:x = 2808.489990234375
+                float lunco:layer:z = -3176.949951171875
+                float lunco:layer:size = 0.4099999964237213
+                int64 lunco:layer:seed = 122
+            }
+            def Xform "FilmRock23" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "rock"
+                float lunco:layer:x = 2784.739990234375
+                float lunco:layer:z = -3110.159912109375
+                float lunco:layer:size = 0.7699999809265137
+                int64 lunco:layer:seed = 123
+            }
+            def Xform "FilmRock24" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "rock"
+                float lunco:layer:x = 2827.949951171875
+                float lunco:layer:z = -3131.830078125
+                float lunco:layer:size = 1.0800000429153442
+                int64 lunco:layer:seed = 124
+            }
+            def Xform "FilmRock25" (
+                prepend apiSchemas = ["LunCoTerrainLayerAPI"]
+            )
+            {
+                uniform token lunco:layer = "rock"
+                float lunco:layer:x = 2840.070068359375
+                float lunco:layer:z = -3060.989990234375
+                float lunco:layer:size = 0.699999988079071
+                int64 lunco:layer:seed = 125
+            }
+        }
+        over "Looks"
+        {
+            over "RegolithSurface"
+            {
+                over "Shader"
+                {
+                    custom float inputs:weight_albedo = 0.0
+                }
+            }
+        }
+    }
+    def Xform "Sky" (
+        prepend references = @lunco://components/environment/starfield_sky.usda@</StarfieldSky>
+    )
+    {
+    }
+    def Camera "OpeningCam" (
+        prepend references = @lunco://components/cameras/lunar_surface_camera.usda@</LunarSurfaceCamera>
+    )
+    {
+        uniform token lunco:cameraRole = "viewport"
+        uniform token lunco:cameraPose = "authored"
+        float focalLength = 25.0
+        custom double3 xformOp:translate = (2864.968, -212.837, -3025.388)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def Xform "OpeningAim"
+    {
+        custom double3 xformOp:translate = (-494.39, 310.93, -8011.3)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def BasisCurves "OpeningPath" (
+        prepend apiSchemas = ["LunCoCameraPathAPI"]
+    )
+    {
+        uniform token type = "cubic"
+        uniform token basis = "catmullRom"
+        uniform token wrap = "nonperiodic"
+        int[] curveVertexCounts = [6]
+        point3f[] points = [(2879.512939453125, -211.06100463867188, -2999.14990234375), (2864.968017578125, -212.83700561523438, -3025.387939453125), (2850.424072265625, -214.53199768066406, -3051.626953125), (2835.8798828125, -214.73199462890625, -3077.864990234375), (2821.3349609375, -214.1219940185547, -3104.10400390625), (2806.791015625, -213.8979949951172, -3130.343017578125)]
+        double lunco:path:duration = 10.0
+        token lunco:path:clock = "sim"
+        rel lunco:path:camera = </Griffin1SurfaceOps/OpeningCam>
+        rel lunco:path:lookAt = </Griffin1SurfaceOps/OpeningAim>
+    }
+}

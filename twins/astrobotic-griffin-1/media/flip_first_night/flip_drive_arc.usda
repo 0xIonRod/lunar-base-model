@@ -1,0 +1,26 @@
+#usda 1.0
+(
+    defaultPrim = "Griffin1SurfaceOps"
+    upAxis = "Y"
+    metersPerUnit = 1.0
+    doc = "flip_drive with one continuous arc for the team and tools lines (no cut)."
+)
+
+def Xform "World"
+{
+}
+
+def Xform "Griffin1SurfaceOps" (
+    prepend references = @twin:/media/flip_first_night/flip_drive.usda@</Griffin1SurfaceOps>
+)
+{
+    over "MissionCam"
+    {
+        custom double3 xformOp:translate = (8.6, 1.25, -12.0)
+    }
+    over "MissionPath"
+    {
+        point3f[] points = [(8.5, 1.28, -12.7), (8.6, 1.25, -12.0), (9.0, 1.2, -10.3), (9.4, 1.1, -8.5), (9.5, 1.05, -7.8), (9.5, 1.0, -7.3)]
+        double lunco:path:duration = 32.0
+    }
+}
