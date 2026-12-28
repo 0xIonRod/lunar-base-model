@@ -35,9 +35,10 @@ heading signs, antipodal recovery, tilt, rate readiness and manual authority.
 GR-036 screens the 60-second settling interval against the ten-degree study
 attitude envelope, 0.05 m/s horizontal speed, 0.01 rad/s angular speed and one
 0.35 m pad radius of horizontal displacement, with four-pad contact throughout.
-The interval starts at touchdown, which `vehicles/griffin_1.usda` declares at the
-same 0.05 m/s (`inputs:touchdown_ground_speed_mps`): a lander that still slides
-faster has not landed.
+The interval starts at touchdown. `vehicles/griffin_1.usda` declares it once the
+lander has moved no faster than the same 0.05 m/s (`inputs:touchdown_ground_speed_mps`)
+and stayed quiet for 0.5 s (`inputs:touchdown_dwell_s`): a lander that still slides
+or rocks on its gear has not landed.
 These are project screening choices, not supplier landing ratings or a no-slip
 equilibrium qualification.
 
