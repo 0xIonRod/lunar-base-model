@@ -25,6 +25,8 @@ This is sampled geometric testing, not continuous collision detection, load vali
 
 ## Files
 
+The [README](README.md#get-the-cad-files) says how to get the `.FCStd` and `.png` files.
+
 - `griffin_8_lander.FCStd`: the model.
 - `griffin_7_lander.FCStd`: the rail baseline the builder starts from.
 - `build_griffin_8_body.py`: constructs the body features from Griffin 7.

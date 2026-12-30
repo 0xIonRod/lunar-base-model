@@ -1,14 +1,25 @@
 # Griffin 8 — FreeCAD body and articulated rails
 
-Open **[griffin_8_lander.FCStd](griffin_8_lander.FCStd)** in FreeCAD. It carries the Griffin 7 rail geometry and all 12 hinge expressions. Use FreeCAD 1.1.1.
+Open **[griffin_8_lander.FCStd](https://raw.githubusercontent.com/0xIonRod/lunar-base-model/7e37d3854b896fec5fbeef9c7e81e9fd7cb65dcd/freecad/griffin_8/griffin_8_lander.FCStd)** (download) in FreeCAD. It carries the Griffin 7 rail geometry and all 12 hinge expressions. Use FreeCAD 1.1.1.
 
-![Griffin 8, stowed](griffin_8_stowed.png)
+![Griffin 8, stowed](https://raw.githubusercontent.com/0xIonRod/lunar-base-model/7e37d3854b896fec5fbeef9c7e81e9fd7cb65dcd/freecad/griffin_8/griffin_8_stowed.png)
+
+## Get the CAD files
+
+Git keeps the two models and the pictures in its history, not in the current tree. To put them in this folder, where the scripts look for them, run here:
+
+```sh
+git restore --source=7e37d3854b896fec5fbeef9c7e81e9fd7cb65dcd -- '*.FCStd' '*.png'
+sha256sum -c SHA256SUMS
+```
+
+In a shallow clone, first run `git fetch --depth 1 origin 7e37d3854b896fec5fbeef9c7e81e9fd7cb65dcd`. Without Git, download [griffin_8_lander.FCStd](https://raw.githubusercontent.com/0xIonRod/lunar-base-model/7e37d3854b896fec5fbeef9c7e81e9fd7cb65dcd/freecad/griffin_8/griffin_8_lander.FCStd) and the baseline [griffin_7_lander.FCStd](https://raw.githubusercontent.com/0xIonRod/lunar-base-model/7e37d3854b896fec5fbeef9c7e81e9fd7cb65dcd/freecad/griffin_8/griffin_7_lander.FCStd). Git ignores the files in this folder. To publish a changed model, attach it to a release or another permanent address, and update these links and `SHA256SUMS`.
 
 ## What is included
 
 - Editable native model with 40 new body features: perimeter frame, upper/lower adapter cones, underdeck webs, tank gussets and leg-root yokes.
-- [Structural cutaway](griffin_8_frame_cutaway.png), [underside](griffin_8_body_bottom.png) and [deployed-ramp preview](griffin_8_deployed.png).
-- Griffin 7 baseline required by the incremental body builder, plus build, seating, audit and presentation scripts.
+- [Structural cutaway](https://raw.githubusercontent.com/0xIonRod/lunar-base-model/7e37d3854b896fec5fbeef9c7e81e9fd7cb65dcd/freecad/griffin_8/griffin_8_frame_cutaway.png), [underside](https://raw.githubusercontent.com/0xIonRod/lunar-base-model/7e37d3854b896fec5fbeef9c7e81e9fd7cb65dcd/freecad/griffin_8/griffin_8_body_bottom.png) and [deployed-ramp preview](https://raw.githubusercontent.com/0xIonRod/lunar-base-model/7e37d3854b896fec5fbeef9c7e81e9fd7cb65dcd/freecad/griffin_8/griffin_8_deployed.png).
+- [Griffin 7 baseline](#get-the-cad-files) required by the incremental body builder, plus build, seating, audit and presentation scripts.
 - [Reference notes and limitations](griffin_8_body_notes.md).
 
 This is a reference-informed GLAM-like, five-engine study, not flight CAD; the Twin models the current seven-engine Griffin. Dimensions and mounting details are estimates. The open underside follows the referenced structural architecture. Internal systems and fasteners are not comprehensively modeled.

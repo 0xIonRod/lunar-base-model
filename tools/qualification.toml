@@ -1,6 +1,6 @@
 schema_version = 1
 twin = "twins/astrobotic-griffin-1"
-datasets = ["nobile03_dem"]
+datasets = ["nobile03_dem", "flip_visual_fl", "flip_visual_fr", "flip_visual_rl", "flip_visual_rr"]
 
 [engine]
 repository = "https://github.com/LunCoSim/lunco-sim.git"

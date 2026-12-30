@@ -235,12 +235,12 @@ def provision_twin_datasets(engine: Path, binary: Path, twin: Path,
                 time.sleep(0.25)
             if row is None:
                 raise RuntimeError(f"Twin did not declare required dataset {key}")
-            if row.get("processed") is not True:
-                raise RuntimeError(f"dataset {key} has no native processing recipe")
-
             if row.get("state", {}).get("kind") in {"missing", "failed", "cancelled"}:
                 execute("RequestDataset", {"id": row["id"]})
             row = wait_installed(key)
+            if row.get("processed") is not True:
+                print(f"Twin dataset ready: {key}", flush=True)
+                continue
 
             print(f"Processing Twin dataset {key}", flush=True)
             execute("ProcessDataset", {"id": row["id"], "force": False})

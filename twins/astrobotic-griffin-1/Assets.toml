@@ -169,3 +169,35 @@ dest = "materials/lunar_regolith/moon_flat_macro_02_nor_gl_2k.png"
 shared = false
 recommended = false
 sha256 = "e06de0c359d199221d36d2e0ec1d6233c97db9f323b79f0a3367094a2b4a1665"
+
+# CAD geometry of the FLIP rover's wheels. Binary USD is not kept in Git: these are
+# the files of one published commit. LunCoSim downloads them when the Twin opens and
+# serves each at the path in `dest`.
+
+[flip_visual_fl]
+name = "FLIP rover CAD, front left wheel (2 MB)"
+url = "https://raw.githubusercontent.com/0xIonRod/lunar-base-model/7e37d3854b896fec5fbeef9c7e81e9fd7cb65dcd/twins/astrobotic-griffin-1/components/rover/flip/FLIP_visual_FL.usdc"
+dest = "components/rover/flip/FLIP_visual_FL.usdc"
+sha256 = "7f1378b1bc0354f21f929772489f754113ef8fbf9a97ac08ec1fb62bc955aeef"
+auto = true
+
+[flip_visual_fr]
+name = "FLIP rover CAD, front right wheel (2 MB)"
+url = "https://raw.githubusercontent.com/0xIonRod/lunar-base-model/7e37d3854b896fec5fbeef9c7e81e9fd7cb65dcd/twins/astrobotic-griffin-1/components/rover/flip/FLIP_visual_FR.usdc"
+dest = "components/rover/flip/FLIP_visual_FR.usdc"
+sha256 = "959b8b76cce77d747e5a8e873c3f117733c19f9a32455ba4fb6e07e7eb509327"
+auto = true
+
+[flip_visual_rl]
+name = "FLIP rover CAD, rear left wheel (2 MB)"
+url = "https://raw.githubusercontent.com/0xIonRod/lunar-base-model/7e37d3854b896fec5fbeef9c7e81e9fd7cb65dcd/twins/astrobotic-griffin-1/components/rover/flip/FLIP_visual_RL.usdc"
+dest = "components/rover/flip/FLIP_visual_RL.usdc"
+sha256 = "3bd0a7117c87330cbc5ae2224262c615dd1cc3af0614d38f23d94c957fcdf379"
+auto = true
+
+[flip_visual_rr]
+name = "FLIP rover CAD, rear right wheel (2 MB)"
+url = "https://raw.githubusercontent.com/0xIonRod/lunar-base-model/7e37d3854b896fec5fbeef9c7e81e9fd7cb65dcd/twins/astrobotic-griffin-1/components/rover/flip/FLIP_visual_RR.usdc"
+dest = "components/rover/flip/FLIP_visual_RR.usdc"
+sha256 = "b5300be1b8c81d5e52e314e7bd95e67550c51836b8aae77a48e266048b0f6c6d"
+auto = true

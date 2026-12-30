@@ -51,3 +51,8 @@ twins/**/tests/_power_failure_*.usda
 twins/**/tests/_bus_failure_*.usda
 twins/**/tests/_skirt_failure_*.usda
 twins/**/tests/_motion_failure_*.usda
+
+# Binary files are downloads: name them in the Twin's Assets.toml, or link to a permanent address
+*.usdc
+*.jpg
+*.png

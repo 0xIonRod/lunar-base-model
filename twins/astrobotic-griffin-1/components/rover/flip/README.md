@@ -5,7 +5,9 @@ surface-operations and CAD driving scenes. This directory holds its CAD layers
 and Modelica sources; it is a component bundle, not a separately registered Twin.
 
 - `FLIP_visual_Body.usda` and `FLIP_visual_FL|FR|RL|RR.usdc`: the CAD visual
-  layers, referenced unchanged by the vehicle.
+  layers, referenced unchanged by the vehicle. The four wheel layers are
+  downloads: `../../../Assets.toml` holds their addresses, and LunCoSim serves
+  them at this path from `.cache/`. Git does not keep them.
 - `models/FlipManualSteering.mo`, `models/FlipPanelController.mo`: manual
   differential steering and the solar-panel hinge controller.
 - `flip_metal_imager.usda`: the mounted METAL imager payload.

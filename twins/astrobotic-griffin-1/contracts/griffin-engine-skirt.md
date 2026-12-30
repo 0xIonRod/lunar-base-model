@@ -66,4 +66,4 @@ the outside foil. The facings inside the engine bay are a visual reconstruction.
 
 The reusable plans are `skirt_style_plan`, `skirt_plan`, `skirt_apron_plan`
 and `adapter_panel_plan` in `griffin_voyager_detail.rhai`.
-[Native underside and RCS views](../docs/images/griffin-underside-and-rcs.jpg)
+[Native underside and RCS views](https://raw.githubusercontent.com/0xIonRod/lunar-base-model/7e37d3854b896fec5fbeef9c7e81e9fd7cb65dcd/twins/astrobotic-griffin-1/docs/images/griffin-underside-and-rcs.jpg)

@@ -46,8 +46,16 @@ folder from step 2 that contains `twin.toml`, select that folder, and confirm.
 If LunCoSim is already open, choose **File → Open Folder/Twin…** and select
 the same folder. LunCoSim opens the Twin's default Griffin/FLIP scene.
 
-On first opening the Twin, LunCoSim downloads missing assets such as terrain.
-An internet connection is required.
+On first opening the Twin, LunCoSim downloads missing assets such as terrain and
+the FLIP wheel geometry. An internet connection is required. If FLIP has no
+wheels after this first download, open the Twin again. To avoid that, and before
+you validate or test a source checkout, get the wheels first:
+
+```sh
+luncosim datasets fetch --twin twins/astrobotic-griffin-1 \
+  --dataset flip_visual_fl --dataset flip_visual_fr \
+  --dataset flip_visual_rl --dataset flip_visual_rr
+```
 
 The default scene is `scenes/griffin_1_surface_ops.usda`. For controls and
 mission details, see the [Twin instructions](twins/astrobotic-griffin-1/instructions.md)
@@ -63,8 +71,8 @@ The archive records the Twin source commit and includes `QUALIFICATION.json`
 with the tested engine revision, binary hashes and individual runtime reports.
 Headless qualification does not establish visual acceptance.
 
-The application and generated terrain cache are not included. The first open
-prepares missing terrain from `Assets.toml` and requires internet access.
+The application, generated terrain cache and FLIP wheel geometry are not included.
+The first open prepares them from `Assets.toml` and requires internet access.
 The download links point to the latest main revision that passed qualification.
 
 For local checks, install the pinned Nightly's `luncosim` binary at

@@ -121,7 +121,7 @@ the heated hardware. The tint and falloff of the simulated exhaust remain
 appearance estimates. The four pods sit farther outboard and higher to
 clear the panels. The closest forward saddle has 32 mm of vertical clearance
 above the side frame. Each jet keeps its own exhaust direction and responds
-to delivered thrust. [Agile Space Industries A110 imagery](https://agilespaceindustries.com/press-kit) · [Native simulation views](../twins/astrobotic-griffin-1/docs/images/griffin-underside-and-rcs.jpg)
+to delivered thrust. [Agile Space Industries A110 imagery](https://agilespaceindustries.com/press-kit) · [Native simulation views](https://raw.githubusercontent.com/0xIonRod/lunar-base-model/7e37d3854b896fec5fbeef9c7e81e9fd7cb65dcd/twins/astrobotic-griffin-1/docs/images/griffin-underside-and-rcs.jpg)
 
-The rendered views are [rear and solar](../twins/astrobotic-griffin-1/docs/images/griffin-rear-and-solar.jpg) and
-[underside and RCS](../twins/astrobotic-griffin-1/docs/images/griffin-underside-and-rcs.jpg).
+The rendered views are [rear and solar](https://raw.githubusercontent.com/0xIonRod/lunar-base-model/7e37d3854b896fec5fbeef9c7e81e9fd7cb65dcd/twins/astrobotic-griffin-1/docs/images/griffin-rear-and-solar.jpg) and
+[underside and RCS](https://raw.githubusercontent.com/0xIonRod/lunar-base-model/7e37d3854b896fec5fbeef9c7e81e9fd7cb65dcd/twins/astrobotic-griffin-1/docs/images/griffin-underside-and-rcs.jpg).
