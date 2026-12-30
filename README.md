@@ -47,9 +47,10 @@ If LunCoSim is already open, choose **File → Open Folder/Twin…** and select
 the same folder. LunCoSim opens the Twin's default Griffin/FLIP scene.
 
 On first opening the Twin, LunCoSim downloads missing assets such as terrain and
-the FLIP wheel geometry. An internet connection is required. If FLIP has no
-wheels after this first download, open the Twin again. To avoid that, and before
-you validate or test a source checkout, get the wheels first:
+the FLIP wheel geometry, and the scene starts when they are in. An internet
+connection is required. A LunCoSim build from before 31 December 2026 starts
+without the wheels: open the Twin again there. Before you validate or test a
+source checkout, get the wheels first:
 
 ```sh
 luncosim datasets fetch --twin twins/astrobotic-griffin-1 \
